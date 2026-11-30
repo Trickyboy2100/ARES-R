@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "2026-11-17-v0.1",
+  "revision": "2026-11-30-docs-v0.3",
   "purpose": "DOCUMENTATION_CROSSWALK_ONLY",
   "runtime_aliases_registered": false,
   "station_assignments": {
@@ -14,21 +14,81 @@
       "station": "A0",
       "function": "F",
       "slot": 0,
-      "title": "料盘天平取料并持稳",
+      "title": "料盘天平取料并持稳 · V2.0",
       "object": "料盘",
       "arm": "right",
       "epic_config": 1,
-      "native_status": "历史抓取成功；独立230mm HOLD配置待确认",
-      "ros_status": "P02适配已绑定；ROS独立持稳待验收",
-      "legacy_alias": "demo-1-main-grasphold",
+      "native_status": "V2.0文档/配置复制自TCP3下通过的V1.4；正式别名独立实机待核实",
+      "ros_status": "RA0F0 V2.0 Action 源码就绪，ROS 端到端待验收",
+      "legacy_alias": "function-AA0F0",
       "legacy_block": "P02",
       "flow": "detect→pregrasp→contact→close→verify→lift→HOLD",
-      "demo_id": "right_arm_epic_pick_lift_v1",
-      "parameter_path": null,
-      "current_parameter_sha256": null,
-      "current_parameter_revision": null,
-      "physical_evidence_assessment": "保留历史Golden；本轮有限近期目录未找到新完整结果",
-      "evidence_paths": []
+      "demo_id": "right_arm_tray_fetch_hold_v2",
+      "parameter_path": "demos/right_arm_tray_fetch_hold_v2/versions/2.0/parameters.json",
+      "current_parameter_sha256": "b569775251b25b89d45bd9365e3eb3f2e55cb4ec6fd6ee8774f13cc2877a845f",
+      "current_parameter_revision": "AA0F0 V2.0 / AA0F0-B V1.4 execution profile",
+      "physical_evidence_assessment": "来源V1.4 run e2ede7bef25a42faa2a24c81abb50cd6通过；不新增V2.0或ROS实机通过记录",
+      "evidence_paths": [
+        "worklog/evidence/demo-runs/right_arm_tray_fetch_hold_v1/e2ede7bef25a42faa2a24c81abb50cd6/hold-execution/block_result.json"
+      ],
+      "tags": [
+        "Golden"
+      ],
+      "native_acceptance_run_id": "e2ede7bef25a42faa2a24c81abb50cd6"
+    },
+    {
+      "native_code": "AA0F0-B",
+      "hidden": true,
+      "ros_code": "RA0F0-B",
+      "station": "A0",
+      "function": "F",
+      "slot": 0,
+      "title": "料盘天平偏置抓取 · V1.3",
+      "object": "料盘",
+      "arm": "right",
+      "epic_config": 1,
+      "native_status": "V1.3跳过执行前重复ID1识别，待完整实机；V1.1成功版保留",
+      "ros_status": "已交付ROS源码仍固定V1.1，未自动升级",
+      "legacy_alias": "function-AA0F0-B",
+      "legacy_block": "P02",
+      "flow": "MoveL高位→到位→detect→pregrasp→contact→close→verify→lift→HOLD",
+      "demo_id": "right_arm_tray_fetch_hold_biased_v1",
+      "parameter_path": "demos/right_arm_tray_fetch_hold_biased_v1/versions/1.3/parameters.json",
+      "current_parameter_sha256": "32d315cc83c4b97355b5c3db4b5becff19084d7f11b1ad9e423739d9654dd827",
+      "current_parameter_revision": "AA0F0-B-V1.3",
+      "physical_evidence_assessment": "V1.1的实机记录不等同于V1.2首段MoveL的实机验收",
+      "evidence_paths": [
+        "worklog/evidence/demo-runs/right_arm_tray_fetch_hold_v1/e672a5451e5f4fc5b7ca63521d9ee293/hold-execution/block_result.json"
+      ],
+      "tags": [
+        "Biased",
+        "Development"
+      ],
+      "native_acceptance_run_id": "e672a5451e5f4fc5b7ca63521d9ee293",
+      "category": "F",
+      "station_label": "料盘天平",
+      "launch_alias": "function-AA0F0-B",
+      "summary": "MoveL高位 → 首次新鲜扫描与规划 → 跳过重复ID1识别 → 偏置抓取 → 连续抬升230mm → HOLD",
+      "launch_note": "V1.3开发模式：MoveL到高位→首次新鲜观测与规划→不重复ID1识别→抓取抬升HOLD。旧版本可选择，ROS接口仍V1.1。",
+      "ros_action": "/ares_r/aa0f0_b/fetch_hold",
+      "delivery_native_ready": false,
+      "ros_launch_alias": "",
+      "milestones": [
+        {
+          "label": "原生实机",
+          "state": "done"
+        },
+        {
+          "label": "ROS源码",
+          "state": "done"
+        },
+        {
+          "label": "ROS完整实机",
+          "state": "pending"
+        }
+      ],
+      "handbook_page": 3,
+      "delivery_ros_ready": false
     },
     {
       "native_code": "AA0P0",
@@ -40,17 +100,24 @@
       "object": "料盘",
       "arm": "right",
       "epic_config": 9,
-      "native_status": "近期仅规划；完整放置待验证",
-      "ros_status": "L05待执行接线",
+      "native_status": "V1.2完整原生通过（11月19日记录）；现场当前部署另核对",
+      "ros_status": "当前原生已通过；ROS放置封装与实机待完成",
       "legacy_alias": "demo-1-liaopan-placeto-cheng",
       "legacy_block": "L05",
-      "flow": "",
-      "demo_id": "right_arm_liaopan_cheng_place_v1",
-      "parameter_path": "demos/right_arm_liaopan_cheng_place_v1/parameters.json",
-      "current_parameter_sha256": "864918a9c37e840a9f427646f4dca4e8b203a5fe5f6b4be349a00540a7eac74d",
-      "current_parameter_revision": "LIAOPAN_CHENG_PLACE_2026_11_13_V3_ID9_Z60_D60_WAIVER_SUPPORT02_CENTER_IKSEED",
-      "physical_evidence_assessment": "2026-11-13只见PLANNED_ONLY，不能算完整实机成功",
-      "evidence_paths": []
+      "flow": "扫描让位→ID9→cuRobo预放置→MoveL到本次ID9 XYZ→释放→退出→center",
+      "demo_id": "right_arm_scale_tray_place_v1",
+      "parameter_path": "demos/right_arm_scale_tray_place_v1/versions/1.2/parameters.json",
+      "current_parameter_sha256": "1176180361921e7dce7c5f290eb526293952a9284015363feca26a9932c83cac",
+      "current_parameter_revision": "AA0P0_V1_2_TCP3_ZERO_BIAS_ENDPOINT_DIAGNOSTICS",
+      "physical_evidence_assessment": "V1.2 终态 RELEASED_RETREATED_CENTER。V1.3 为待实机的 MoveL 提速候选。",
+      "evidence_paths": [
+        "docs/reports/2026-11-19_AA0P0_V12_TCP3_PLACE_RECOVERY.md"
+      ],
+      "launch_note": "V1.2 默认。持物扫描让位后读取 ID9，达到本次目标后释放。V1.3 提速候选在开发模式。",
+      "native_acceptance_run_id": "dd5c55ebf4724d4a972594b927e989a0",
+      "tags": [
+        "Golden"
+      ]
     },
     {
       "native_code": "AC0F0",
@@ -506,7 +573,7 @@
       "object": "筛网",
       "arm": "right",
       "epic_config": 6,
-      "native_status": "11-06完整成功；执行116.15s",
+      "native_status": "ID6历史完整通过；ID10/TCP3循环另见版本说明，完整原始包待核对",
       "ros_status": "测试分支可保留；ROS交付待需要时封装",
       "legacy_alias": "demo-3-branch-sift-graspreset",
       "legacy_block": "",
@@ -544,5 +611,8 @@
       "physical_evidence_assessment": "保留历史Golden；本轮有限近期目录未找到新完整结果",
       "evidence_paths": []
     }
-  ]
+  ],
+  "documentation_updated": "2026-11-30",
+  "evidence_cutoff": "2026-11-20",
+  "deployment_verified": false
 }

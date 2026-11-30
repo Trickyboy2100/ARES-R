@@ -20,6 +20,8 @@ PAGES = [
     ('07-delivery.md', 'ROS 交付流程'),
     ('08-evidence.md', '证据与参数索引'),
     ('09-maintenance.md', '维护与下一步'),
+    ('10-repository-guide.md', '版本、目录与安全更新'),
+    ('11-current-status.md', '近期进展与待办'),
 ]
 
 
@@ -65,7 +67,7 @@ def catalog_markdown(entries):
 
 def evidence_markdown(entries):
     parts = ['# 参数、证据与旧入口索引',
-             '依据2026-11-17现场只读快照和已保存ROS报告。当前参数SHA与历史运行结果分别记录；缺少当次参数快照时，当前SHA不能代替历史绑定。现场证据根目录为 `/home/yikun/ARES-R-RC1-20261019`。',
+             '依据11月17日现场快照及11月19–20日本地版本/验收记录，11月30日整理。目录记录不代表当天部署状态。参数SHA与历史运行结果分别记录；缺少当次参数快照时，当前SHA不能代替历史绑定。现场证据根目录为 `/home/yikun/ARES-R-RC1-20261019`。',
              '## 数据来源',
              '`docs/reports/2026-11-17_DEMO_CONSOLE_TASK_TEMPLATE_AND_PHYSICAL_BASELINE.md`、`docs/reports/2026-11-17_ROS_DEMO_CONSOLE_INVENTORY.md`、`worklog/evidence/2026-11-17-demo-console-task-audit/demo-task-matrix.json`。原始私有快照另行归档。',
              '## 已映射业务']
@@ -194,7 +196,7 @@ def validate(catalog):
     assert len(business) == 20
     assert sum(entry['function'] == 'F' for entry in business) == 10
     for entry in entries:
-        assert re.fullmatch(r'A(?:AW|A0|B[123]|C0|D[12])[FPU][0-6](?:-\d{2})?', entry['native_code'])
+        assert re.fullmatch(r'A(?:AW|A0|B[123]|C0|D[12])[FPU][0-6](?:-\d{2}|-B)?', entry['native_code'])
         assert entry['ros_code'] == 'R' + entry['native_code'][1:]
         if entry['station'].startswith('B'):
             assert entry['station'] == 'B' + str((entry['slot'] - 1) % 3 + 1)
@@ -222,7 +224,7 @@ def build(check=False):
         if index + 1 < len(PAGES):
             following = '<a href="#page-{}">{} →</a>'.format(index + 1, html.escape(PAGES[index + 1][1]))
         sections.append('<article class="page" id="content-{0}" data-route="page-{0}" {1}>{2}<p class="source">文档源 · docs/demo-handbook/{3}</p><div class="pager">{4}{5}</div></article>'.format(index, 'hidden' if index else '', render_markdown(text), html.escape(name), previous, following))
-    generated[OUTPUT] = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARES-R · 功能手册</title><style>' + STYLE + '</style></head><body><header><strong>ARES-R · 功能手册</strong><a href="/demo-console">Demo Console</a><span class="version">v0.1 · 证据截止 2026-11-17</span><button id="print">打印 / PDF</button></header><div class="layout"><aside><label for="search">搜索编号、对象或状态</label><input id="search" type="search" placeholder="例如 RB2P5、筛网、ID3"><div id="searchStatus" aria-live="polite"></div><nav aria-label="手册目录">' + nav + '</nav><p class="note">原生与ROS分别记录。此处为文档快照，实时任务状态见Demo Console。</p></aside><main>' + ''.join(sections) + '</main></div><script>' + SCRIPT + '</script></body></html>\n'
+    generated[OUTPUT] = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARES-R · 功能手册</title><style>' + STYLE + '</style></head><body><header><strong>ARES-R · 功能手册</strong><a href="/demo-console">Demo Console</a><span class="version">v0.3 · 文档更新 2026-11-30 · 证据截止 2026-11-20</span><button id="print">打印 / PDF</button></header><div class="layout"><aside><label for="search">搜索编号、对象或状态</label><input id="search" type="search" placeholder="例如 RB2P5、筛网、ID3"><div id="searchStatus" aria-live="polite"></div><nav aria-label="手册目录">' + nav + '</nav><p class="note">原生与ROS分别记录。此处为文档快照，实时任务状态见Demo Console。</p></aside><main>' + ''.join(sections) + '</main></div><script>' + SCRIPT + '</script></body></html>\n'
     for path, text in generated.items():
         if check:
             if not path.exists() or path.read_text() != text:

@@ -1,6 +1,6 @@
 # 参数、证据与旧入口索引
 
-依据2026-11-17现场只读快照和已保存ROS报告。当前参数SHA与历史运行结果分别记录；缺少当次参数快照时，当前SHA不能代替历史绑定。现场证据根目录为 `/home/yikun/ARES-R-RC1-20261019`。
+依据11月17日现场快照及11月19–20日本地版本/验收记录，11月30日整理。目录记录不代表当天部署状态。参数SHA与历史运行结果分别记录；缺少当次参数快照时，当前SHA不能代替历史绑定。现场证据根目录为 `/home/yikun/ARES-R-RC1-20261019`。
 
 ## 数据来源
 
@@ -8,31 +8,59 @@
 
 ## 已映射业务
 
-### AA0F0 · 料盘天平取料并持稳
+### AA0F0 · 料盘天平取料并持稳 · V2.0
 
-对应ROS `RA0F0`；原生状态 历史抓取成功；独立230mm HOLD配置待确认；ROS状态 P02适配已绑定；ROS独立持稳待验收。
+对应ROS `RA0F0`；原生状态 V2.0文档/配置复制自TCP3下通过的V1.4；正式别名独立实机待核实；ROS状态 RA0F0 V2.0 Action 源码就绪，ROS 端到端待验收。
 
-旧Console入口 `demo-1-main-grasphold`。
+旧Console入口 `function-AA0F0`。
 
-执行Demo `right_arm_epic_pick_lift_v1`。
+执行Demo `right_arm_tray_fetch_hold_v2`。
 
-完整证据路径需从对应Utility报告或后续新增运行绑定；当前条目的状态依据见总表。
+当前参数 `demos/right_arm_tray_fetch_hold_v2/versions/2.0/parameters.json`。
+
+revision `AA0F0 V2.0 / AA0F0-B V1.4 execution profile`。
+
+SHA256 `b569775251b25b89d45bd9365e3eb3f2e55cb4ec6fd6ee8774f13cc2877a845f`。
+
+采集到的成功记录索引（包含各记录声明的阶段范围）
+
+- `worklog/evidence/demo-runs/right_arm_tray_fetch_hold_v1/e2ede7bef25a42faa2a24c81abb50cd6/hold-execution/block_result.json`
+
+### AA0F0-B · 料盘天平偏置抓取 · V1.3
+
+对应ROS `RA0F0-B`；原生状态 V1.3跳过执行前重复ID1识别，待完整实机；V1.1成功版保留；ROS状态 已交付ROS源码仍固定V1.1，未自动升级。
+
+旧Console入口 `function-AA0F0-B`。
+
+执行Demo `right_arm_tray_fetch_hold_biased_v1`。
+
+当前参数 `demos/right_arm_tray_fetch_hold_biased_v1/versions/1.3/parameters.json`。
+
+revision `AA0F0-B-V1.3`。
+
+SHA256 `32d315cc83c4b97355b5c3db4b5becff19084d7f11b1ad9e423739d9654dd827`。
+
+采集到的成功记录索引（包含各记录声明的阶段范围）
+
+- `worklog/evidence/demo-runs/right_arm_tray_fetch_hold_v1/e672a5451e5f4fc5b7ca63521d9ee293/hold-execution/block_result.json`
 
 ### AA0P0 · 料盘放回天平
 
-对应ROS `RA0P0`；原生状态 近期仅规划；完整放置待验证；ROS状态 L05待执行接线。
+对应ROS `RA0P0`；原生状态 V1.2完整原生通过（11月19日记录）；现场当前部署另核对；ROS状态 当前原生已通过；ROS放置封装与实机待完成。
 
 旧Console入口 `demo-1-liaopan-placeto-cheng`。
 
-执行Demo `right_arm_liaopan_cheng_place_v1`。
+执行Demo `right_arm_scale_tray_place_v1`。
 
-当前参数 `demos/right_arm_liaopan_cheng_place_v1/parameters.json`。
+当前参数 `demos/right_arm_scale_tray_place_v1/versions/1.2/parameters.json`。
 
-revision `LIAOPAN_CHENG_PLACE_2026_11_13_V3_ID9_Z60_D60_WAIVER_SUPPORT02_CENTER_IKSEED`。
+revision `AA0P0_V1_2_TCP3_ZERO_BIAS_ENDPOINT_DIAGNOSTICS`。
 
-SHA256 `864918a9c37e840a9f427646f4dca4e8b203a5fe5f6b4be349a00540a7eac74d`。
+SHA256 `1176180361921e7dce7c5f290eb526293952a9284015363feca26a9932c83cac`。
 
-完整证据路径需从对应Utility报告或后续新增运行绑定；当前条目的状态依据见总表。
+采集到的成功记录索引（包含各记录声明的阶段范围）
+
+- `docs/reports/2026-11-19_AA0P0_V12_TCP3_PLACE_RECOVERY.md`
 
 ### AC0F0 · 筛网天平取料并持稳
 
@@ -274,7 +302,7 @@ SHA256 `8baa66f958bceaa4d06c039a2df9fb6739587b5a583cd260fb41e61ea2ce7e2f`。
 
 ### AC0F0-02 · 筛网取抬升并原位放回center
 
-对应ROS `RC0F0-02`；原生状态 11-06完整成功；执行116.15s；ROS状态 测试分支可保留；ROS交付待需要时封装。
+对应ROS `RC0F0-02`；原生状态 ID6历史完整通过；ID10/TCP3循环另见版本说明，完整原始包待核对；ROS状态 测试分支可保留；ROS交付待需要时封装。
 
 旧Console入口 `demo-3-branch-sift-graspreset`。
 

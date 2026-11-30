@@ -1,5 +1,15 @@
 # ARES-R 文档入口
 
+## 优先入口
+
+- [机器人功能手册](demo-handbook/README.md)：按取、放、Utility查找功能与验收范围。
+- [近期版本进展与待办](demo-handbook/11-current-status.md)：11月19–20日取放记录、候选版本和ROS验收边界。
+- [AA0F0验收记录](function-validation/records/AA0F0.md)、[AA0P0验收记录](function-validation/records/AA0P0.md)：保留历史失败、修复和完整成功过程。
+- [功能墙与调用方式](integration/DEMO_CONSOLE_CAPABILITY_WALL.md)：原生/ROS入口、交付模式和开发模式。
+- [仓库整理与版本边界](reports/2026-11-30_REPOSITORY_ORGANIZATION_REVIEW.md)：目录分工、版本差异、整理优先级与回归要求。
+
+## 接口与历史交接
+
 - [甲方nodeapp参考工程与ROS封装对接说明](integration/2026-11-12_CLIENT_NODEAPP_ROS_INTEGRATION_REFERENCE.md)：任务动作、旧ROS服务桥和ARES-R Action的关系。
 
 - [常用操作与离线开发cheatsheet](CHEATSHEET_OFFLINE.md)：ROS回center、状态、取消、环境与离线测试。

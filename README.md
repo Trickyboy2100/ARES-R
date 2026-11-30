@@ -1,5 +1,13 @@
 # ARES-R
 
+## 功能与交付导航
+
+- [机器人功能手册](docs/demo-handbook/README.md)：取、放、Utility、原生与 ROS 编号及版本对应的验收记录。
+- [文档总入口](docs/README.md)：ROS、接口、部署与历史资料。
+- [仓库整理与版本边界](docs/reports/2026-11-30_REPOSITORY_ORGANIZATION_REVIEW.md)：本地/GitHub版本差异、目录用途及不改变已验证行为的整理顺序。
+
+以下包含早期 ART/原型开发说明，不能直接视为当前现场部署说明。实际运行入口和参数须以所选功能版本、部署记录及对应验收证据核对；历史成功不代表其他版本已经验收。
+
 ![ARES-R 统一坐标系定义](docs/assets/ares_r_coordinate_frames.svg)
 
 ARES-R 是 BJUT-BBMG 团队用于双臂移动机器人视觉抓放任务的独立工作区。
