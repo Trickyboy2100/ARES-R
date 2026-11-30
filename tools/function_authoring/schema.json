@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ares-r:offline-function-draft:v1",
+  "title": "ARES-R offline function draft envelope",
+  "description": "Documentation of the envelope. The CLI uses a bespoke validator, not a general JSON Schema engine. Source existence/SHA, actual template field allowlists, vector units/frames, finite values, source-derived contracts and non-execution semantics are checked by kit.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "function_id", "version", "lifecycle", "execution_enabled", "template", "overrides"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "function_id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]{2,79}$"},
+    "version": {"type": "string", "description": "Explicit numeric semantic version, optionally with prerelease suffix"},
+    "lifecycle": {"const": "OFFLINE_DRAFT"},
+    "execution_enabled": {"const": false},
+    "template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["block_id", "profile_revision", "profile_source", "profile_sha256", "registry_sha256", "contracts_sha256"],
+      "properties": {
+        "block_id": {"type": "string", "minLength": 1},
+        "profile_revision": {"type": "string", "minLength": 1},
+        "profile_source": {"type": "string", "description": "Normalized repository-relative POSIX file path; no symlinks"},
+        "profile_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "registry_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "contracts_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "description": "Keys must be exact dotted paths listed by catalog for the chosen template. Only finite numbers or numeric vectors are accepted. No arbitrary strings, null, execution settings, credentials, or imported files. Limits are authoring constraints and do not establish physical validity. Unknown keys are rejected."
+    }
+  }
+}

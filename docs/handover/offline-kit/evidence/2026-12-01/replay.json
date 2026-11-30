@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "suite": "ARES_EXISTING_CONTRACT_HANDOVER_V1",
+  "status": "PASS",
+  "physical_execution": false,
+  "network_used": false,
+  "subprocess_used": false,
+  "ros_transport_tested": false,
+  "delivery_status_changed": false,
+  "commissioning_inferred": false,
+  "live_recovery_performed": false,
+  "counts": {
+    "PASS": 14,
+    "FAIL": 0,
+    "MISSING": 0
+  },
+  "cases": [
+    {
+      "case_id": "pick_then_place_same_payload",
+      "evidence_kind": "SYNTHETIC_CONTRACT_REPLAY",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "same_payload": true,
+        "terminal_state": "RELEASED_RETREATED",
+        "payload_state": "RELEASED_CONFIRMED",
+        "stages": [
+          "VERIFY_PAYLOAD",
+          "CAPTURE_SCENE",
+          "DETECT_TARGET",
+          "PREPLACE",
+          "CONTROLLED_DESCEND",
+          "RELEASE_CONFIRMED",
+          "RETREAT_CLEAR",
+          "CENTER"
+        ],
+        "synthetic_elapsed_s": 1.0
+      }
+    },
+    {
+      "case_id": "tool_revision_mismatch",
+      "evidence_kind": "SYNTHETIC_CONTRACT_REPLAY",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "code": "PAYLOAD_BINDING_CHANGED",
+        "stages": [
+          "VERIFY_PAYLOAD"
+        ]
+      }
+    },
+    {
+      "case_id": "geometry_revision_mismatch",
+      "evidence_kind": "SYNTHETIC_CONTRACT_REPLAY",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "code": "PAYLOAD_BINDING_CHANGED",
+        "stages": [
+          "VERIFY_PAYLOAD"
+        ]
+      }
+    },
+    {
+      "case_id": "release_then_retreat_failure",
+      "evidence_kind": "SYNTHETIC_CONTRACT_REPLAY",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "terminal_state": "FAULT",
+        "payload_state": "RELEASED_CONFIRMED",
+        "stages": [
+          "VERIFY_PAYLOAD",
+          "CAPTURE_SCENE",
+          "DETECT_TARGET",
+          "PREPLACE",
+          "CONTROLLED_DESCEND",
+          "RELEASE_CONFIRMED",
+          "RETREAT_CLEAR"
+        ]
+      }
+    },
+    {
+      "case_id": "unconfirmed_stop_is_uncertain",
+      "evidence_kind": "SYNTHETIC_CONTRACT_REPLAY",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "terminal_state": "UNCERTAIN",
+        "stop_calls": 1,
+        "stages": [
+          "VERIFY_PAYLOAD"
+        ]
+      }
+    },
+    {
+      "case_id": "stale_stage_evidence_rejected",
+      "evidence_kind": "SYNTHETIC_CONTRACT_REPLAY",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "code": "STALE_STAGE_EVIDENCE:VERIFY_AFTER_LIFT",
+        "payload_session_created": false,
+        "stages": [
+          "CAPTURE_SCENE",
+          "DETECT_TARGET",
+          "PREGRASP",
+          "CONTACT",
+          "CLOSE",
+          "VERIFY_BEFORE_LIFT",
+          "LIFT230",
+          "VERIFY_AFTER_LIFT"
+        ]
+      }
+    },
+    {
+      "case_id": "duplicate_request_one_effect",
+      "evidence_kind": "SYNTHETIC_CONTRACT_REPLAY",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "effect_count": 1,
+        "same_run_id": true,
+        "terminal_state": "SUCCEEDED"
+      }
+    },
+    {
+      "case_id": "same_request_changed_config",
+      "evidence_kind": "SYNTHETIC_CONTRACT_REPLAY",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "code": "REQUEST_ID_CONFLICT",
+        "config_change_detected": true
+      }
+    },
+    {
+      "case_id": "restart_marks_uncertain_without_retry",
+      "evidence_kind": "SYNTHETIC_CONTRACT_REPLAY",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "state": "UNCERTAIN",
+        "same_run_id": true,
+        "blocked_new_request": "BUSY_OR_RECOVERY_REQUIRED",
+        "live_recovery_performed": false,
+        "repeated_effect": false
+      }
+    },
+    {
+      "case_id": "changed_profile_hash",
+      "evidence_kind": "SYNTHETIC_CONTRACT_REPLAY",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "code": "PROFILE_SHA_MISMATCH",
+        "baseline_profile_sha256": "adc0de0afc1d0e8654fe911476bc38ba708dc7938b67e378d80597340754ecc6"
+      }
+    },
+    {
+      "case_id": "out_of_order_stage_evidence",
+      "evidence_kind": "SYNTHETIC_CONTRACT_REPLAY",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "code": "MISSING_OR_OUT_OF_ORDER_EVIDENCE"
+      }
+    },
+    {
+      "case_id": "l04_saved_release_retreat_center",
+      "evidence_kind": "ARCHIVED_EVIDENCE_VERIFICATION",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "terminal_state": "RELEASED_RETREATED",
+        "payload_state": "RELEASED_CONFIRMED",
+        "archive_run_id": "049b636585df431ea42f83975dbabfc6",
+        "verified_file_sha256": {
+          "parameters.json": "adc0de0afc1d0e8654fe911476bc38ba708dc7938b67e378d80597340754ecc6",
+          "evidence/summary.json": "4e210b1e68e2c1db54e3fff318b8d7c65d5ee3ea3694b90fbe485c2c3dede4e2",
+          "evidence/result.json": "f134d5f3bb06ead09afc4cdb6901a281b13d64b4ce250f0cb90c31b00b101267",
+          "evidence/01-dmp-place/release.json": "e73c0dee7852533c210e7294ee5db9d93906d0ce10c1f63243815e78c73d9196",
+          "evidence/01-dmp-place/retreat-check.json": "65d7404071199003989c927bbc1aac0f1e38438ca717f602b95e6781359de6f5",
+          "evidence/02-return-center/center-check.json": "b117e31f3b6d38ff8dc9454abae658c480442762b255f4522ab79bfdc9ce38ea"
+        },
+        "runtime_parameter_sha_recorded": false,
+        "limitation": "Current archived parameter hashes are verified; the original run did not freeze its parameter SHA. No new physical or ROS acceptance is inferred."
+      }
+    },
+    {
+      "case_id": "l04_tampered_release_rejected",
+      "evidence_kind": "ARCHIVED_EVIDENCE_VERIFICATION",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "code": "RELEASE_READBACK_NOT_PROVEN",
+        "altered_copy_only": true
+      }
+    },
+    {
+      "case_id": "l04_tampered_retreat_rejected",
+      "evidence_kind": "ARCHIVED_EVIDENCE_VERIFICATION",
+      "status": "PASS",
+      "physical_execution": false,
+      "detail": {
+        "code": "RETREAT_DISPLACEMENT_NOT_PROVEN",
+        "altered_copy_only": true
+      }
+    }
+  ],
+  "source_verification": {
+    "expected_sha256": {
+      "release/ros1-business-blocks/blocks/contracts.py": "1973a8a506e46c475e7611c88f84aedaec1a128a6846775c9e21ce1b1f1e7a6b",
+      "release/ros1-business-blocks/blocks/runner.py": "68ad574ca8197122c7324b807306b7d68d24f54a834d69aea04ea44af3ac1f98",
+      "release/ros1-business-blocks/blocks/replay_jobs.py": "a4ded64383ca2457086f8015a11d1c0eb670e73690b6b52997d0488b9293304f",
+      "release/ros1-business-blocks/blocks/canonical.py": "a8c861155a7a86eda77f1ecce566af1dcc216a8da5d693b22868af984e90a94f",
+      "release/ros1-business-blocks/block_registry.json": "512b03a6134847e49f139be0190b48df5e474d6f6758687df916f2b4319eb833"
+    },
+    "observed_sha256": {
+      "release/ros1-business-blocks/blocks/contracts.py": "1973a8a506e46c475e7611c88f84aedaec1a128a6846775c9e21ce1b1f1e7a6b",
+      "release/ros1-business-blocks/blocks/runner.py": "68ad574ca8197122c7324b807306b7d68d24f54a834d69aea04ea44af3ac1f98",
+      "release/ros1-business-blocks/blocks/replay_jobs.py": "a4ded64383ca2457086f8015a11d1c0eb670e73690b6b52997d0488b9293304f",
+      "release/ros1-business-blocks/blocks/canonical.py": "a8c861155a7a86eda77f1ecce566af1dcc216a8da5d693b22868af984e90a94f",
+      "release/ros1-business-blocks/block_registry.json": "512b03a6134847e49f139be0190b48df5e474d6f6758687df916f2b4319eb833"
+    },
+    "verified": true
+  },
+  "source_modules": {
+    "contracts": "release/ros1-business-blocks/blocks/contracts.py",
+    "runner": "release/ros1-business-blocks/blocks/runner.py",
+    "replay_jobs": "release/ros1-business-blocks/blocks/replay_jobs.py",
+    "canonical": "release/ros1-business-blocks/blocks/canonical.py"
+  }
+}
