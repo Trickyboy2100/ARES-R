@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "demo_id": "right_arm_scale_tray_place_v1",
+  "revision": "AA0P0_V1_3_MOVEL_SPEED_TRIAL",
+  "commissioning_state": "SUPERVISED_SPEED_TRIAL_NOT_YET_PHYSICALLY_VALIDATED",
+  "active_arm": "right",
+  "inactive_arm": "HOLD_CURRENT",
+  "extracted_from_demo_id": "right_arm_liaopan_hongganxiang_place",
+  "extracted_from_revision": "LIAOPAN_HONGGANXIANG_PLACE_2026_11_11_V4_BERTH_Y273_Z70_MANIFOLD",
+  "extracted_stages": [
+    "dmp_place",
+    "return_center"
+  ],
+  "start_station": "PLACE_STATION",
+  "start_station_note": "底盘已停在放置站位（config/manipulation_stations.json 的 PLACE_STATION，只作记录）；本 Demo 全程不发底盘指令，不使用该坐标做任何运动计算",
+  "base_policy": "STATIONARY_WHOLE_DEMO_NO_BASE_COMMAND",
+  "authorization_phrase": "RIGHT DMP PLACE",
+  "authorization_phrase_note": "沿用 demo-2/demo-6：控制台 demo-1-liaopan-placeto-cheng 与 demo-6 共用 dmp_place 策略与同一条子进程命令（console.py 固定传 RIGHT DMP PLACE），因此本 Demo 的操作授权短语必须保持相同；下发到 /api/operations/execute 的仍是 RIGHT SCENE_AWARE SUPERVISED",
+  "motion_api_authorization": "RIGHT SCENE_AWARE SUPERVISED",
+  "motion_api_authorization_note": "canonical_backend validates /api/operations/execute against exactly this phrase; the operator-facing phrase above is what this demo itself requires on the command line.",
+  "required_site_max_velocity_rad_s": 0.2,
+  "required_site_max_velocity_note": "config/jaka_mini2_motion.site.json 的 max_velocity_rad_s 必须正好是 0.2；高于它拒绝（不允许比验收值更快），低于它同样拒绝（会静默降速）",
+  "required_tool_id": 3,
+  "required_tool_id_note": "控制器右臂 TCP 必须为 tcp3（tool_id=3，2026-11-04 起）；实际值每次运行从 /api/operations/telemetry 实时读取并写入 tool-binding.json，不一致直接拒绝且不运动",
+  "preconditions": {
+    "base": "底盘已停在放置站位并静止；本 Demo 不发任何底盘指令（不需要转场）",
+    "payload": "右臂已持住料盘（由本 Demo 之前的链路完成抓取/抬升/转场）；下降与松爪前保持夹持",
+    "station": "5700 抓取配置 ID9（命令 320,2,9,1,1,0）可检测到放置目标；arena 位置由当次扫描决定，不依赖 SLAM 位姿",
+    "berth": "放置目标是当次检测返回点本身，不再引用控制台六泊位注册表；放置前现场确认该处为空且可放置",
+    "operator": "现场监督与物理急停可用；控制器 errcode / 保护停已清零",
+    "note": "代码只记录夹爪回读（gripper-before-place.json），不判定是否真持有物体"
+  },
+  "platform": {
+    "motion_speed_profile": "right_scene_aware_0_20",
+    "planning_modes": [
+      "FAST",
+      "QUALITY",
+      "QUALITY"
+    ],
+    "planning_rounds": 3,
+    "planning_deadline_source": "config/system.json:curobo.timeout_s",
+    "level_tolerance_deg": 5,
+    "level_tolerance_note": "沿用 demo-2/demo-6 的 5.0°；末端 yaw 固定 0° 仍由 validate_level_path final_yaw_rad 硬校验。上限 12°，overrides 可单次收紧/放宽",
+    "level_tolerance_history": [
+      {
+        "value_deg": 4.5,
+        "until": "2026-11-09",
+        "reason": "任务合同初始上限"
+      },
+      {
+        "value_deg": 5,
+        "since": "2026-11-09",
+        "reason": "demo-6 下降段 4.684° 被 4.5° 门拒，现场允许 5.0°"
+      }
+    ],
+    "environment_avoidance": "ON",
+    "arrival_tolerance_m": 0.005,
+    "descent_tolerance_m": 0.003,
+    "descent_axis_gate_enabled": false,
+    "descent_axis_gate_note": "沿用 demo-2/demo-6：垂直下降硬门限保持关闭（只记录指标 + WARNING）；下降段是控制器原生 MoveL，仍逐 50 ms 轮询并在碰撞/保护停时立即 motion_abort",
+    "descent_lateral_tolerance_mm": 20,
+    "descent_lateral_note": "下降段 TCP 横向（BODY x/y）偏离起点的上限；硬门限关闭时只记录/WARNING",
+    "descent_min_z_above_goal_mm": -2,
+    "descent_min_z_note": "路径中途最低 z 相对目标 z 的下限（负值=允许略低）；硬门限关闭时只记录/WARNING",
+    "scene_policy_place": "AUTO_FRESH",
+    "scene_policy_center": "FORCE_RESCAN"
+  },
+  "stages": {
+    "dmp_place": {
+      "enabled": true,
+      "epic_profile": "right_place_rightmost",
+      "epic_profile_note": "profile 只提供基础模板（arm/purpose/output_frame/orientation_convention=ZYX/approach_axis=BODY_-Z）；实际下发命令由 epic_space_id/epic_grasp_config_id/epic_camera_id 现场拼成 320,2,9,1,1,0（scripts/run_dmp_place_demo.py:detect_place_target 覆盖 object_id 与 command）。ID9 是否已在相机侧登记必须现场核对，命令失败会在 detection.json 里留原始响应",
+      "epic_space_id": 2,
+      "epic_grasp_config_id": 9,
+      "epic_camera_id": 1,
+      "plan_direct_to_place": false,
+      "plan_direct_to_place_note": "false = 两段式（预放置点 → 控制器 MoveL 下降 60 mm 到检测点）；本 Demo 必须保留下降段，因为放置点就是检测返回点本身（预放置点在其上方 60 mm）",
+      "hard_level_manifold": {
+        "ik_samples": 25
+      },
+      "hard_level_manifold_note": "沿用 demo-2：放置腿的请求从 TERMINAL_EXPLICIT（只约束终点）改成 EXPLICIT + hard_level_manifold：显式水平姿态沿整条路径参与优化，worker 还会从起点到目标沿水平流形生成连续 IK 种子（build_level_manifold_seeds）作为唯一 goal 候选。实测背景（demo-2，2026-11-11）：不开时同一目标 4 次规划全部被事后 5° 门限拒（13.0/7.9/7.6/12.2°），QUALITY 单次 43–84 s，全程不上 motion 却烧了 240 s。关掉（删除本键）即回退到 TERMINAL_EXPLICIT 行为。",
+      "hard_level_manifold_safety": "该项不替代独立校验：plan 完成后仍用 validate_level_path（5° 硬门限、yaw 0）逐点复核，失败照样拒绝；它只是让规划器一开始就沿水平流形求解，避免白烧算力。",
+      "berth_reference": {
+        "applies_to_this_demo": false,
+        "place_is_berth": false,
+        "preplace_above_place_m": 0.06,
+        "note": "沿革记录：本 Demo 的放置点 = 5700 ID9 检测返回点本身（预放置点 = 放置点 + BODY z 60 mm），**不使用**控制台六泊位注册表，代码运行时也不读注册表；本块只保留来源信息，避免与 demo-2（泊位 lower_middle 作放置点）混淆",
+        "slot_id": "lower_middle",
+        "slot_label": "烘干箱 下层中间泊位",
+        "slot_calibration_state": "CANDIDATE",
+        "slot_state_file": "worklog/runtime/operations/state.json",
+        "slot_registry_revision_observed": 21,
+        "offset_frame": "DETECTION",
+        "offset_axes_revision": "BODY_DETECTION_AXES_2026_10_16_V1",
+        "offset_detection_m_rad": [
+          0.315,
+          -0.273,
+          0.07,
+          0,
+          0,
+          0
+        ],
+        "offset_body_m": [
+          0.07,
+          -0.315,
+          0.273
+        ],
+        "conversion_formula": "BODY = [det_Z, -det_X, -det_Y]；R_BODY_DETECTION = [[0,0,1],[-1,0,0],[0,-1,0]]。注意：检测 Y 更负 = BODY 更高；检测 Z 变大 = BODY 更靠前，不是变高"
+      },
+      "preplace_offset_body_m": [
+        0,
+        0,
+        0.06
+      ],
+      "preplace_offset_note": "2026-11-13 现场：预放置点 = 5700 ID9 检测返回点 **BODY z+60 mm**（x/y 不偏移）；下降 60 mm 后放置点 = 预放置点正下方 60 mm = **检测返回点本身**。单次实验可用 --preplace-offset 覆盖",
+      "preplace_offset_history": [
+        {
+          "revision": "LIAOPAN_CHENG_PLACE_2026_11_13_V1_ID9_Z60_D60",
+          "offset_body_m": [
+            0,
+            0,
+            0.06
+          ],
+          "changed_by": "operator 2026-11-13（抓取配置 ID9；预放置点在检测返回点正上方 60 mm，下降 60 mm 到检测点）"
+        }
+      ],
+      "descent_m": 0.06,
+      "descent_note": "2026-11-13 现场：放置点 = 预放置点正下方 **60 mm** = 5700 ID9 检测返回点（preplace_offset_body_m 的 x/y 为 0，所以 place_body == detection_body）。BODY −Z，控制器原生 MoveL（不经过 cuRobo，不受观测体素碰撞检查影响），执行后用 TCP 实测位移 ±3 mm 复核",
+      "descent_mode": "CONTROLLER_LINEAR_MOVE",
+      "descent_mode_note": "沿用 demo-2/demo-6：预放置到位后像 JAKA App 里一样沿竖直方向 jog 下去（控制器原生 linear_move/MoveL），不经过 cuRobo。因此下降段不会被 INVALID_GOAL_COLLISION 或水平门挡住；仍保留：控制器 errcode/保护停/碰撞/限位守卫、tool_id=3、站点速度上限预检、逐 50 ms 轮询（出碰撞立即 motion_abort）、位移与横向偏差复核。注意：MoveL 会真实压到该位置，控制器碰撞保护可能触发（锁存后需示教器清除）。",
+      "descent_speed_mm_s": 20,
+      "descent_speed_note": "控制器 MoveL 的 TCP 速度（mm/s）；60 mm 约 6 s。范围 1..50",
+      "skip_preplace_within_tolerance_m": 0.005,
+      "skip_preplace_note": "当前 TCP 已在预放置点 ±5 mm 内时不再重规划/重跑预放置段，直接从当前位姿规划下降段",
+      "false_positive_voxels": {
+        "enabled": false,
+        "inherited_from": "right_arm_liaopan_dmp_place_v1",
+        "site_reconfirmation_required": true,
+        "site_reconfirmation_note": "这组前缀是 demo-6（DMP 专机台面）现场确认过的鬼影家族，对**本 Demo 的新放置站点没有任何现场批准效力**；首次实机前必须按当次扫描重新确认，若同名前缀在新场景对应真实结构，应把本项关闭或收窄（其余对象仍 fail-closed）。**2026-11-11 现场已确认：曾被认为是误检的限制体素不是误检（操作员看错），因此不预先排除任何家族**。",
+        "allowed_prefixes": [
+          "observed_support_00_component_",
+          "observed_support_01_support_surface",
+          "observed_remaining_observed_unknown_occupied_"
+        ],
+        "operator_approved": "2026-11-09 现场确认（demo-6 场景）：这几个家族的观测体素为误检（鬼影），允许在 INVALID_GOAL_COLLISION 时按当次净空表的真实名字排除。该批准只对 demo-6 的站点有效，本 Demo 未获针对本站点的批准，需现场重新确认后才可沿用",
+        "why_family_not_offenders": "2026-11-09 实测：只豁免「落点穿透的那几个」不够——鬼影簇每次扫描重新编号，落点穿透的是 component_01，而限住路径的是同族 component_02（净空 1.3 mm）→ cuRobo 绕 244 mm、末端倒倒 17° → 被 5° 水平门限拒；另一次 component_01 → 2.4° 直通。所以按前缀整族排除才能真正稳。",
+        "safety": "名字只从**当次真实规划请求的净空表**里取（不是猜），worker 对未知名字 fail-closed；不在白名单的对象仍然算障碍。**有意不在规划前预先移除**：只有真出现 INVALID_GOAL_COLLISION 时才排除，避免把真实障碍提前删掉。仍保留 5° 水平硬门限与同因早停。",
+        "evidence": "01-dmp-place/false-positive-voxels-preplace.json（被排除的对象名 + 前缀策略）",
+        "disabled_reason": "Historical station exemptions are not commissioned for AA0P0 V1.2."
+      },
+      "goal_collision_waiver": {
+        "enabled": false,
+        "max_penetration_mm": 20,
+        "inherited_from": "right_arm_liaopan_dmp_place_v1",
+        "site_reconfirmation_required": true,
+        "site_reconfirmation_note": "demo-6 的批准对象是那个站点落点处的凸起体素；本 Demo 的落点（检测返回点本身）穿透对象不同，首次实机前必须先看 goal-collision 表，按现场确认结果决定是否保留本豁免（前缀不在白名单或深度超限时本来就整次拒绝）",
+        "allowed_prefixes": [
+          "observed_support_00_component_",
+          "observed_support_01_support_surface",
+          "observed_support_02_component_",
+          "observed_remaining_observed_unknown_occupied_"
+        ],
+        "prefix_note": "前缀写到**不带编号**的位置：body 相机每次扫描会把同一处体素重新编号（2026-11-09 实测：support_00 的凸起在两次扫描间从 component_01 变成 component_00，occupied 从 _101 变 _104），所以不能带 component 编号/尾号，否则下一帧豁免就失效（fail-closed 整次拒）。",
+        "added_2026_11_13": "`observed_support_02_component_` 是本 Demo 首次实机尝试时实际堵住落点的家族：端点预检对预放置点（检测点 +60 mm，BODY [680.1,-176.7,1030.7] mm）报 INVALID_GOAL_COLLISION，唯一穿透项是 `observed_support_02_component_00_protruding` **-0.61 mm**（其次最近的对象还有 +76 mm），6 次尝试全败。该盒在 curobo_model_base 下 [-512.1,283.3,481.9]/[268,220,89] mm，换算到 BODY 是 x 537..870 / y -346..-12 / z 791..1043 mm，**把整个落点区域（含检测点 z=970.7 mm）都包在里面**，属于支撑簇的粗合并 AABB（不是 0.6 mm 的真实障碍）。仅加在 goal_collision_waiver（只豁免实际穿透目标位姿的那个对象、↓20 mm）而**没有**加进 false_positive_voxels，避免把整族从碰撞世界删掉。",
+        "operator_approved": "2026-11-09 现场确认（demo-6 场景）：预放置点处穿透的这几个观测体素为误检，同意豁免。该批准只对 demo-6 的站点有效，本 Demo 需现场重新确认",
+        "approval_context": {
+          "measured_penetration_mm": 16.8,
+          "objects": {
+            "observed_support_00_component_00/01_protruding": -16.8,
+            "observed_support_01_support_surface_000": -6.3,
+            "observed_remaining_observed_unknown_occupied_<N>": -2.3
+          },
+          "measured_from": "demo-6 证据：tmp/11.9/demo6-z20-dry、tmp/11.9/demo6-v3-dry、worklog/evidence/demo-runs/right_arm_liaopan_dmp_place_v1/run_1794215092851725227 的 *-goal-collision.json",
+          "why": "demo-6 检测点作为落点时 cuRobo 报 INVALID_GOAL_COLLISION；抬高 20 mm 后穿透 16.8 mm 仍全在那个凸起体素上，现场判定为误检（非真实结构）"
+        },
+        "note": "只豁免**实际穿透目标位姿**的对象（从 INVALID_GOAL_COLLISION 表自动提取），以 ignore_cuboid_ids 下发；前缀不在白名单或深度超上限（20 mm）则整次不豁免（fail-closed，保持默认拒绝）。每次豁免写 goal-collision-waiver-<label>.json。白名单只覆盖白名单里的家族，不要扩展成整个 observed_support_。风险提示：2026-11-09 曾开过更宽的豁免（observed_support_/observed_remaining_structure_）导致 cuRobo 绕行并在实机撞到结构（983092 保护停）——所以本 Demo 仍保留 5° 水平硬门限与同因早停。",
+        "disabled_reason": "Historical station exemptions are not commissioned for AA0P0 V1.2."
+      },
+      "start_collision_waiver": {
+        "enabled": false,
+        "max_penetration_mm": 5,
+        "allowed_prefixes": [
+          "observed_remaining_observed_unknown_occupied_"
+        ],
+        "operator_approved": "2026-11-09 现场选择（demo-6）：起点被单个观测体素穿透 3.1 mm，现场确认该体素为误检；该批准只对 demo-6 的站点有效，本 Demo 需现场复核",
+        "note": "仅针对 INVALID_START_COLLISION（起点自检）。只豁免实际穿透且前缀在白名单、深度 ≤ 5 mm 的对象，以 ignore_cuboid_ids 从碰撞世界排除后重规划同一段；任一对象越界则整次不豁免（fail-closed）。每次豁免写 start-collision-waiver-<label>.json，指标写 start-collision-<label>.json。注意：该对象被整体排除后，路径也可能从该处经过 —— 只对确认过的误检体素开启。",
+        "disabled_reason": "Historical station exemptions are not commissioned for AA0P0 V1.2."
+      },
+      "release_raw": 400,
+      "release_readback_tolerance_raw": 60,
+      "post_release_retreat": {
+        "enabled": true,
+        "axis_body": [
+          -1,
+          0,
+          0
+        ],
+        "distance_m": 0.04,
+        "speed_mm_s": 20,
+        "source": "沿用 demo-2 / demo-6 / demo-5 的料盘放置链路 retreat 段（松爪后沿 BODY x− 退出再回 center）",
+        "distance_note": "沿用 demo-2/demo-6 的 40 mm。本 Demo 的放置点就是检测返回点（预放置点高 60 mm），x− 后退方向的关节余量必须在首次干跑/分段实机时复核；若越软限位，controller_body_move 会沿同方向自动缩短行程并记录 clamped_mm。",
+        "note": "松爪后先沿 BODY x− 退出，再从脱离位姿规划回 center。demo-5/6 实测：直接规划 center 时工具卡在槽里斜向抽出，控制器报 983092 碰撞并锁存保护停。"
+      },
+      "attach_payload_collision": false,
+      "keep_detected_yaw": false,
+      "yaw_target_deg": 0,
+      "yaw_target_note": "沿用 demo-2/demo-6：末端 yaw 必须为 0（BODY yaw = 0，水平）；由 validate_level_path 的 final_yaw_rad 硬校验。",
+      "authorization": "RIGHT SCENE_AWARE SUPERVISED"
+    },
+    "return_center": {
+      "enabled": true,
+      "goal_contract": "ares_r.manipulation.task_contract.center_goal",
+      "goal_source": "config/named_poses.json:poses.center.arms.right.body_tcp_target_m_rad",
+      "ik_seeds_rad": [
+        [
+          -4.1196,
+          -0.0124,
+          -1.5085,
+          -2.3876,
+          1.2141,
+          3.5746
+        ],
+        [
+          -4.189898,
+          0.002825,
+          -1.491076,
+          0.713551,
+          -1.313154,
+          0.469005
+        ]
+      ],
+      "ik_seeds_note": "center 目标 IK 的关节初值（≤3 行×6 关节），与 demo-0 / demo-7 的同一组已验证值；只影响数值 IK 的求解起点，目标点仍是 center_goal()，成不成功仍由 worker 的 position/orientation 残差合同（≤3 mm / ≤3°）判定。",
+      "ik_seeds_reason": "2026-11-13 demo-7 实机教训（同一条共享回 center 链路）：深位落料+后退后手臂停在腕部翻转分支，只用「当前关节 + 小偏置」当初值时目标 IK 会停在十几毫米的残差上（RUNTIME_GOAL_IK_NO_ACCEPTED_CANDIDATE），而 center 本身可达。",
+      "arrival_tolerance": {
+        "position_m": 0.003,
+        "orientation_deg": 3,
+        "note": "check_center 合同"
+      },
+      "authorization": "RIGHT SCENE_AWARE SUPERVISED"
+    }
+  },
+  "safety": {
+    "require_authorization_phrase": true,
+    "require_onsite_observer_confirmed": true,
+    "one_shot_per_output_directory": true,
+    "never_clear_controller_errors": true,
+    "abort_on_protective_stop": true,
+    "verify_goal_collision_before_dispatch": true
+  },
+  "notes": [
+    "本 Demo 是 demo-2（right_arm_liaopan_hongganxiang_place）的参数级拷贝：链路、脚本、开工自检、回 center 合同、误检体素策略、松爪后退都不变，差异只有「抓取配置 ID9」与「预放置/下降几何」；全程不发 /api/operations/base-move。源 Demo（demo-2）保持原样，本 Demo 只在 demos/right_arm_liaopan_cheng_place_v1 内改参数。",
+    "与 demo-2 的差异：① 抓取配置 ID3 → **ID9**（命令 320,2,9,1,1,0）；② 预放置点 = 5700 检测返回点 **BODY z+60 mm**（x/y 不偏移；demo-2 是检测点 + 泊位偏移 [70,-315,303] mm）；③ 下降量 30 mm → **60 mm**，放置点 = **检测返回点本身**（demo-2 的放置点是 lower_middle 泊位参考点）。其余（yaw 0、5° 水平门限、规划器全程水平、误检体素策略、松爪后 x− 40 mm、回 center）与 demo-2 相同。",
+    "料盘的抓取+抬升+底盘转场请用之前的链路完成，本 Demo 从「已在放置站位且已持料盘」开始。",
+    "开工自检在每次运行的最前面：站点速度上限必须为 0.2 rad/s（site-ceiling.json）、控制器 TCP 必须为 tool_id=3（tool-binding.json），任一不符即拒绝且不运动。",
+    "预放置点 = 5700 ID9 检测返回点 + preplace_offset_body_m；实际用到的坐标、偏移量、当前 TCP 到预放置点的位移都会写入 01-dmp-place/preplace-offset.json（目录名沿用共享脚本布局）。",
+    "placement 端点不再引用控制台六泊位注册表（berth_reference 只作沿革记录，代码不读）：落点完全由当次 ID9 检测返回点决定，检测点漂移会直接改变落点，实机前必须目视核对落点。",
+    "误检体素整族排除与落点穿透豁免：只保留 demo-6 已确认的三个家族，且**只在真出现 INVALID_GOAL_COLLISION / INVALID_START_COLLISION 时**按当次净空表的真实名字排除（不做规划前预排除）。2026-11-11 现场已确认曾被认为是误检的体素其实是真障碍（操作员看错），因此实际规划出现的真实障碍照旧 fail-closed。",
+    "规划器全程水平（`hard_level_manifold`）：放置腿改为 EXPLICIT + 水平流形种子，显式姿态沿整条路径参与优化；仍保留 5° 硬门限、yaw 0 与同因早停的事后复核。",
+    "每段规划都要求 base_pose_revision 不变，否则目标作废；检测点会随批次漂移，预放置点按当次检测结果计算。",
+    "已知控制器瞬态 errcode=4128769（servo 激活前 0 采样、无运动、关节未变）本 Demo 内置与 demo-0/demo-2/demo-5/demo-6 同款的单次自动重试。"
+  ],
+  "source_parameters_sha256": "864918a9c37e840a9f427646f4dca4e8b203a5fe5f6b4be349a00540a7eac74d",
+  "scan_yield_pose": {
+    "label": "PRESCAN_START",
+    "captured_at_unix": 1794556417.9092593,
+    "captured_at_local": "2026-11-13 15:53:38",
+    "arm": "right",
+    "tool_id": 3,
+    "joints_rad": [
+      -3.143058381095618,
+      0.3357851165216655,
+      -1.6147363869772553,
+      -3.2210358523503704,
+      -0.5523881561428705,
+      -1.5200672848881303
+    ],
+    "joints_deg": [
+      -180.08398,
+      19.23907,
+      -92.51758,
+      -184.55176,
+      -31.64951,
+      -87.09344
+    ],
+    "T_body_tcp": [
+      [
+        0.000008397416561505184,
+        0.0000024171259157310964,
+        0.9999999999618204,
+        0.737952126077148
+      ],
+      [
+        -0.9999999996342109,
+        0.000025711136863877336,
+        0.000008397354411695324,
+        -0.4103023467063941
+      ],
+      [
+        -0.000025711116565432723,
+        -0.9999999996665475,
+        0.0000024173418219734536,
+        1.20156806140884
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "tcp_body_mm": [
+      737.952,
+      -410.302,
+      1201.568
+    ],
+    "rotation_matrix": [
+      [
+        0.000008397,
+        0.000002417,
+        1
+      ],
+      [
+        -1,
+        0.000025711,
+        0.000008397
+      ],
+      [
+        -0.000025711,
+        -1,
+        0.000002417
+      ]
+    ],
+    "tool_plus_Z_body": [
+      1,
+      0.000008,
+      0.000002
+    ],
+    "tool_plus_X_body": [
+      0.000008,
+      -1,
+      -0.000026
+    ],
+    "level": {
+      "forward_tilt_deg": 0.0001,
+      "finger_axis_tilt_deg": 0.0015,
+      "max_level_error_deg": 0.0015,
+      "yaw_deg": 0.0005,
+      "roll_branch_nearest": 0
+    },
+    "controller_status": {
+      "errcode": 0,
+      "protective_stop": false,
+      "enabled": true,
+      "in_position": true
+    },
+    "provenance": {
+      "leveling_run": "tmp/11.13/joint-target/run_1794556305416945771",
+      "leveling_plan": "PLAN_285ba9b620504c7c88cd2924f6bed45c",
+      "leveling_execution": "worklog/evidence/operations-execution/1794556321141523765",
+      "leveling_target_file": "tmp/11.13/level-target.json",
+      "note": "末端按 level_rotation(yaw=0, branch=0) 调平，TCP 位置基本未变（位移约 1.3 mm）"
+    },
+    "usage": "Goal semantic pose only; fresh attached-object scene-aware cuRobo required. No old trajectory replay."
+  },
+  "capability_version": "1.3",
+  "motion_backends": {
+    "scan_yield": "JAKA_MOVEL",
+    "preplace": "CUROBO_SERVOJ",
+    "center": "JAKA_MOVEL"
+  },
+  "movel_profile": {
+    "speed_mm_s": 20,
+    "acceleration_mm_s2": 100,
+    "physical_commissioned": false,
+    "stage_speed_mm_s": {
+      "scan_yield": 35,
+      "center": 20
+    }
+  },
+  "task_tcp_offset_m_rad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "additional_tcp_local_z_deg": 0,
+  "execution_enabled": true,
+  "candidate_policy": {
+    "level_reference": "NOMINAL_ZERO_BIAS_WITH_CUROBO_HARD_LEVEL_MANIFOLD",
+    "endpoint_rejection": "STOP_NO_SOLVER_RETRY",
+    "raw_target_and_collision_geometry": "UNCHANGED",
+    "delivery": "DEVELOPMENT_ONLY_PENDING_PHYSICAL_TEST",
+    "source_version": "1.1"
+  }
+}

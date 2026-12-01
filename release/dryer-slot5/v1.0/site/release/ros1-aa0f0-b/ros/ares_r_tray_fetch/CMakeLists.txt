@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.0.2)
+project(ares_r_tray_fetch)
+find_package(catkin REQUIRED COMPONENTS actionlib actionlib_msgs message_generation rospy)
+catkin_python_setup()
+add_action_files(FILES FetchHold.action)
+generate_messages(DEPENDENCIES actionlib_msgs)
+catkin_package(CATKIN_DEPENDS actionlib actionlib_msgs message_runtime rospy)
+catkin_install_python(PROGRAMS scripts/fetch_hold_node.py scripts/fetch_hold_client.py DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})
