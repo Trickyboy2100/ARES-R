@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "demo_id": "right_arm_shaiwang_cheng_place_v1",
+  "name": "秤上：筛网放置（预放置检测点上方100mm → 下降100mm到检测点） → 回center",
+  "version": "1.2.0",
+  "category": "manipulation",
+  "demo_type": "CANDIDATE",
+  "strategy": "dmp_place",
+  "commissioning_state": "CANDIDATE_UNVERIFIED_PLACE_CENTER",
+  "commissioning_history": [
+    {
+      "run_id": "run_1794550255916757833",
+      "date": "2026-11-13",
+      "result": "PLACE_OK_CENTER_FAILED_GOAL_IK",
+      "detail": "放置段完整成功（ID8 检测 [709.6,-212.7,1033.9]mm → 预放置 z+100 → 到位 1.26mm → MoveL 下降 100.02mm → 松爪 → 后退 39.99mm）；回 center 三次尝试全部 RUNTIME_GOAL_IK_NO_ACCEPTED_CANDIDATE（position=0.012646m / orientation=9.903°），原因是目标 IK 只有「当前关节+小偏置」初值时落在局部极小（center 本身可达）"
+    },
+    {
+      "date": "2026-11-13",
+      "change": "stages.return_center.ik_seeds_rad（demo-0 已验证的 2 行初值）+ 证据 02-return-center/center-ik-seeds.json；revision V3，demo.json 1.1.0",
+      "state": "FIXED_NOT_RE_RUN"
+    },
+    {
+      "run_id": "console_580b223c75de44d883de84d4ef0d0b1a",
+      "date": "2026-11-13",
+      "result": "PREPLACE_PROTECTIVE_STOP_SINGULARITY",
+      "detail": "预放置段【远端斜向进点：TCP [725.8,-318.5,1228.9] → 目标 [632.4,-217.0,1133.6] mm】执行时控制器报 errcode=983064「Protective stop since it's nearby singularity position」；保护停锁存，需示教器清除；下一次运行从另一姿态进预放置点则成功"
+    },
+    {
+      "run_id": "console_176d6bb9f78045b692ce2694ed6e8f2f",
+      "date": "2026-11-13",
+      "result": "PREPLACE_OK_DESCEND_SDK_SESSION_LOST",
+      "detail": "预放置到位（误差 1.28 mm、夹爪 raw 67 持物）后，下降段起步前读控制器 TCP 返回 tcp position failed: (-3,)（SDK 只读会话损坏），脚本抛异常、下降一次都没派发（零运动）"
+    },
+    {
+      "date": "2026-11-13",
+      "change": "scripts/run_dmp_place_demo.py 新增 sdk_read()：controller_body_move 起步前所有只读查询（robot status / tool id / limit / collision / TCP / joints）4 次重试 + 第 2 次失败后重建一次只读会话，仍失败则 fail-closed；demo.json 1.2.0",
+      "state": "FIXED_NOT_RE_RUN"
+    }
+  ],
+  "description": "demo-5（right_arm_dmp_place_v1）的筛网放置到**秤（称重）上**的拷贝：起点就在秤/称重工位（底盘全程不动，无转场、无抓取段）：5700 抓取配置 **ID8**（320,2,8,1,1,0）检测 → 预放置点 = 检测返回点 **BODY z+100 mm**（x/y 不偏移）→ cuRobo 规划（硬水平 + FAST/QUALITY 多轮）→ 控制器 MoveL 下降 **100 mm** → 放置点即检测返回点 → 松爪回读确认 → 沿 BODY x− 后退 → 回全局 center 并按 3 mm / 3° 复核。开工前强制自检：站点速度上限必须 0.2 rad/s、控制器 TCP 必须 tool_id=3。",
+  "relationship": {
+    "role": "EXTRACT",
+    "parent_task_family": "SIFT_COMPLETE_PICK_PLACE",
+    "extracted_from_demo": "right_arm_dmp_place_v1",
+    "extracted_from_revision": "DMP_PLACE_2026_11_09_V9",
+    "extracted_stages": ["dmp_place", "return_center"],
+    "differences_from_parent": [
+      "epic_grasp_config_id = 8（命令 320,2,8,1,1,0；父版本为 ID2）",
+      "preplace_offset_body_m = [0.0, 0.0, 0.1]（预放置点 = 检测返回点正上方 100 mm；父版本 [-0.023, -0.410, 0.100]）",
+      "descent_m = 0.1 → 放置点 = 预放置点下方 100 mm = 检测返回点本身（父版本落点是偏移后的位置）"
+    ],
+    "place_reference": "SHAIWANG_CHENG_PLACE_2026_11_13_V2_ID8_Z100_D100",
+    "place_contact_reference": "right_arm_dmp_place_v1"
+  },
+  "scope": {
+    "active_arm": "right",
+    "inactive_arm": "HOLD_CURRENT",
+    "base": "STATIONARY_AT_SITE_STATION",
+    "station_id": "PLACE_STATION",
+    "station_id_note": "秤/称重工位记为已登记的 PLACE_STATION（与并行 demo demo-1-liaopan-placeto-cheng 同一记法）：只作记录，本 Demo 不发任何底盘指令，也不读取任何站位坐标做运动计算（手臂目标全部是 BODY 系，随当次 5700 检测自洽）",
+    "requires_initial_center": false,
+    "requires_payload_in_hand": true,
+    "payload": "SHAIWANG",
+    "arbitrary_scene_commissioned": false
+  },
+  "parameters": {
+    "demo_parameters": "demos/right_arm_shaiwang_cheng_place_v1/parameters.json",
+    "stations_config": "config/manipulation_stations.json"
+  },
+  "freshness_policy": {
+    "observation": "FRESH_EPIC_DETECTION_PER_RUN",
+    "robot_state": "FRESH_BEFORE_EACH_STAGE",
+    "scene": "FRESH_PER_STAGE",
+    "base_pose": "NOT_MOVED_DEMO_SENDS_NO_BASE_COMMAND",
+    "trajectory": "NEW_EACH_RUN_NEVER_REUSED_ACROSS_RUNS"
+  },
+  "execution": {
+    "entrypoint": "scripts/run_dmp_place_demo.py",
+    "demo_id_argument": "right_arm_shaiwang_cheng_place_v1",
+    "entrypoint_note": "与 demo-5 / demo-6 共用同一个脚本；本 Demo 用 --demo-id 选择自己的 parameters.json 与证据目录（差异全部在 parameters.json，代码路径不变）",
+    "prepare_command": "PYTHONPATH=src .venv/bin/python scripts/run_dmp_place_demo.py --demo-id right_arm_shaiwang_cheng_place_v1 --stage all",
+    "run_command": "PYTHONPATH=src .venv/bin/python scripts/run_dmp_place_demo.py --demo-id right_arm_shaiwang_cheng_place_v1 --stage all --execute --authorization 'RIGHT DMP PLACE' --onsite-observer-confirmed",
+    "stop_command": "PYTHONPATH=src .venv/bin/python scripts/run_dmp_place_demo.py --stop",
+    "authorization_phrase": "RIGHT DMP PLACE",
+    "motion_api_authorization": "RIGHT SCENE_AWARE SUPERVISED",
+    "motion_api_authorization_note": "`/api/operations/execute` is validated by canonical_backend against exactly RIGHT SCENE_AWARE SUPERVISED; the operator-facing phrase above only guards this CLI (and must stay identical to demo-5/6 because the console shares one dmp_place command).",
+    "stage_selector": ["all", "place", "place_center", "center"],
+    "webui_console_alias": "demo-7-shaiwang-placeto-cheng",
+    "webui_console_url": "/demo-console",
+    "canonical_start_api": "/api/demo-console/start",
+    "canonical_stop_api": "/api/operations/stop",
+    "auto_start": false
+  },
+  "safety": {
+    "require_authorization_phrase": true,
+    "require_onsite_observer_confirmed": true,
+    "one_shot_per_output_directory": true,
+    "never_clear_controller_errors": true,
+    "abort_on_protective_stop": true,
+    "verify_goal_collision_before_dispatch": true,
+    "assert_level_tolerance_deg": 5.0,
+    "assert_vertical_descent_gate": false,
+    "assert_site_speed_ceiling_rad_s": 0.2,
+    "assert_controller_tool_id": 3
+  },
+  "commissioning_evidence": "demos/right_arm_shaiwang_cheng_place_v1/README.md"
+}

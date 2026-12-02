@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "authoritative_frame": "body",
+  "frame_axes": "+X forward/north, +Y left/west, +Z up",
+  "units": {
+    "translation": "m",
+    "rotation": "rad",
+    "joint": "rad"
+  },
+  "execution_routes": {
+    "direct": "BODY target -> arm BASE -> active TCP IK -> guarded JAKA joint_move",
+    "curobo": "BODY target -> arm planning frame -> cuRobo trajectory -> supervised JAKA servo_j"
+  },
+  "poses": {
+    "zero": {
+      "description": "All six joints at controller zero; arms extend northwest/northeast.",
+      "commissioning": "commissioned",
+      "commissioned_routes": {
+        "left": "guarded_direct_movej",
+        "right": "guarded_direct_movej"
+      },
+      "commissioned_at": "2026-09-08",
+      "arms": {
+        "left": {
+          "joint_rad": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_body_tcp_m_rad": [
+            0.631428602,
+            0.814907759,
+            1.217041,
+            1.455923222,
+            -0.032709492,
+            2.420544341
+          ]
+        },
+        "right": {
+          "joint_rad": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_body_tcp_m_rad": [
+            0.675478174,
+            -0.877653235,
+            1.212926,
+            -1.166231127,
+            1.480549491,
+            -1.854739504
+          ]
+        }
+      }
+    },
+    "ready": {
+      "description": "Normalized hand-posed posture: symmetric BODY positions and forward-facing physical grippers.",
+      "commissioning": "commissioned",
+      "commissioned_routes": {
+        "left": "guarded_direct_movej",
+        "right": "guarded_direct_movej+curobo_plan_cspace_to_supervised_servoj"
+      },
+      "commissioned_at": "2026-09-08",
+      "arms": {
+        "left": {
+          "body_tcp_target_m_rad": [
+            0.38,
+            0.16,
+            1.2,
+            -1.570796327,
+            0,
+            3.141592654
+          ],
+          "ik_joint_rad": [
+            0.016893927283436305,
+            -0.6078398439759377,
+            1.9162280694550566,
+            2.9916060399972535,
+            -0.9896059168102044,
+            0.0539592451786899
+          ]
+        },
+        "right": {
+          "body_tcp_target_m_rad": [
+            0.38,
+            -0.16,
+            1.2,
+            -1.570796327,
+            0,
+            0
+          ],
+          "ik_joint_rad": [
+            -0.7658204029812459,
+            -0.5893010544926536,
+            1.5598121438955808,
+            -2.526408856512353,
+            -1.5685312665380422,
+            1.0418009229320166
+          ]
+        }
+      }
+    },
+    "forward": {
+      "description": "Both arms extend toward BODY +X with mirrored Y positions.",
+      "commissioning": "commissioned",
+      "commissioned_routes": {
+        "left": "guarded_direct_movej",
+        "right": "guarded_direct_movej"
+      },
+      "commissioned_at": "2026-09-08",
+      "arms": {
+        "left": {
+          "joint_rad": [
+            0,
+            0.9599310885968813,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_body_tcp_m_rad": [
+            0.814,
+            0.2,
+            1.217,
+            1.456,
+            -0.033,
+            1.461
+          ]
+        },
+        "right": {
+          "joint_rad": [
+            0,
+            0.9599310885968813,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_body_tcp_m_rad": [
+            0.891,
+            -0.199,
+            1.213,
+            -1.166,
+            1.481,
+            -0.895
+          ]
+        }
+      }
+    },
+    "up": {
+      "description": "Both arms toward BODY +Z; grippers forward and finger-closing direction vertical.",
+      "commissioning": "commissioned",
+      "commissioned_routes": {
+        "left": "guarded_direct_movej",
+        "right": "guarded_direct_movej"
+      },
+      "commissioned_at": "2026-09-08",
+      "arms": {
+        "left": {
+          "joint_rad": [
+            -1.5707963267948966,
+            1.0471975511965976,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_body_tcp_m_rad": [
+            0.358,
+            0.582,
+            1.808,
+            -0.093,
+            0.588,
+            0.825
+          ]
+        },
+        "right": {
+          "joint_rad": [
+            1.5707963267948966,
+            1.0471975511965976,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_body_tcp_m_rad": [
+            0.396,
+            -0.614,
+            1.866,
+            0.427,
+            0.002,
+            0.695
+          ]
+        }
+      }
+    },
+    "side": {
+      "description": "Left arm toward BODY +Y and right arm toward BODY -Y.",
+      "commissioning": "commissioned",
+      "commissioned_routes": {
+        "left": "guarded_direct_movej",
+        "right": "guarded_direct_movej"
+      },
+      "commissioned_at": "2026-09-08",
+      "site_visual_confirmation": "confirmed after manual reposition; side pose visually acceptable",
+      "arms": {
+        "left": {
+          "joint_rad": [
+            0,
+            -1.0471975511965976,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_body_tcp_m_rad": [
+            -0.037,
+            1.006,
+            1.217,
+            1.456,
+            -0.033,
+            -2.815
+          ]
+        },
+        "right": {
+          "joint_rad": [
+            0,
+            -1.0471975511965976,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected_body_tcp_m_rad": [
+            -0.069,
+            -1.076,
+            1.213,
+            -1.166,
+            1.481,
+            -2.902
+          ]
+        }
+      }
+    },
+    "folded": {
+      "description": "Right arm folds the held tray in front of the body so it leaves the body-camera view (BODY z=1.20 m, radius 0.295 m, azimuth -35.5 deg). Tray held level: tool Y along BODY +Z, tool Z toward BODY +Y -- the only orientation that is both level and left-facing for this grip (compare `ready`, whose right arm has tool Y = BODY -Z and would tip the tray). This is the only pose here that is commissioned while holding a payload. Left arm is recorded at its measured parked joints and was not part of this commissioning.",
+      "commissioning": "commissioned",
+      "commissioning_scope": "right arm only: IK/FK 6.0e-6 m / 0.0034 deg; trip 39.49 deg of the 150 deg native cap; BODY y=-0.172 m satisfies the y<=-0.070 m central-slab exclusion; arm-link vs body-chassis and non-adjacent self-collision clear; executed live twice at 0.10 rad/s on 2026-09-28. NOT verified: cuRobo point-cloud-level collision for the carried tray, left-arm path. Left joint_rad is the measured parked reading (3 dp), not a designed target.",
+      "commissioned_routes": {
+        "right": "jaka_right_supervised_path_v6_pick supervised_path"
+      },
+      "commissioned_at": "2026-09-28",
+      "arms": {
+        "left": {
+          "joint_rad": [
+            0.07,
+            -0.106,
+            0.92,
+            0.446,
+            0.144,
+            5.706
+          ]
+        },
+        "right": {
+          "body_tcp_target_m_rad": [
+            0.24046081948236367,
+            -0.17163989128810897,
+            1.2,
+            1.5707963267948966,
+            0.0,
+            3.141592653589793
+          ],
+          "ik_joint_rad": [
+            -3.455498892536459,
+            1.331083004008305,
+            -2.100110381841644,
+            -2.9634403896316264,
+            1.6001915371217963,
+            -4.899765010805292
+          ],
+          "expected_body_tcp_m_rad": [
+            0.23959,
+            -0.16989,
+            1.19997,
+            1.570729,
+            -9e-06,
+            2.35616
+          ]
+        }
+      }
+    },
+    "center": {
+      "description": "Right-arm BODY-axis-aligned center. TCP Y=-0.090m; original X/Z retained. TCP +X=BODY +X, +Y=BODY -Z, +Z=BODY +Y. Left definition unchanged.",
+      "commissioning": "commissioned",
+      "commissioning_scope": "RIGHT ONLY; fresh-scene cuRobo and native ServoJ, actual TCP readback after local FK-residual refinement.",
+      "commissioned_routes": {
+        "right": "jaka_right_supervised_path_v6_pick supervised_path (planned by ares_r.motion.production_scene_worker cspace)"
+      },
+      "commissioned_at": "2026-11-17",
+      "evidence": "worklog/evidence/2026-11-17-right-center-normalization/1794884278676811002",
+      "source": "worklog/evidence/2026-11-17-right-center-normalization/1794884278676811002/right_center_pose.json",
+      "arms": {
+        "left": {
+          "joint_rad": [
+            0.069936,
+            -0.106317,
+            0.919713,
+            0.445531,
+            0.144037,
+            5.706063
+          ]
+        },
+        "right": {
+          "body_tcp_target_m_rad": [
+            0.3583093030168863,
+            -0.09,
+            1.0278356006116391,
+            -1.5707963267948966,
+            0.0,
+            0.0
+          ],
+          "ik_joint_rad": [
+            -4.150623726168465,
+            0.005416661479761656,
+            -1.483911740973456,
+            -5.529308484481197,
+            -1.266024628909939,
+            0.4398856601995197
+          ],
+          "expected_body_tcp_m_rad": [
+            0.3583103115460162,
+            -0.09000299358957703,
+            1.027839598058544,
+            -1.5707971700433117,
+            -2.616506132491203e-05,
+            -2.0630737213256367e-05
+          ],
+          "revision": "RIGHT_CENTER_BODY_AXES_Y_MINUS_90MM_20261117_V1",
+          "controller_tool_binding": {
+            "tool_id": 3,
+            "pose_mm_rad": [
+              -5.048999786376953,
+              -29.89800071716309,
+              167.7890014648438,
+              -0.04075343800467916,
+              -0.05733406644802809,
+              1.59116428882754
+            ]
+          },
+          "normalization_evidence": "worklog/evidence/2026-11-17-right-center-normalization/1794884278676811002"
+        }
+      }
+    }
+  }
+}

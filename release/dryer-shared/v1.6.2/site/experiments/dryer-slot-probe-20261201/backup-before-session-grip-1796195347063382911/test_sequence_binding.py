@@ -1,0 +1,37 @@
+"""Validate opt-in binding and stop/failure propagation with fake motion driver."""
+import importlib.util,sys,tempfile,json,types
+from pathlib import Path
+from unittest.mock import patch
+source=Path(sys.argv[1])
+spec=importlib.util.spec_from_file_location('ares_r.motion.manual_pose_sequence',source)
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+body=dict(sequence_scope='DRYER_B_V1',control_mode='JAKA_MOVEL',arm='right',frame='BODY',translation_unit='m',rotation_unit='rad',linear_speed_mm_s=100,sequence_body_poses=[[.7,-.2,.9,0,0,0],[.75,-.2,.9,0,0,0]])
+for bad in ({'arm':'left'},{'control_mode':'CUROBO_SERVOJ'},{'sequence_scope':'other'},{'translation_unit':'mm'},{'sequence_body_poses':[[float('nan')]*6]*2}):
+ with patch.object(m,'sha',return_value='hash'):
+  try:m.bind_sequence(dict(target_body_m_rad=body['sequence_body_poses'][0],files={}),dict(body,**bad),Path('/tmp'));raise AssertionError('invalid binding accepted')
+  except ValueError:pass
+with patch.object(m,'sha',return_value='hash'):
+ manifest=dict(target_body_m_rad=body['sequence_body_poses'][0],files={})
+ m.bind_sequence(manifest,body,Path('/tmp'))
+ assert manifest['sequence_body_poses']==body['sequence_body_poses'] and len(manifest['files'])==4
+calls=[]
+class Session:
+ def __init__(self,*args,**kwargs):self.process=None;self.snapshot=lambda arm:None;calls.append('open')
+ def __enter__(self):return self
+ def __exit__(self,*args):calls.append('close')
+class Driver:
+ def __init__(self,*args,**kwargs):pass
+class Motion:
+ def __init__(self,*args):pass
+ def prepare(self,segment,out):calls.append('prepare');return {}
+ def execute(self,segment,prepared,out):calls.append('execute');raise RuntimeError('TEST_CONTROLLER_FAULT')
+with tempfile.TemporaryDirectory() as tmp,patch.multiple(m,JakaMotionSession=Session,JakaMoveLDriver=Driver,StageMotion=Motion):
+ root=Path(tmp);provider=types.SimpleNamespace(root=root,stop=root/'stop',invalidate_scene=lambda reason:None)
+ try:m.execute_sequence(provider,manifest,root/'out');raise AssertionError('failure swallowed')
+ except RuntimeError as e:assert str(e)=='TEST_CONTROLLER_FAULT'
+ assert calls==['open','prepare','execute','close']
+ calls.clear();provider.stop.write_text('STOP')
+ try:m.execute_sequence(provider,manifest,root/'stopped');raise AssertionError('stop ignored')
+ except RuntimeError as e:assert str(e)=='STOP_REQUESTED'
+ assert calls==['open','close']
+print('PASS: explicit scoped binding, invalid pose/units rejected, first failure stops entire sequence, stop prevents dispatch')
