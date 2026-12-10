@@ -22,9 +22,11 @@ PAGES = [
     ('09-maintenance.md', '维护与下一步'),
     ('10-repository-guide.md', '版本、目录与安全更新'),
     ('11-current-status.md', '近期进展与待办'),
+    ('12-ros-feedback.md', 'ROS Feedback 接口与状态'),
     ('13-concrete-uvw.md', '抗折抗压工位 U / V / W'),
     ('14-scale-v3.md', '天平料盘与筛网 V3.0'),
     ('15-business-action-registry.md', '业务状态与 ROS 动作登记'),
+    ('16-ros-r12-delivery.md', 'ROS1 R12 · 16 项交付'),
 ]
 
 
@@ -66,6 +68,8 @@ def catalog_markdown(entries):
         'D1/D2为本版分配提案；Utility-05为预留能力。全部清单包含开发与交付目标，Delivered状态仅在明确交付项上成立。',
     ]
     parts.extend([
+        '## 当前 ROS 交付',
+        '[R12 · 16 项功能块](16-ros-r12-delivery.md)包含烘干机六取六放、两项右臂复位及实机通过的双臂转场收臂和恢复。',
         '## 新候选与业务映射',
         '[天平料盘与筛网 V3.0](14-scale-v3.md)记录四个候选版本。'
         '[抗折抗压工位 U / V / W](13-concrete-uvw.md)记录四个开发候选。'
@@ -233,7 +237,7 @@ def build(check=False):
         if index + 1 < len(PAGES):
             following = '<a href="#page-{}">{} →</a>'.format(index + 1, html.escape(PAGES[index + 1][1]))
         sections.append('<article class="page" id="content-{0}" data-route="page-{0}" {1}>{2}<p class="source">文档源 · docs/demo-handbook/{3}</p><div class="pager">{4}{5}</div></article>'.format(index, 'hidden' if index else '', render_markdown(text), html.escape(name), previous, following))
-    generated[OUTPUT] = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARES-R · 功能手册</title><style>' + STYLE + '</style></head><body><header><strong>ARES-R · 功能手册</strong><a href="/demo-console">Demo Console</a><span class="version">v0.4 · 2026-12-09</span><button id="print">打印 / PDF</button></header><div class="layout"><aside><label for="search">搜索编号、对象或状态</label><input id="search" type="search" placeholder="例如 RB2P5、筛网、ID3"><div id="searchStatus" aria-live="polite"></div><nav aria-label="手册目录">' + nav + '</nav><p class="note">原生与ROS分别记录。此处为文档快照，实时任务状态见Demo Console。</p></aside><main>' + ''.join(sections) + '</main></div><script>' + SCRIPT + '</script></body></html>\n'
+    generated[OUTPUT] = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARES-R · 功能手册</title><style>' + STYLE + '</style></head><body><header><strong>ARES-R · 功能手册</strong><a href="/demo-console">Demo Console</a><span class="version">v0.5 · 2026-12-10</span><button id="print">打印 / PDF</button></header><div class="layout"><aside><label for="search">搜索编号、对象或状态</label><input id="search" type="search" placeholder="例如 RB2P5、筛网、ID3"><div id="searchStatus" aria-live="polite"></div><nav aria-label="手册目录">' + nav + '</nav><p class="note">原生与ROS分别记录。此处为文档快照，实时任务状态见Demo Console。</p></aside><main>' + ''.join(sections) + '</main></div><script>' + SCRIPT + '</script></body></html>\n'
     for path, text in generated.items():
         if check:
             if not path.exists() or path.read_text() != text:

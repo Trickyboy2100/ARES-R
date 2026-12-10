@@ -1,8 +1,8 @@
 # ARES-R 功能手册
 
-v0.4 · 文档更新 2026-12-09
+v0.5 · 文档更新 2026-12-10
 
-本次新增天平 V3.0 候选、U/V/W 抗折抗压工位候选与业务状态映射。原生验证、ROS 接入和现场部署按版本分别记录。
+现场当前 ROS1 RunBlock 交付为 [R12 · 16 项](16-ros-r12-delivery.md)。双臂转移前收臂、转移后恢复均已通过实机验收。原生验证、ROS 接入和现场部署按版本记录。
 
 本手册记录业务编号、工位、取放流程和验收证据。日常使用从 `docs/CHEATSHEET_OFFLINE.md` 和网页 `/demo-console` 开始。
 
@@ -19,9 +19,11 @@ v0.4 · 文档更新 2026-12-09
 9. [维护与下一步](09-maintenance.md)
 10. [版本、目录与安全更新](10-repository-guide.md)
 11. [近期进展与待办](11-current-status.md)
-12. [抗折抗压工位 U / V / W](13-concrete-uvw.md)
-13. [天平料盘与筛网 · V3.0 候选](14-scale-v3.md)
-14. [业务状态与 ROS 动作登记](15-business-action-registry.md)
+12. [ROS Feedback 接口与状态](12-ros-feedback.md)
+13. [抗折抗压工位 U / V / W](13-concrete-uvw.md)
+14. [天平料盘与筛网 · V3.0 候选](14-scale-v3.md)
+15. [业务状态与 ROS 动作登记](15-business-action-registry.md)
+16. [ROS1 R12 · 16 项功能块交付](16-ros-r12-delivery.md)
 
 ## 常用功能
 

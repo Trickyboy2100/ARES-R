@@ -9,6 +9,12 @@
 | AAWU0-03 / RAWU0-03 | 姿态往返Turbo候选 | /ares_r/center_restore_turbo | 独立性能候选；48.359s样本只含一段实际运动 |
 | AAWU0-04 / RAWU0-04 | 双臂center/保存姿态 | block-02-center-restore-dual | 11月17日完整ROS实机通过；待交付 |
 | AAWU0-05 / RAWU0-05 | 镜像姿态准备与验证 | 现有镜像工具 | 目录预留；独立交付合同待确定 |
+| AAWU0-06 / RAWU0-06 | 右臂回 lower_center | RunBlock | R12 交付 |
+| AAWU0-07 / RAWU0-07 | 右臂直达 center | RunBlock | R12 交付 |
+| AAWU0-08 / RAWU0-08 | 转移前双臂收臂 | RunBlock | R12 实机通过、交付 |
+| AAWU0-09 / RAWU0-09 | 转移后双臂恢复 | RunBlock | R12 实机通过、交付 |
+
+见 [R12 启动与终态](16-ros-r12-delivery.md)。
 
 AW表示任务不绑定特定工位。实际执行仍使用当前工具、场景和保存姿态。Utility编号互不代替。
 

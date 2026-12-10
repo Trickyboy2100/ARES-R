@@ -55,6 +55,11 @@ D1/D2 按对象区分是本版命名提案，两者可以绑定同一实际底�
 
 U/V/W 的 Epic 模板和候选接口见[抗折抗压工位](13-concrete-uvw.md)。业务侧保留的别名和复核项见[业务状态登记](15-business-action-registry.md)。
 
+- `AAWU0-06 / RAWU0-06` 为右臂回 `lower_center`。
+- `AAWU0-07 / RAWU0-07` 为右臂直达 `center`。
+- `AAWU0-08 / RAWU0-08` 为转移前双臂收臂。
+- `AAWU0-09 / RAWU0-09` 为转移后双臂恢复。
+
 默认操作臂记录在参数 `arm=right`，版本、速度、Golden/Delivered 状态和算法模式均作为 metadata。未来左臂复用核心业务号时，新增明确变体及 arm 字段。
 
 完整跨工位任务采用独立 Scheme 编号，例如 `S-A0-B2-01`，关联多个 F/P 功能及导航。避免用单个取或放编号隐藏底盘转场。

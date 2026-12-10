@@ -13,7 +13,7 @@
 
 ## 接口形态
 
-Utility保持既有 `/ares_r/return_center`、`/ares_r/center_restore` ABI。业务取放复用 `/ares_r/run_block` 及registry，传业务ID、参数版本、目标槽位与请求标识。A/R新编号先建立显式映射，交付时附旧ID兼容关系。
+Utility保持既有 `/ares_r/return_center`、`/ares_r/center_restore` ABI。R12 的取放与复位、转场复用 `/ares_r/dryer/run_block`，传业务编号、参数版本、目标槽位与请求标识。完整交付清单见 [R12 使用说明](16-ros-r12-delivery.md)。A/R新编号先建立显式映射，交付时附旧ID兼容关系。
 
 `RunBlock`现有定义及服务位于 `release/ros1-business-blocks/ros/ares_r_manipulation_blocks/`。旧P05/L03泛指烘干箱能力，六槽ID明确目标；迁移时绑定到具体槽或要求slot参数，不能默认覆盖到另一槽。
 

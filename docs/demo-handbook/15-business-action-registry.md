@@ -1,6 +1,6 @@
 # 业务状态与 ROS 动作登记
 
-登记自业务侧的 `STATE2ACTION_REFDIC`，按 2026 年 12 月 9 日 R11 ROS1 客户端包核对。表中的绑定反映包内动作定义，现场启动资格另按对应版本验收。机器可读清单见本目录 `business-action-registry.json`。
+登记自业务侧的 `STATE2ACTION_REFDIC`，按 2026 年 12 月 9 日 R11 ROS1 客户端包核对。表中的绑定反映 R11 包内定义。现场可启动范围见 [R12 的 16 项交付清单](16-ros-r12-delivery.md)。机器可读清单见本目录 `business-action-registry.json`。
 
 整合时按状态号或业务代码查表。上层可保留原业务状态名。已有映射的条目用 `ros_binding` 的 block ID、泊位和版本对照已验收的机器人适配器。反馈按实际发送的 block ID 和对应请求匹配。待接入、待核对条目保留为空绑定。
 
