@@ -191,10 +191,10 @@
 </ul>
 <h2>D1 / D2 专机抓取</h2>
 <div class="table-wrap"><table><thead><tr><th>功能</th><th>原生 / ROS</th><th>可复用部分</th><th>新增绑定</th></tr></thead><tbody>
-<tr><td>D2 右列取筛网</td><td>AD1F0 / RD1F0</td><td>C0筛网夹持、延时验证、持物记录</td><td>专机取料模板、接近方向、槽内脱离距离、持稳姿态</td></tr>
-<tr><td>D1 左列取料盘</td><td>AD2F0 / RD2F0</td><td>A0料盘抓取链</td><td>专机取料模板、对象姿态、脱离通道、持稳姿态</td></tr>
+<tr><td>D2 右列取筛网</td><td>AD1F0 / RD1F0</td><td>Epic ID11 左列基准 + 独立筛网取料偏置</td><td>同帧示教取料偏置，验证取料和脱离路径</td></tr>
+<tr><td>D1 左列取料盘</td><td>AD2F0 / RD2F0</td><td>Epic ID11 直接定位，左列斜退</td><td>在地图 383 的 D1 左位验收新版完整流程</td></tr>
 </tbody></table></div>
-<p>上表保留历史候选编号。导航站与动作映射见 <a href="#page-1">编号与工位</a>。当前放置模板 ID2 只证明相关放置检测链可用。抓取ID与抓取姿态尚待读取或配置，不依据放置ID直接猜测。执行步骤为新鲜取料检测→预抓取→进入→闭合验证→脱离专机→持稳，槽内脱离轴以现场工装定义为准。</p>
+<p>上表保留历史候选编号。导航站与动作映射见 <a href="#page-1">编号与工位</a>。R11 V2.0 取料使用 ID11。需要实测左列没有料盘时 ID11 能否稳定返回同一基准，才能验证右列取料偏置。当前 R12 交付范围见 <a href="#page-16">R12 清单</a>。执行步骤为新鲜取料检测→预抓取→进入→闭合验证→脱离专机→持稳，槽内脱离轴以现场工装定义为准。</p>
 <h2>烘干箱六项抓取</h2>
 <div class="table-wrap"><table><thead><tr><th>原生 / ROS</th><th>泊位</th><th>工位</th><th>待绑定的接触与脱离</th></tr></thead><tbody>
 <tr><td>AB1F1 / RB1F1</td><td>上左</td><td>B1</td><td>该槽取料TCP、进入深度、脱槽路径</td></tr>
@@ -226,6 +226,9 @@
 <tr><td>AA0P0 / RA0P0</td><td>料盘→天平</td><td>9</td><td>[0,0,+60]</td><td>至本次 ID9 的绝对 XYZ</td><td>V1.2 原生完整放置成功</td></tr>
 </tbody></table></div>
 <p>以上数值是截至11月20日已保存的源参数，文档更新不会写回运动配置。每项姿态偏置、速度及工具选择以绑定的完整参数文件为准。</p>
+<h2>D 工位放置 V2.0 候选</h2>
+<p>R11 放置使用 Epic ID2。D1 左列料盘 <code>RD2P0</code> 使用 ID2 左列泊位及当前 V2.0 的零任务偏置，D2 右列筛网 <code>RD1P0</code> 使用同一 ID2 基准加独立筛网放置偏置。筛网取料和放置的偏置分开登记。现场配置及新版实机验收待完成。</p>
+<p>下面两节是历史原生实测记录，偏置和下降距离对应各自的历史版本。</p>
 <h2>AD1P0 · 筛网放 D2 右列</h2>
 <p>沿用 <code>right_arm_dmp_place_v1</code>、<code>demo-5-main-dmpplace</code>。检测ID2→预放[-23,-410,+100]mm→下降60mm→释放→退出40mm→center。完整结果为 PLACE_CENTER_COMPLETE。优先做现有执行器到ROS的接口适配及结果传播，复用原生成功链。</p>
 <h2>AD2P0 · 料盘放 D1 左列</h2>
