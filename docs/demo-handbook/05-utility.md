@@ -49,6 +49,6 @@ Turbo优先复用准备、资源所有权及planner生命周期优化；速度�
 | Scheme建议编号 | 旧名称 | 功能 | 当前结论 |
 |---|---|---|---|
 | S-A0-B2-01 | demo-2-main-graspplace | 料盘天平取→底盘转场→烘干箱下中放→返回 | 保留历史接续完成；最新参数全链待绑定 |
-| S-C0-D1-01 | demo-4-main-siftgrasp-dmpplace | 筛网天平取→底盘转场→专机放→恢复 | 当前base Console分派缺口须修复后验证 |
+| S-C0-D1-01（历史编号） | demo-4-main-siftgrasp-dmpplace | 筛网天平取→底盘转场→D2 专机右列放→恢复 | 当前base Console分派缺口须修复后验证 |
 
 后一卡片的 `sift_dmp_roundtrip` 在已审源码中缺少明确分支，会进入通用roundtrip分派。该问题已记录在审计报告，目录命名工作不代表分派已经修好。

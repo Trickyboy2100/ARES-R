@@ -65,7 +65,7 @@ def catalog_markdown(entries):
         table(['功能', '原生 / ROS预留', '原生依据', '旧入口'], [[entry['title'], pair(entry), entry['native_status'], '`' + entry['legacy_alias'] + '`'] for entry in variants]),
         '## 优先复用',
         'AB2P5（烘干箱下中）、AD1P0（筛网专机）、AC0P0（筛网天平）已有完整原生实机依据。AD2P0已有完整成功但当前参数版本需回溯绑定。A0/C0独立Fetch从已成功抓取段提取持物结束出口。其余烘干箱泊位从成熟算法与动作合同派生，分别绑定偏置和验收。',
-        'D1/D2为本版分配提案；Utility-05为预留能力。全部清单包含开发与交付目标，Delivered状态仅在明确交付项上成立。',
+        'D1 为左列料盘导航站，D2 为右列筛网导航站。除尘收料专机的原生和 ROS 栏沿用历史候选编号。Utility-05 为预留能力。',
     ]
     parts.extend([
         '## 当前 ROS 交付',
@@ -237,7 +237,7 @@ def build(check=False):
         if index + 1 < len(PAGES):
             following = '<a href="#page-{}">{} →</a>'.format(index + 1, html.escape(PAGES[index + 1][1]))
         sections.append('<article class="page" id="content-{0}" data-route="page-{0}" {1}>{2}<p class="source">文档源 · docs/demo-handbook/{3}</p><div class="pager">{4}{5}</div></article>'.format(index, 'hidden' if index else '', render_markdown(text), html.escape(name), previous, following))
-    generated[OUTPUT] = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARES-R · 功能手册</title><style>' + STYLE + '</style></head><body><header><strong>ARES-R · 功能手册</strong><a href="/demo-console">Demo Console</a><span class="version">v0.5 · 2026-12-10</span><button id="print">打印 / PDF</button></header><div class="layout"><aside><label for="search">搜索编号、对象或状态</label><input id="search" type="search" placeholder="例如 RB2P5、筛网、ID3"><div id="searchStatus" aria-live="polite"></div><nav aria-label="手册目录">' + nav + '</nav><p class="note">原生与ROS分别记录。此处为文档快照，实时任务状态见Demo Console。</p></aside><main>' + ''.join(sections) + '</main></div><script>' + SCRIPT + '</script></body></html>\n'
+    generated[OUTPUT] = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARES-R · 功能手册</title><style>' + STYLE + '</style></head><body><header><strong>ARES-R · 功能手册</strong><a href="/demo-console">Demo Console</a><span class="version">v0.6 · 2026-12-10</span><button id="print">打印 / PDF</button></header><div class="layout"><aside><label for="search">搜索编号、对象或状态</label><input id="search" type="search" placeholder="例如 RB2P5、筛网、ID3"><div id="searchStatus" aria-live="polite"></div><nav aria-label="手册目录">' + nav + '</nav><p class="note">原生与ROS分别记录。此处为文档快照，实时任务状态见Demo Console。</p></aside><main>' + ''.join(sections) + '</main></div><script>' + SCRIPT + '</script></body></html>\n'
     for path, text in generated.items():
         if check:
             if not path.exists() or path.read_text() != text:
