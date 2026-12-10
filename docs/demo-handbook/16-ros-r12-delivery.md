@@ -6,7 +6,7 @@
 
 ```bash
 source /opt/ros/noetic/setup.bash
-source /home/yikun/ARES-R-ROS-FUNCTIONS-R12/catkin_ws/devel/setup.bash
+source /home/yikun/ARES-R-RC1-20261019/release/ros1/R12/catkin_ws/devel/setup.bash
 export ROS_MASTER_URI=http://127.0.0.1:11321
 export ROS_IP=192.168.99.32
 
@@ -52,9 +52,9 @@ rosrun ares_r_manipulation_blocks run_block.py --list
 
 | 文件 | 工控机位置 |
 | --- | --- |
-| ROS 客户端源码 | `/home/yikun/ARES-R-ROS-FUNCTIONS-R12/catkin_ws/src/ares_r_manipulation_blocks` |
-| 16 项配置清单 | `/home/yikun/ARES-R-ROS-FUNCTIONS-R12/catkin_ws/BLOCKS.json` |
-| 甲方 ROS 源码 ZIP | `/home/yikun/ARES-R-ROS-FUNCTIONS-R12/ARES-R_ROS1_20261210_R12_16Blocks_Source.zip` |
-| 现场机器人后端与 ROS 桥接源码 | `/home/yikun/ARES-R-ROS-FUNCTIONS-R12/robot-runtime`，双臂实现为 `backend/dual_transfer_direct.py` |
+| ROS 客户端源码 | `/home/yikun/ARES-R-RC1-20261019/release/ros1/R12/catkin_ws/src/ares_r_manipulation_blocks` |
+| 16 项配置清单 | `/home/yikun/ARES-R-RC1-20261019/release/ros1/R12/catkin_ws/BLOCKS.json` |
+| 甲方 ROS 源码 ZIP | `/home/yikun/ARES-R-RC1-20261019/release/ros1/R12/ARES-R_ROS1_20261210_R12_16Blocks_Source.zip` |
+| 现场机器人后端与 ROS 桥接源码 | `/home/yikun/ARES-R-RC1-20261019/release/ros1/R12/robot-runtime`，双臂实现为 `backend/dual_transfer_direct.py` |
 
 ZIP SHA256 `3c709d26db0631ac86836fe0330024890149a83f74ae280985598e4e907377b9`。
