@@ -1,5 +1,7 @@
 # ARES-R
 
+[示教工作台、泊位偏置与离线验证工具](release/offline-20261215/README.md)
+
 ## 2026-12-15 · 料盘天平 ROS1 交付
 
 [交付范围与验收摘要](docs/releases/2026-12-15/README.md) · [取放操作与反馈判定](docs/releases/2026-12-15/A0.md)

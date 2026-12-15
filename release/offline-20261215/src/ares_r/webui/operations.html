@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN" data-ares-page="operations"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARES-R · 操作台</title>
+<style>
+:root{color-scheme:dark;--bg:var(--ares-bg-0b1017,#0b1017);--panel:var(--ares-bg-141d29,#141d29);--line:var(--ares-border-2a3a4c,#2a3a4c);--blue:var(--ares-fg-79c9ff,#79c9ff);--muted:var(--ares-fg-a6b4c6,#a6b4c6)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ares-fg-e7eff9,#e7eff9);font:15px system-ui,sans-serif}header{position:sticky;top:0;z-index:2;display:flex;gap:20px;align-items:center;background:var(--ares-bg-101824,#101824);padding:14px 24px;border-bottom:1px solid var(--line)}a{color:var(--blue)}header strong{margin-right:auto}button,input,select,textarea{font:inherit;background:var(--ares-bg-1c2a3b,#1c2a3b);color:inherit;border:1px solid var(--ares-border-3b5069,#3b5069);border-radius:7px;padding:9px}button{cursor:pointer}button:hover{border-color:var(--blue)}button:disabled{opacity:.45;cursor:wait}.stop{background:var(--ares-bg-5b2230,#5b2230);border-color:var(--ares-border-e4687e,#e4687e)}.tabs{padding:18px 24px;display:flex;gap:10px;flex-wrap:wrap}.tabs button.active{background:var(--ares-bg-23496b,#23496b)}main{padding:0 24px 24px;max-width:1600px;margin:auto}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}.card{background:var(--panel);padding:20px;border:1px solid var(--line);border-radius:12px;margin-bottom:16px}h2,h3{margin:0 0 14px}h3{font-size:17px;color:var(--blue)}.muted{color:var(--muted);font-size:13px}label{display:block;margin:12px 0 5px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input{width:110px}.six{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.slot{border:1px solid var(--ares-border-46576a,#46576a);border-radius:9px;padding:14px}.slot[data-state=OCCUPIED]{border-color:var(--ares-border-d5a555,#d5a555);background:var(--ares-bg-332b21,#332b21)}.slot[data-state=EMPTY]{border-color:var(--ares-border-56b994,#56b994)}.slot input{width:100%;margin-top:5px}.slot select{width:100%}.slot h3{font-size:15px}.offsets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}.slot button{width:100%;margin-top:8px}pre{white-space:pre-wrap;word-break:break-word;font:12px ui-monospace,monospace;max-height:360px;overflow:auto;background:var(--ares-bg-0b111a,#0b111a);padding:12px;border-radius:7px}input[type=range]{flex:1;min-width:100px}.badge{font-size:12px;padding:4px 8px;border:1px solid var(--ares-border-7b643e,#7b643e);border-radius:5px;color:var(--ares-fg-e7c782,#e7c782)}#notice{margin:0 24px 12px;padding:12px;border-radius:7px;background:var(--ares-bg-192a3c,#192a3c);min-height:44px}.full{width:100%}textarea{width:100%;min-height:110px}.status{display:flex;gap:18px;padding:10px 24px;flex-wrap:wrap;color:var(--muted)}@media(max-width:800px){.six{grid-template-columns:1fr}.grid{grid-template-columns:1fr}header{flex-wrap:wrap}}
+</style><!-- ARES_SHARED_THEME_V1 BEGIN -->
+<style id="aresSharedTheme">html[data-ares-theme="dark"]{color-scheme:dark;--ares-bg-02070b:#02070b;--ares-bg-050a0e:#050a0e;--ares-bg-050b10:#050b10;--ares-bg-071018:#071018;--ares-bg-071018d9:#071018d9;--ares-bg-071018f8:#071018f8;--ares-bg-08111b:#08111b;--ares-bg-0a1019:#0a1019;--ares-bg-0a1019ed:#0a1019ed;--ares-bg-0b1017:#0b1017;--ares-bg-0b111a:#0b111a;--ares-bg-0b1522:#0b1522;--ares-bg-0b1621:#0b1621;--ares-bg-101824:#101824;--ares-bg-101c27:#101c27;--ares-bg-101d2b:#101d2b;--ares-bg-101e2d:#101e2d;--ares-bg-101f2d:#101f2d;--ares-bg-112230:#112230;--ares-bg-112f42:#112f42;--ares-bg-11392b:#11392b;--ares-bg-121d2b:#121d2b;--ares-bg-122333:#122333;--ares-bg-13202b:#13202b;--ares-bg-141d29:#141d29;--ares-bg-142636:#142636;--ares-bg-142638:#142638;--ares-bg-151e28:#151e28;--ares-bg-15293b:#15293b;--ares-bg-16283a:#16283a;--ares-bg-172e42:#172e42;--ares-bg-173247:#173247;--ares-bg-173b31:#173b31;--ares-bg-176950:#176950;--ares-bg-192a3c:#192a3c;--ares-bg-1c2a3b:#1c2a3b;--ares-bg-1c3046:#1c3046;--ares-bg-1c684f:#1c684f;--ares-bg-22384c:#22384c;--ares-bg-23496b:#23496b;--ares-bg-25384c:#25384c;--ares-bg-273847:#273847;--ares-bg-284353:#284353;--ares-bg-2b5870:#2b5870;--ares-bg-30213f:#30213f;--ares-bg-332b21:#332b21;--ares-bg-40101a:#40101a;--ares-bg-5b2230:#5b2230;--ares-bg-5c2530:#5c2530;--ares-book-bg-122a3b:#1d3142;--ares-book-bg-dcecf1:#111e2b;--ares-book-bg-eaf2f5:#111e2b;--ares-book-bg-edf3f6:#111e2b;--ares-book-bg-f3f6f8:#111e2b;--ares-book-bg-f8fafb:#111e2b;--ares-book-bg-white:#111e2b;--ares-book-border-16748d:#344c61;--ares-book-border-b7cbd5:#344c61;--ares-book-border-d8e2e9:#344c61;--ares-book-fg-064b61:#7ed5f5;--ares-book-fg-116b83:#7ed5f5;--ares-book-fg-172d40:#7ed5f5;--ares-book-fg-375164:#7ed5f5;--ares-book-fg-566a7b:#7ed5f5;--ares-book-fg-bce9f7:#e6eef6;--ares-book-fg-c4d5e0:#a9bdce;--ares-book-fg-white:#e6eef6;--ares-border-26374a:#26374a;--ares-border-293a50:#293a50;--ares-border-294052:#294052;--ares-border-2a3a4c:#2a3a4c;--ares-border-2b3c49:#2b3c49;--ares-border-2f4558:#2f4558;--ares-border-303c49:#303c49;--ares-border-344c60:#344c60;--ares-border-354a5e:#354a5e;--ares-border-354d62:#354d62;--ares-border-35526a:#35526a;--ares-border-375267:#375267;--ares-border-38556d:#38556d;--ares-border-388767:#388767;--ares-border-397b9b:#397b9b;--ares-border-3b5069:#3b5069;--ares-border-3b9c7b:#3b9c7b;--ares-border-3e5062:#3e5062;--ares-border-41617a:#41617a;--ares-border-426a60:#426a60;--ares-border-46576a:#46576a;--ares-border-49657d:#49657d;--ares-border-56b994:#56b994;--ares-border-62d2ff:#62d2ff;--ares-border-62d2ff44:#62d2ff44;--ares-border-79c9ff:#79c9ff;--ares-border-7ac9e8:#7ac9e8;--ares-border-7b643e:#7b643e;--ares-border-7bd9ff:#7bd9ff;--ares-border-7e6840:#7e6840;--ares-border-8063aa:#8063aa;--ares-border-8aa6ba:#8aa6ba;--ares-border-d5a555:#d5a555;--ares-border-e4687e:#e4687e;--ares-fg-51d8ff:#51d8ff;--ares-fg-55e38e:#55e38e;--ares-fg-62d2ff:#62d2ff;--ares-fg-67e0ae:#67e0ae;--ares-fg-79c9ff:#79c9ff;--ares-fg-819db2:#819db2;--ares-fg-82d8fa:#82d8fa;--ares-fg-8aefbd:#8aefbd;--ares-fg-8ba8bd:#8ba8bd;--ares-fg-8bdcff:#8bdcff;--ares-fg-91a7b6:#91a7b6;--ares-fg-92b0c4:#92b0c4;--ares-fg-9aabc0:#9aabc0;--ares-fg-9ee4c2:#9ee4c2;--ares-fg-a4bacb:#a4bacb;--ares-fg-a4e8c9:#a4e8c9;--ares-fg-a5b3c3:#a5b3c3;--ares-fg-a5b5c5:#a5b5c5;--ares-fg-a6b4c6:#a6b4c6;--ares-fg-a6b6c2:#a6b6c2;--ares-fg-a6e2c9:#a6e2c9;--ares-fg-a7b7c7:#a7b7c7;--ares-fg-a8c1d4:#a8c1d4;--ares-fg-a9bfce:#a9bfce;--ares-fg-b1c5d5:#b1c5d5;--ares-fg-b3cadc:#b3cadc;--ares-fg-b4c1cb:#b4c1cb;--ares-fg-b4c7d5:#b4c7d5;--ares-fg-b4ccdd:#b4ccdd;--ares-fg-b5c0cd:#b5c0cd;--ares-fg-b6cbdc:#b6cbdc;--ares-fg-b7c2cd:#b7c2cd;--ares-fg-b7cbdc:#b7cbdc;--ares-fg-b9cbdc:#b9cbdc;--ares-fg-bac9d5:#bac9d5;--ares-fg-bdcedc:#bdcedc;--ares-fg-c7dbea:#c7dbea;--ares-fg-d1e2ee:#d1e2ee;--ares-fg-d3e2ec:#d3e2ec;--ares-fg-d5bcff:#d5bcff;--ares-fg-d6e6f3:#d6e6f3;--ares-fg-dac7a5:#dac7a5;--ares-fg-dceaf8:#dceaf8;--ares-fg-e6f1fb:#e6f1fb;--ares-fg-e7c782:#e7c782;--ares-fg-e7eff9:#e7eff9;--ares-fg-e8f3fa:#e8f3fa;--ares-fg-e9f1fa:#e9f1fa;--ares-fg-edf6ff:#edf6ff;--ares-fg-eef8ff:#eef8ff;--ares-fg-ff5268:#ff5268;--ares-fg-ff7885:#ff7885;--ares-fg-ffad4d:#ffad4d;--ares-fg-ffb6b6:#ffb6b6;--ares-fg-ffbdc6:#ffbdc6;--ares-fg-ffcc80:#ffcc80;--ares-fg-ffd27d:#ffd27d;--ares-fg-ffd58e:#ffd58e;--ares-fg-fff:#fff;}
+html[data-ares-theme="light"]{color-scheme:light;--ares-bg-02070b:#f2f5f9;--ares-bg-050a0e:#f2f5f9;--ares-bg-050b10:#f2f5f9;--ares-bg-071018:#ffffff;--ares-bg-071018d9:#ffffffd9;--ares-bg-071018f8:#fffffff8;--ares-bg-08111b:#ffffff;--ares-bg-0a1019:#ffffff;--ares-bg-0a1019ed:#ffffffed;--ares-bg-0b1017:#ffffff;--ares-bg-0b111a:#ffffff;--ares-bg-0b1522:#ffffff;--ares-bg-0b1621:#ffffff;--ares-bg-101824:#ffffff;--ares-bg-101c27:#ffffff;--ares-bg-101d2b:#ffffff;--ares-bg-101e2d:#ffffff;--ares-bg-101f2d:#ffffff;--ares-bg-112230:#ffffff;--ares-bg-112f42:#ffffff;--ares-bg-11392b:#ffffff;--ares-bg-121d2b:#ffffff;--ares-bg-122333:#ffffff;--ares-bg-13202b:#ffffff;--ares-bg-141d29:#ffffff;--ares-bg-142636:#ffffff;--ares-bg-142638:#ffffff;--ares-bg-151e28:#ffffff;--ares-bg-15293b:#ffffff;--ares-bg-16283a:#ffffff;--ares-bg-172e42:#ffffff;--ares-bg-173247:#ffffff;--ares-bg-173b31:#e2f5ec;--ares-bg-176950:#e2f5ec;--ares-bg-192a3c:#ffffff;--ares-bg-1c2a3b:#ffffff;--ares-bg-1c3046:#ffffff;--ares-bg-1c684f:#e2f5ec;--ares-bg-22384c:#ffffff;--ares-bg-23496b:#e7f0f8;--ares-bg-25384c:#ffffff;--ares-bg-273847:#ffffff;--ares-bg-284353:#e7f0f8;--ares-bg-2b5870:#e7f0f8;--ares-bg-30213f:#f0e8fa;--ares-bg-332b21:#ffffff;--ares-bg-40101a:#ffeaee;--ares-bg-5b2230:#ffeaee;--ares-bg-5c2530:#ffeaee;--ares-book-bg-122a3b:#e7f0f8;--ares-book-bg-dcecf1:#dcecf1;--ares-book-bg-eaf2f5:#eaf2f5;--ares-book-bg-edf3f6:#edf3f6;--ares-book-bg-f3f6f8:#f3f6f8;--ares-book-bg-f8fafb:#f8fafb;--ares-book-bg-white:white;--ares-book-border-16748d:#16748d;--ares-book-border-b7cbd5:#b7cbd5;--ares-book-border-d8e2e9:#d8e2e9;--ares-book-fg-064b61:#064b61;--ares-book-fg-116b83:#116b83;--ares-book-fg-172d40:#172d40;--ares-book-fg-375164:#375164;--ares-book-fg-566a7b:#566a7b;--ares-book-fg-bce9f7:#203247;--ares-book-fg-c4d5e0:#203247;--ares-book-fg-white:#203247;--ares-border-26374a:#c5d2df;--ares-border-293a50:#c5d2df;--ares-border-294052:#c5d2df;--ares-border-2a3a4c:#c5d2df;--ares-border-2b3c49:#c5d2df;--ares-border-2f4558:#c5d2df;--ares-border-303c49:#c5d2df;--ares-border-344c60:#c5d2df;--ares-border-354a5e:#c5d2df;--ares-border-354d62:#c5d2df;--ares-border-35526a:#c5d2df;--ares-border-375267:#c5d2df;--ares-border-38556d:#c5d2df;--ares-border-388767:#c5d2df;--ares-border-397b9b:#076a94;--ares-border-3b5069:#c5d2df;--ares-border-3b9c7b:#0d7051;--ares-border-3e5062:#c5d2df;--ares-border-41617a:#c5d2df;--ares-border-426a60:#c5d2df;--ares-border-46576a:#c5d2df;--ares-border-49657d:#c5d2df;--ares-border-56b994:#0d7051;--ares-border-62d2ff:#076a94;--ares-border-62d2ff44:#076a9444;--ares-border-79c9ff:#076a94;--ares-border-7ac9e8:#076a94;--ares-border-7b643e:#c5d2df;--ares-border-7bd9ff:#076a94;--ares-border-7e6840:#c5d2df;--ares-border-8063aa:#7043a0;--ares-border-8aa6ba:#c5d2df;--ares-border-d5a555:#86520a;--ares-border-e4687e:#b52b41;--ares-fg-51d8ff:#076a94;--ares-fg-55e38e:#0d7051;--ares-fg-62d2ff:#076a94;--ares-fg-67e0ae:#0d7051;--ares-fg-79c9ff:#076a94;--ares-fg-819db2:#52677c;--ares-fg-82d8fa:#076a94;--ares-fg-8aefbd:#0d7051;--ares-fg-8ba8bd:#52677c;--ares-fg-8bdcff:#076a94;--ares-fg-91a7b6:#52677c;--ares-fg-92b0c4:#52677c;--ares-fg-9aabc0:#52677c;--ares-fg-9ee4c2:#0d7051;--ares-fg-a4bacb:#52677c;--ares-fg-a4e8c9:#203247;--ares-fg-a5b3c3:#52677c;--ares-fg-a5b5c5:#52677c;--ares-fg-a6b4c6:#52677c;--ares-fg-a6b6c2:#52677c;--ares-fg-a6e2c9:#203247;--ares-fg-a7b7c7:#52677c;--ares-fg-a8c1d4:#203247;--ares-fg-a9bfce:#203247;--ares-fg-b1c5d5:#203247;--ares-fg-b3cadc:#203247;--ares-fg-b4c1cb:#52677c;--ares-fg-b4c7d5:#203247;--ares-fg-b4ccdd:#203247;--ares-fg-b5c0cd:#203247;--ares-fg-b6cbdc:#203247;--ares-fg-b7c2cd:#203247;--ares-fg-b7cbdc:#203247;--ares-fg-b9cbdc:#203247;--ares-fg-bac9d5:#203247;--ares-fg-bdcedc:#203247;--ares-fg-c7dbea:#203247;--ares-fg-d1e2ee:#203247;--ares-fg-d3e2ec:#203247;--ares-fg-d5bcff:#203247;--ares-fg-d6e6f3:#203247;--ares-fg-dac7a5:#203247;--ares-fg-dceaf8:#203247;--ares-fg-e6f1fb:#203247;--ares-fg-e7c782:#86520a;--ares-fg-e7eff9:#203247;--ares-fg-e8f3fa:#203247;--ares-fg-e9f1fa:#203247;--ares-fg-edf6ff:#203247;--ares-fg-eef8ff:#203247;--ares-fg-ff5268:#b52b41;--ares-fg-ff7885:#b52b41;--ares-fg-ffad4d:#86520a;--ares-fg-ffb6b6:#203247;--ares-fg-ffbdc6:#203247;--ares-fg-ffcc80:#86520a;--ares-fg-ffd27d:#86520a;--ares-fg-ffd58e:#86520a;--ares-fg-fff:#203247;}
+html[data-ares-theme=light]{--ares-ui-bg:#fff;--ares-ui-text:#203247;--ares-ui-line:#c5d2df;--ares-ui-focus:#076a94}
+html[data-ares-theme=dark]{--ares-ui-bg:#142636;--ares-ui-text:#e6eef6;--ares-ui-line:#456078;--ares-ui-focus:#7ed5f5}
+.ares-theme-control{display:inline-flex!important;align-items:center;gap:6px;margin:0 0 0 auto!important;flex:0 0 auto;white-space:nowrap;font:12px system-ui,sans-serif;color:var(--ares-ui-text)}
+.ares-theme-control select{width:auto!important;min-width:96px;max-width:130px;margin:0!important;padding:6px 8px!important;font:inherit!important;background:var(--ares-ui-bg)!important;color:var(--ares-ui-text)!important;border:1px solid var(--ares-ui-line)!important;border-radius:7px;cursor:pointer}
+html[data-ares-theme] body>header{flex-wrap:wrap;height:auto;min-height:48px}
+html[data-ares-page=index] #layout{height:calc(100dvh - var(--ares-header-height,48px) - var(--ares-ribbon-height,78px))}
+html[data-ares-theme] :focus-visible{outline:2px solid var(--ares-ui-focus);outline-offset:3px}
+html[data-ares-theme=light] a[style*="color"]{color:#076a94!important}
+html[data-ares-theme=light] .wall-tile.is-unavailable{background:#edf1f5;color:#687686}
+html[data-ares-theme=light] .wall-tile.is-unavailable strong{color:#566477}
+html[data-ares-theme=light] button:disabled{cursor:not-allowed}
+html[data-ares-theme] canvas{background:radial-gradient(circle at 50% 45%,#112230,#050a0e 72%)!important;color-scheme:dark}
+html[data-ares-theme] #legend{background:#071018e8!important;color:#e8f3fa!important;border-color:#35526a!important}
+@media(max-width:720px){.ares-theme-control{margin-left:0!important}html[data-ares-page=index] #layout{height:auto;grid-template-columns:1fr}html[data-ares-page=index] #view{min-height:400px}html[data-ares-page=index] #ribbon{grid-template-columns:repeat(2,1fr)}}
+@media print{.ares-theme-control{display:none!important}html[data-ares-theme] body{background:white!important;color:#172d40!important}html[data-ares-page=demo_handbook] .page{background:white!important;color:#172d40!important}html[data-ares-page=demo_handbook] code,html[data-ares-page=demo_handbook] pre,html[data-ares-page=demo_handbook] th{background:#edf3f6!important;color:#172d40!important}}
+/* Page depth and neutral reading text are shared, independent of legacy palette. */
+html[data-ares-theme=light] body{background:#f2f5f9}
+html[data-ares-theme=light] #launchPanel,html[data-ares-theme=light] body>header{background:#fff}
+html[data-ares-theme=light] .wall-mode-bar{background:#e8eff6}
+html[data-ares-theme=dark][data-ares-page=demo_handbook]{--ares-book-fg-172d40:#e6eef6;--ares-book-fg-375164:#c6d5e2;--ares-book-fg-566a7b:#a9bdce;--ares-book-bg-f3f6f8:#0b1520;--ares-book-bg-white:#142331}
+</style>
+<script>/* Appearance only: no network requests, task commands or robot state changes. */
+(function () {
+  'use strict';
+  const key='ares-r.appearance.v1', root=document.documentElement;
+  const modes=['system','light','dark'];
+  const system=window.matchMedia('(prefers-color-scheme: dark)');
+  let choice='system';
+  try { const saved=localStorage.getItem(key); if(modes.includes(saved))choice=saved; } catch (_) {}
+  function apply() {
+    root.dataset.aresTheme=choice==='system'?(system.matches?'dark':'light'):choice;
+    const input=document.getElementById('aresThemeSelect');if(input)input.value=choice;
+    window.dispatchEvent(new CustomEvent('ares-theme-changed',{detail:{choice,theme:root.dataset.aresTheme}}));
+  }
+  apply();
+  if(system.addEventListener)system.addEventListener('change',()=>{if(choice==='system')apply();});
+  else if(system.addListener)system.addListener(()=>{if(choice==='system')apply();});
+  window.addEventListener('storage',event=>{
+    if(event.key===key || event.key===null){choice=modes.includes(event.newValue)?event.newValue:'system';apply();}
+  });
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(document.getElementById('aresThemeSelect'))return;
+    const label=document.createElement('label');label.className='ares-theme-control';label.htmlFor='aresThemeSelect';
+    const text=document.createElement('span');text.textContent='外观';label.appendChild(text);
+    const select=document.createElement('select');select.id='aresThemeSelect';select.setAttribute('aria-label','页面外观');
+    [['system','跟随系统'],['light','浅色'],['dark','深色']].forEach(([value,title])=>{const option=document.createElement('option');option.value=value;option.textContent=title;select.appendChild(option);});
+    select.value=choice;label.appendChild(select);
+    select.addEventListener('change',()=>{choice=select.value;try{localStorage.setItem(key,choice);}catch(_){}apply();});
+    const header=document.querySelector('body > header');(header||document.body).appendChild(label);
+    const measure=()=>{if(header)root.style.setProperty('--ares-header-height',header.offsetHeight+'px');const ribbon=document.getElementById('ribbon');if(ribbon)root.style.setProperty('--ares-ribbon-height',ribbon.offsetHeight+'px');};
+    measure();if(window.ResizeObserver){const observer=new ResizeObserver(measure);if(header)observer.observe(header);const ribbon=document.getElementById('ribbon');if(ribbon)observer.observe(ribbon);}
+  });
+})();
+</script>
+<!-- ARES_SHARED_THEME_V1 END -->
+<link rel="stylesheet" href="/static/control-workspace.css?v=20261214-tcp15"><style>
+#berths{max-width:1280px;margin:auto;min-width:0}
+#berths .card,#berths .slot,#berths .grid>*{min-width:0}
+#bvBox{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0 16px;background:color-mix(in srgb,var(--blue) 5%,transparent)}
+#bvBox h3{margin:5px 0;font-size:19px;overflow-wrap:anywhere}
+#bvRevision,#bvMessage,#bvBox small{color:var(--muted);font-size:13px}
+#bvMessage{margin-top:10px}
+#bvMode{font-size:13px;color:#26ad83}
+#bvMode[data-preview=true]{color:#ce8525}
+.bvTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bvForm{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:12px}
+#bvBox label{display:grid;gap:5px;font-size:13px;min-width:0;margin:0}
+#bvBox input,#bvBox select,#bvBox button{box-sizing:border-box;min-width:0;margin:0;height:40px;width:100%}
+#bvBox button:enabled{background:#1468ab;color:white;border:1px solid #1468ab}
+#bvBox #bvApply:enabled{background:#a9540a;border-color:#a9540a}
+#bvDiff{overflow-x:auto;font-size:13px}
+#bvDiff:not(:empty){margin-top:12px}
+#bvDiff table{width:100%;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;margin-top:8px}
+#bvDiff :is(td,th){border-top:1px solid var(--line);padding:6px}
+#bvDiff :is(td,th):first-child{text-align:left}
+#berths #slotGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+#berths .slot.bvChanged{border-color:#ce8525;box-shadow:inset 0 3px #ce8525}
+#berths .slot h3{margin:2px 0 12px}
+#berths .slot .offsets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#berths .offsets input{font-variant-numeric:tabular-nums;padding:7px;box-sizing:border-box;min-width:0}
+#berths .slot button{margin:8px 6px 0 0;font-size:13px}
+#berths .offset-label{font-size:12px;margin:10px 0 4px}
+#berths :is(button,input,select):disabled{opacity:.55}
+@media(max-width:1020px){#berths #slotGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bvForm{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:700px){#berths #slotGrid,#berths .grid{grid-template-columns:minmax(0,1fr)}#bvBox{padding:10px}#berths .card{padding:10px}#berths .row{flex-wrap:wrap}#berths :is(input,textarea,select){max-width:100%;box-sizing:border-box}}
+
+#berths .bvBadge{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.03em;color:var(--muted);margin-left:10px}
+html[data-ares-page] #berths #bvApply:enabled{background:#a9540a!important;color:white!important}
+html[data-ares-page] #berths #bvSave:enabled{background:#1468ab!important;color:white!important}
+#berths .slot .bvSaveOffset{display:block;width:100%;margin:12px 0 0;min-height:38px;font-weight:600}
+html[data-ares-page] #berths :is(.bvSaveOffset:enabled,#bvSubmit){background:#1468ab!important;color:white!important;border-color:#1468ab}
+#bvDialog{width:min(420px,90vw);box-sizing:border-box;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:14px;padding:22px}
+#bvDialog::backdrop{background:rgba(7,18,35,.5)}
+#bvDialog h3{margin:0}
+#bvDialog p{line-height:1.55;font-size:14px}
+#bvDialog input{display:block;box-sizing:border-box;width:100%;margin-top:6px}
+#bvDialog .bvActions{display:flex;justify-content:flex-end;gap:10px}
+#bvBox{scroll-margin-top:155px}
+</style><style>
+#offsetNav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+#offsetNav button{font-weight:600;min-height:42px}
+html #offsetNav [aria-pressed=true],html #dOffsets .dSave:enabled{color:white!important;background:#076d68!important;border-color:#076d68!important}
+#berths :is(#bOffsets,#dOffsets)[hidden]{display:none!important}
+#dEditors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#dOffsets :is(h2,h3){margin:0}
+.dHeadingRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dHeadingRow strong,.dRef{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.dHeadingRow strong{color:var(--cw-accent,var(--blue))}
+#dOffsets .dHeading p{margin:12px 0 0;line-height:1.55}
+#dOffsets .dEditor{min-width:0;margin:0}
+#dEditors label{display:grid;gap:6px;min-width:0;margin:0;font-size:13px}
+#dEditors input,#dEditors select{width:100%;min-width:0;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.dFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 12px}
+.dSelected,.dNote,.dChange{font-size:13px;overflow-wrap:anywhere;line-height:1.55}
+.dSelected{margin:12px 0;color:var(--muted)}
+.dChange:not(:empty){border-left:3px solid var(--cw-accent,var(--blue));padding-left:10px;margin-bottom:12px}
+.dButtons{display:flex;gap:8px;margin:16px 0 10px;flex-wrap:wrap}
+.dNote[data-error=true]{color:#ce642c}
+@media(max-width:900px){#dEditors{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){#offsetNav button{flex:auto;font-size:13px;padding:7px!important}.dFields{gap:7px}#dEditors .dButtons button{flex:auto}}
+</style></head><body>
+<header><strong>ARES-R 操作台</strong><span id="identity" class="muted">连接中</span><a href="/demo-console">Golden Demo · 一键运行 / 监控</a><a href="/">三维场景 / Task Studio</a><a href="/workbench">Golden复盘 / 模型三视图</a><button class="stop" id="stop">停止机械臂规划任务</button></header>
+<div class="status" id="status"></div><nav class="tabs"><button data-page="berths" class="active">偏置设置</button><a href="/tools" id="teachingTools" style="display:inline-flex;align-items:center;padding:8px 14px;font:inherit;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:8px">Tools · 分步示教</a><button data-page="manual">手动操作 / 规划</button><button data-page="settings">参数 / 限制</button><button data-page="records">关键点 / 复现</button></nav>
+<div id="notice" role="status">正在读取同一 canonical backend 的配置</div>
+<main>
+<section class="page active" id="berths"><div id="offsetNav" role="group" aria-label="偏置设置工位">
+ <button type="button" data-offset-tab="b" aria-pressed="true" aria-controls="bOffsets">Bx · 烘干箱</button>
+ <button type="button" data-offset-tab="d" aria-pressed="false" aria-controls="dOffsets">Dx · 除尘收料专机</button>
+</div>
+<div id="dOffsets" hidden>
+ <div class="card dHeading">
+  <div class="dHeadingRow"><h2>D2 · 右列筛网偏置</h2><strong>仅配置 · 未接入执行</strong></div>
+  <p>以 D1 左列料盘的检测位姿为基准，分别记录到 D2 右列筛网的偏移。取放使用不同的检测坐标系，不能直接互换。</p>
+  <p class="muted">输入 XYZ 平移（mm）和 Roll、Pitch、Yaw 相对转角（°）。保存后可选用历史版本，不改变任何取放动作。</p>
+ </div>
+ <div id="dEditors"></div>
+ <template id="dTemplate">
+  <article class="card dEditor">
+   <div class="dHeadingRow"><h3></h3><span class="dRef"></span></div>
+   <div class="dSelected"></div>
+   <label>查看版本<select class="dChoose"></select></label>
+   <div class="dFields"></div>
+   <div class="dChange"></div>
+   <label>版本名称<input class="dName" autocomplete="off" maxlength="64" placeholder="可选，留空自动命名"></label>
+   <div class="dButtons"><button type="button" class="dSave" disabled>保存偏置</button><button type="button" class="dUse" disabled>选为当前配置</button><button type="button" class="dReset">撤销编辑</button></div>
+   <div class="dNote" role="status"></div>
+  </article>
+ </template>
+</div>
+<div id="bOffsets"><div class="card"><h2>B1–B3 · 烘干箱六泊位偏置</h2><div id="bvBox">
+ <div class="bvTop"><div><small>B 工位 · 六槽共用偏置</small>
+ <h3 id="bvCurrent">读取生效版本…</h3><span id="bvRevision"></span></div><strong id="bvMode"></strong></div>
+ <div class="bvForm">
+  <label>查看版本<select id="bvPicker"></select></label>
+  <button type="button" disabled id="bvApply">确认生效</button>
+  <label>新版本名称<input id="bvName" maxlength="64" placeholder="如 5 号槽复测"></label>
+  <button type="button" disabled id="bvSave">保存偏置版本</button>
+ </div>
+ <div id="bvMessage" role="status"></div><div id="bvDiff"></div>
+</div>
+<dialog id="bvDialog" aria-labelledby="bvTitle">
+ <form id="bvForm">
+  <h3 id="bvTitle">保存偏置版本</h3>
+  <p id="bvSummary"></p>
+  <label>版本名称<input id="bvDraftName" required maxlength="64" autocomplete="off"></label>
+  <p class="bvExplanation">保存整套六槽偏置，不更改占用状态。核对差异并点击「确认生效」后，取放任务才会使用新值。</p>
+  <div class="bvActions"><button type="button" id="bvCancel">取消</button><button type="submit" id="bvSubmit">保存版本</button></div>
+ </form>
+</dialog>
+<p class="muted">上层／下层，各从机器人面向烘干箱视角标记左、中、右。坐标偏置使用匹配角点的局部坐标轴；不是 BODY 轴。UNKNOWN 需要人工确认后才参与取放分配。</p><div class="row"><select id="operation"><option value="PLACE">准备放置 · 选择空泊位</option><option value="PICK">准备拿取 · 选择已占泊位</option></select><button id="recommend">推荐泊位</button><button id="reload">刷新</button></div><p id="recommendation"></p><div id="slotGrid" class="six"></div></div>
+<div class="grid"><div class="card"><h3>角点识别配置</h3><label>Epic profile 名称</label><input id="anchorProfile" class="full"><label>优先顺序（六个 slot ID，逗号分隔）</label><input id="slotOrder" class="full"><button id="saveDryer">保存匹配配置</button><p class="muted">这里的角点仅供手动绑定与目标预览。B 取放使用现场 ID3。更改此配置不会改变取放使用的 ID3。</p></div><div class="card"><h3>绑定检测角点</h3><p class="muted">输入经过坐标链转换后的 T_BODY_CORNER（4×4，平移单位 m）；绑定当前 scene epoch 和 base revision，底盘移动或新 epoch 后失效。</p><textarea id="anchorMatrix" placeholder="[[...],[...],[...],[0,0,0,1]]"></textarea><button id="bindAnchor">绑定当前观测角点</button><p id="anchorInfo" class="muted"></p></div></div></div></section>
+<section class="page" id="manual"><div class="grid"><div class="card"><h3>当前机器人状态</h3><button id="telemetry">只读刷新双臂 / 底盘</button><p class="muted">机械臂 TCP 使用 BODY；底盘全局定位使用 MAP，未定位显示 unknown。页面刷新本身不发起运动。</p><pre id="robotState">尚未读取实时状态</pre></div><div class="card"><h3>机械臂 BODY JOG / 角度微调</h3><div class="row"><select id="arm"><option value="right">右臂</option><option value="left">左臂</option></select><select id="speed"></select></div><label>平移步长 mm</label><input type="number" id="jogMM" value="10" min="1" step="1"><div id="bodyJog" class="row"></div><label>BODY 旋转增量 deg</label><input type="number" id="jogDeg" value="2" step="0.5"><div id="rotationJog" class="row"></div><label>关节调整（deg）</label><div class="row"><select id="joint"><option>J1</option><option>J2</option><option>J3</option><option>J4</option><option>J5</option><option>J6</option></select><button id="jointMinus">−</button><button id="jointPlus">＋</button></div><p class="muted">按钮读取当前状态并提交 cuRobo 规划预览；旋转绕 BODY 轴作用于当前完整 TCP 姿态。执行沿用原有受监督入口。</p></div></div>
+<div class="card"><h3>底盘 BODY 相对移动</h3><div class="row"><label>X前 m <input type="number" id="baseX" value="0" step="0.01"></label><label>Y左 m <input type="number" id="baseY" value="0" step="0.01"></label><label>Yaw deg <input type="number" id="baseYaw" value="0" step="1"></label><label>速度 m/s <input type="number" id="baseSpeed" value="0.02" step="0.01"></label><button id="basePreview">检查移动请求</button></div><p class="muted">检查后在 ART 使用现有 amr move-relative 指令执行；保留原 completion observer 和移动后 scene invalidate。</p><pre id="baseCommand"></pre></div></section>
+<section class="page" id="settings"><div class="grid"><div class="card"><h3>默认规划策略</h3><label>环境点云避障</label><select id="avoidance"><option>AUTO</option><option>ON</option><option>OFF</option></select><p class="muted">AUTO 使用最新有效 scene；OFF 仅移除有来源证明的环境对象，自碰、另一臂和车体仍参与检测。每条请求可覆盖默认值。</p><label><input type="checkbox" id="central"> 中央禁区 · |BODY Y| ≤ 0.07 m</label><button id="savePolicy">保存策略并使旧规划失效</button></div><div class="card"><h3>速度配置草稿</h3><label>配置名称</label><input id="speedName" value="custom_scene_speed"><label>最大关节速度 rad/s</label><div class="row"><input id="velocity" type="number" min="0.001" max="3" step="0.001" value="0.2"><input id="velocityRange" type="range" min="0.001" max="0.5" step="0.001" value="0.2"></div><label>最大关节加速度 rad/s²</label><div class="row"><input id="acceleration" type="number" min="0.001" max="10" step="0.001" value="0.2"><input id="accelerationRange" type="range" min="0.001" max="1" step="0.001" value="0.2"></div><button id="saveSpeed">保存为未 commissioning 草稿</button><p class="muted">已安装配置与草稿均可载入编辑；修改后生成新草稿，原 commissioning 证据只适用于原参数。</p><pre id="speedInfo"></pre></div></div><div class="card"><h3>软限位、运动范围与控制器保护 · 来源清单</h3><p class="muted">展示 site ceiling、关节软限位、加速度和 tracking 参数的实际来源。控制器急停／碰撞／硬限位／deadline 不作为通用关闭开关。</p><pre id="limits"></pre></div></section>
+<section class="page" id="records"><div class="grid"><div class="card"><h3>BODY 关键点</h3><label>名称</label><input id="pointName" value="preland"><label>[X,Y,Z,roll,pitch,yaw] · m / rad</label><input id="pointPose" class="full" placeholder="0.6,-0.2,1.2,0,0,0"><button id="savePoint">保存关键点</button><pre id="pointList"></pre></div><div class="card"><h3>保存当前已预览轨迹</h3><input id="recordName" value="planning_trial"><button id="saveRecord">保存请求 / 场景绑定 / 原始轨迹 / SHA256</button><p class="muted">记录用于离线重放。重新执行需要当前状态和场景重新验证。</p><pre id="recordInfo"></pre></div></div></section>
+<div class="card"><h3>操作结果 / 规划信息</h3><pre id="output"></pre></div>
+</main><script>
+const el=id=>document.getElementById(id);let state=null,scene={},busy=false,lastPlan=null,baseRequest=null;
+const pretty=v=>JSON.stringify(v,null,2);
+async function request(path,body){if(body!==undefined&&['/api/operations/jog','/api/motion/plan'].includes(path))body={planning_mode:el('planningMode').value,...body};const r=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const v=await r.json();if(!r.ok)throw Error(v.error||r.status);return v}
+async function action(fn){if(busy)return;busy=true;refreshExecutionButton();const at=Date.now();el('notice').textContent='请求处理中；未因点击预览而运动';const timer=setInterval(()=>{el('notice').textContent='请求处理中 · '+((Date.now()-at)/1000).toFixed(0)+' 秒；请勿重复点击'},1000);try{const v=await fn();if(v&&v.plan_id&&v.trajectory_hash){lastPlan=v;el('jogPreview').textContent='预览已生成 · '+v.plan_id+'\n'+(v.execution_package_ready?'下一步：查看三维轨迹 → 勾选现场确认 → 点击执行。':'当前结果不可执行，请查看规划详情。')+'\n本次等待 '+((Date.now()-at)/1000).toFixed(1)+' 秒';}el('output').textContent=pretty(v);clearInterval(timer);el('notice').textContent='请求完成';await load()}catch(e){clearInterval(timer);el('notice').textContent='请求失败：'+e.message;el('jogPreview').textContent='请求失败：'+e.message}finally{clearInterval(timer);busy=false;refreshExecutionButton()}}
+function numbers(id,n){const v=el(id).value.split(',').map(x=>Number(x.trim()));if(v.length!==n||v.some(x=>!Number.isFinite(x)))throw Error('需要 '+n+' 个有限数值');return v}
+async function update(action,body){return request('/api/operations/update',{action,body:{...body,expected_revision:state.revision}})}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page))});
+let offsetFrame='DETECTION',offsetSwitchBusy=false;
+const offsetFrameName=()=>offsetFrame==='BODY'?'BODY':'检测坐标系 D';
+function offsetInputs(card){return [...card.querySelectorAll('input[data-offset-index]')]}
+function readOffset(card){const inputs=offsetInputs(card);if(inputs.slice(0,3).every(x=>x.value==='')&&inputs.slice(3).every(x=>x.value===''||Number(x.value)===0))return null;if(inputs.some(x=>x.value===''||!Number.isFinite(Number(x.value))))throw Error('请填写 XYZ；姿态增量不调整时填0');return inputs.map((x,i)=>Number(x.value)/(i<3?1000:180/Math.PI))}
+function putOffset(card,value){offsetInputs(card).forEach((f,i)=>{f.value=value?Number((value[i]*(i<3?1000:180/Math.PI)).toPrecision(14)):(i<3?'':'0')});card.querySelector('.offset-label').textContent=offsetFrameName()+' · 相对参考点 XYZ(mm) / 姿态增量 RPY(°)'}
+function offsetContextLabel(){if(!state)return;const c=state.offset_frame_context;el('offsetFrameLabel').textContent='当前只显示：'+offsetFrameName();el('toggleOffsetFrame').textContent=offsetFrame==='BODY'?'一键切换为检测坐标系':'一键切换为 BODY';el('offsetReferenceInfo').textContent='参考点：'+c.reference_point_label+'。'+(c.live_anchor_valid?'BODY换算使用本次有效检测姿态。':'尚无有效绑定检测：BODY换算使用正面朝向时的约定；不是实测外参，计算目标仍需有效检测。')+' 检测物体原点不等于TCP原点；RPY是相对参考姿态的增量，0表示不额外旋转。'}
+function slotCard(id,s){
+ const card=document.createElement('div');card.className='slot';card.dataset.state=s.occupancy;card.dataset.slot=id;
+ const title=document.createElement('h3');title.textContent=id+' · '+s.calibration_state;card.append(title);
+ const occupancy=document.createElement('select');for(const name of ['UNKNOWN','EMPTY','OCCUPIED']){const o=document.createElement('option');o.textContent=name;o.selected=name===s.occupancy;occupancy.append(o)}card.append(occupancy);
+ const label=document.createElement('p');label.className='muted offset-label';card.append(label);
+ const offsets=document.createElement('div');offsets.className='offsets';for(let i=0;i<6;i++){const cell=document.createElement('label');cell.textContent=['X','Y','Z','Roll','Pitch','Yaw'][i];const f=document.createElement('input');f.type='number';f.step='0.1';f.dataset.offsetIndex=i;f.setAttribute('aria-label',id+' '+['X','Y','Z','Roll','Pitch','Yaw'][i]);cell.append(f);offsets.append(cell)}card.append(offsets);putOffset(card,s.display_offset_m_rad??s.offset_m_rad);
+ const save=document.createElement('button');save.className='bvOccupancy';save.dataset.reserved=String(!!s.reservation);save.textContent=s.reservation?'已预留 · '+s.reservation.operation:'保存占用状态';save.disabled=!!s.reservation;
+ save.onclick=()=>action(()=>update('slot',{slot_id:id,occupancy:occupancy.value}));card.append(save);
+ const target=document.createElement('button');target.className='bvTarget';target.textContent='计算生效值目标';target.onclick=()=>action(()=>request('/api/operations/target',{slot_id:id}));card.append(target);return card;
+}
+async function load(){
+ if(berths.dirty()&&!confirm('刷新将放弃未保存的偏置编辑，是否继续？'))return;
+ berths.discard();
+ const next=await request('/api/operations');let displayed={};
+ if(offsetFrame==='BODY'){const converted=await request('/api/operations/offset-convert',{from_frame:'DETECTION',to_frame:'BODY',offset_context_revision:next.offset_frame_context.revision,offsets:Object.fromEntries(Object.entries(next.dryer.slots).map(([id,s])=>[id,s.offset_m_rad]))});displayed=converted.offsets}
+ state=next;const grid=el('slotGrid');grid.replaceChildren();
+ for(const level of ['upper','lower'])for(const side of ['left','middle','right']){const id=level+'_'+side;grid.append(slotCard(id,{...state.dryer.slots[id],display_offset_m_rad:displayed[id]}))}
+ berths.init();d2Editors.sync(state.d2_versions);offsetContextLabel();el('referencePointLabel').value=state.offset_frame_context.reference_point_label;
+ el('avoidance').value=state.policy.environment_avoidance;el('central').checked=state.policy.central_exclusion;el('anchorProfile').value=state.dryer.anchor_profile;el('slotOrder').value=state.dryer.selection_order.join(',');el('anchorInfo').textContent='anchor revision: '+(state.dryer.anchor_revision||'未绑定');el('limits').textContent=pretty(state.limit_inventory);el('pointList').textContent=pretty(state.keypoints);el('speedInfo').textContent=pretty({installed:state.installed_speed_profiles,drafts:state.speed_drafts});
+ const keep=el('speed').value;el('speed').replaceChildren();for(const [name,p] of Object.entries({...state.installed_speed_profiles,...state.speed_drafts})){const o=document.createElement('option');o.value=name;o.textContent=name+' · '+p.state;el('speed').append(o)}if(keep)el('speed').value=keep;
+ try{const s=await request('/api/system/status');scene=s;el('identity').textContent=Object.entries(s.system_info||{}).filter(([k])=>['ares_r_version','git_sha_short'].includes(k)).map(([k,v])=>v).join(' · ');el('status').textContent=['BASE '+s.BASE,'SCENE '+s.SCENE,'PLANNER '+s.PLANNER,'EXECUTION '+s.EXECUTION,'配置 revision '+state.revision].join('  |  ')}catch(e){el('status').textContent=e.message}
+}
+el('reload').onclick=()=>action(load);el('recommend').onclick=()=>action(async()=>{const v=await request('/api/operations/select',{operation:el('operation').value});el('recommendation').textContent='推荐 '+v.slot_id+' · '+(v.offset_ready?'偏置已配置':'需要配置偏置');return v});
+el('savePolicy').onclick=()=>action(()=>update('policy',{environment_avoidance:el('avoidance').value,central_exclusion:el('central').checked}));el('saveDryer').onclick=()=>action(()=>update('dryer_config',{anchor_profile:el('anchorProfile').value,selection_order:el('slotOrder').value.split(',').map(x=>x.trim())}));el('bindAnchor').onclick=()=>action(()=>{if(!scene.scene_epoch)throw Error('先完成 fresh scene');return update('anchor',{profile:state.dryer.anchor_profile,T_body_corner:JSON.parse(el('anchorMatrix').value),captured_at_unix:Date.now()/1000,observation_epoch:scene.scene_epoch,base_pose_revision:scene.base_pose_revision})});
+for(const [a,b] of [['velocity','velocityRange'],['acceleration','accelerationRange']]){el(a).oninput=()=>el(b).value=el(a).value;el(b).oninput=()=>el(a).value=el(b).value}el('speed').onchange=()=>{const p=state.installed_speed_profiles[el('speed').value]||state.speed_drafts[el('speed').value];if(p){el('speedName').value=el('speed').value;el('velocity').value=p.max_velocity_rad_s;el('acceleration').value=p.max_acceleration_rad_s2;el('velocity').oninput();el('acceleration').oninput()}};
+el('saveSpeed').onclick=()=>action(()=>update('speed',{name:el('speedName').value,max_velocity_rad_s:Number(el('velocity').value),max_acceleration_rad_s2:Number(el('acceleration').value)}));el('telemetry').onclick=()=>action(async()=>{const v=await request('/api/operations/telemetry',{});el('robotState').textContent=pretty(v);return v});
+function jog(delta,mode='BODY'){if(busy)return;lastPlan=null;el('onsite').checked=false;el('jogPreview').textContent='正在读取状态并用 cuRobo 规划；此步骤不会运动。';return action(()=>request('/api/operations/jog',{arm:el('arm').value,mode,[mode==='JOINT'?'delta_rad':'delta_m_rad']:delta,speed_profile:el('speed').value,environment_avoidance:el('avoidance').value,central_exclusion:el('central').checked}))}
+for(let i=0;i<6;i++)for(const sign of [-1,1]){const b=document.createElement('button');b.textContent=['X','Y','Z','Roll','Pitch','Yaw'][i]+(sign<0?' −':' ＋');b.onclick=()=>{const delta=[0,0,0,0,0,0];delta[i]=sign*Number(el(i<3?'jogMM':'jogDeg').value)*(i<3?.001:Math.PI/180);jog(delta)};el(i<3?'bodyJog':'rotationJog').append(b)}for(const [id,sign] of [['jointMinus',-1],['jointPlus',1]])el(id).onclick=()=>{const d=[0,0,0,0,0,0];d[Number(el('joint').value.slice(1))-1]=sign*Number(el('jogDeg').value)*Math.PI/180;jog(d,'JOINT')};
+el('basePreview').onclick=()=>action(async()=>{const body={x_m:Number(el('baseX').value),y_m:Number(el('baseY').value),yaw_deg:Number(el('baseYaw').value),linear_mps:Number(el('baseSpeed').value)};const v=await request('/api/operations/base-preview',body);baseRequest=body;el('baseCommand').textContent=pretty(v);return v});el('savePoint').onclick=()=>action(()=>update('keypoint',{name:el('pointName').value,pose_m_rad:numbers('pointPose',6),arm:el('arm').value,base_pose_revision:scene.base_pose_revision}));el('saveRecord').onclick=()=>action(async()=>{const v=await request('/api/operations/record',{name:el('recordName').value});el('recordInfo').textContent=pretty(v);return v});el('stop').onclick=async()=>{try{await request('/api/operations/stop',{});el('notice').textContent='已请求 software abort；物理急停独立于网页'}catch(e){el('notice').textContent=e.message}};
+const limitsCard=document.createElement('div');limitsCard.className='card';limitsCard.innerHTML='<h3>应用层软限位 / 单关节总位移限制</h3><p class="muted">设置 null 关闭附加应用层限制，控制器与 site 限位独立保留。六维关节限位单位 rad。</p><textarea id="softwareLimits"></textarea><button id="saveLimits">保存应用层限制并使旧规划失效</button>';el('settings').append(limitsCard);el('saveLimits').onclick=()=>action(()=>update('software_limits',JSON.parse(el('softwareLimits').value)));const originalLoad=load;load=async()=>{await originalLoad();el('softwareLimits').value=pretty(state.software_limits||{joint_lower_rad:null,joint_upper_rad:null,max_joint_delta_rad:null})};
+const executionCard=document.createElement('div');executionCard.className='card';executionCard.innerHTML='<h3>受监督执行</h3><label><input type="checkbox" id="onsite"> 现场已观察预览、具备物理急停</label><div class="row"><button id="executePlan">执行本页刚预览的右臂轨迹</button><button id="executeBase">执行已检查的底盘请求</button></div><p class="muted">机械臂复用现有 supervised ServoJ runner 与全部 preflight；左臂执行资格由现有后端 commissioning 决定。</p><pre id="executionStatus"></pre>';el('manual').append(executionCard);el('executePlan').onclick=()=>action(()=>{if(!el('onsite').checked||!lastPlan)throw Error('需要本页规划预览及现场确认');return request('/api/operations/execute',{plan_id:lastPlan.plan_id,trajectory_hash:lastPlan.trajectory_hash,authorization:'RIGHT SCENE_AWARE SUPERVISED',onsite_observer_confirmed:true})});el('executeBase').onclick=()=>action(()=>{if(!el('onsite').checked||!baseRequest)throw Error('先检查底盘请求并确认现场');const now={x_m:Number(el('baseX').value),y_m:Number(el('baseY').value),yaw_deg:Number(el('baseYaw').value),linear_mps:Number(el('baseSpeed').value)};if(pretty(now)!==pretty(baseRequest))throw Error('请求已改变，请重新检查');return request('/api/operations/base-move',{...baseRequest,authorization:'MOVE BASE'})});
+async function pollExecution(){try{const s=await request('/api/system/status');scene=s;berths.checkRevision(s.system_info?.operations_revision);el('status').textContent=['BASE '+s.BASE,'SCENE '+s.SCENE,'PLANNER '+s.PLANNER,'EXECUTION '+s.EXECUTION].join(' | ');const run=await request('/api/operations/run-status');el('executionStatus').textContent=pretty(run);el('executionSummary').textContent=(run.state==='FAULT'?'执行失败':run.state==='RUNNING'?'正在执行':run.state==='LAST_COMPLETED'?'上次执行记录':'执行状态：'+run.state)+(run.failure_reason?'\n原因：'+run.failure_reason:'')+(run.controller_error_code?'\n控制器错误码：'+run.controller_error_code:'')+(run.next_action?'\n'+run.next_action:'');if(lastPlan&&!busy&&((run.plan_id===lastPlan.plan_id&&['FAULT','SUCCEEDED','RUNNING'].includes(run.state))||s.PLANNER==='STALE'||(s.scene_snapshot_id&&s.scene_snapshot_id!==lastPlan.scene_snapshot_id))){lastPlan=null;el('onsite').checked=false;el('jogPreview').textContent='本次预览已失效或已消费，请重新规划。';refreshExecutionButton()}}catch(e){el('executionSummary').textContent='状态读取失败：'+e.message}}
+setInterval(pollExecution,2000);
+const loadWithLimits=load;load=async()=>{const keep=el('speed').value;await loadWithLimits();el('speed').replaceChildren();for(const [name,p] of Object.entries(state.selectable_speed_profiles||{})){const o=document.createElement('option');o.value=name;o.textContent=name+' · '+p.state;el('speed').append(o)}if([...el('speed').options].some(o=>o.value===keep))el('speed').value=keep};el('speed').onchange=()=>{const p=state.selectable_speed_profiles[el('speed').value];if(p){el('speedName').value=el('speed').value.replace(/^draft:/,'');el('velocity').value=p.max_velocity_rad_s;el('acceleration').value=p.max_acceleration_rad_s2;el('velocity').oninput();el('acceleration').oninput()}};
+const detectorCard=document.createElement('div');detectorCard.className='card';detectorCard.innerHTML='<h3>Epic 5700 角点匹配</h3><p class="muted">手动角点检测仅用于预览。B 取放使用 ID3，若两种参考原点或朝向不同，预览目标与取放目标会有差异。</p><div class="row"><label>space ID <input type="number" id="epicSpace" value="2"></label><label>配置 ID <input type="number" id="epicObject" value="4"></label><label>camera ID <input type="number" id="epicCamera" value="1"></label></div><button id="saveDetector">保存为待验收角点 profile</button><button id="detectCorner">5700 检测角点 ＋ fresh 点云观测</button>';el('bOffsets').append(detectorCard);el('saveDetector').onclick=()=>action(()=>{const s=Number(el('epicSpace').value),o=Number(el('epicObject').value),c=Number(el('epicCamera').value);return update('dryer_config',{anchor_profile:el('anchorProfile').value,selection_order:el('slotOrder').value.split(',').map(x=>x.trim()),detection_profile:{arm:'right',purpose:'place',command:`320,${s},${o},${c},1,0`,camera_id:c,space_id:s,object_id:o,output_frame:'right_arm_base_candidate',translation_unit:'mm',rotation_unit:'deg',orientation_convention:'ZYX',approach_axis:'UNKNOWN',tool_revision:'UNCOMMISSIONED',calibration_revision:'UNCOMMISSIONED'}})});el('detectCorner').onclick=()=>action(()=>request('/api/operations/detect-corner',{}));
+const targetCard=document.createElement('div');targetCard.className='card';targetCard.innerHTML='<h3>任意 BODY 目标规划</h3><label>XYZ (m，逗号分隔)</label><input class="full" id="arbitraryXYZ" value="0.60,-0.20,1.20"><label>姿态</label><select id="arbitraryOrientation"><option>LEVEL_YAW_FREE</option><option>LEVEL_YAW_TARGET</option></select><label>目标 yaw (deg，仅 TARGET 模式)</label><input type="number" id="arbitraryYaw" value="0"><button id="arbitraryPlan">cuRobo 规划并预览</button>';el('manual').prepend(targetCard);el('arbitraryPlan').onclick=()=>action(()=>{const body={arm:el('arm').value,position_m:numbers('arbitraryXYZ',3),orientation:el('arbitraryOrientation').value,speed_profile:el('speed').value,environment_avoidance:el('avoidance').value,central_exclusion:el('central').checked,scene_policy:'AUTO_FRESH',source:'OPERATIONS_RUNTIME_BODY_TARGET'};if(body.orientation==='LEVEL_YAW_TARGET')body.yaw_target_rad=Number(el('arbitraryYaw').value)*Math.PI/180;return request('/api/motion/plan',body)});
+const loadWithProfiles=load;load=async()=>{const previous=el('speed').value;await loadWithProfiles();if(!previous&&state.installed_speed_profiles.right_scene_aware_0_20)el('speed').value='right_scene_aware_0_20'};
+const jogCard=el('bodyJog').parentElement;
+const planningChoice=document.createElement('div');planningChoice.innerHTML='<label>规划模式</label><select id="planningMode"><option value="FAST">FAST · 2秒预算，超时/不收敛则失败</option><option value="QUALITY">QUALITY · 原高成功率配置，可能较慢</option></select><p class="muted">FAST预算为已预热planner的场景更新＋IK＋cuRobo＋独立验证，不含相机拍照、点云重建和首次GPU预热；不自动转慢模式。碰撞、姿态、实机速度不放宽。</p>';jogCard.insertBefore(planningChoice,el('arm').parentElement);
+const guide=document.createElement('p');guide.textContent='点一次＝规划一个离散步进，不是按住连续运动。①选择方向并预览 ②查看三维轨迹 ③现场确认后执行。';jogCard.insertBefore(guide,el('arm').parentElement);
+const preview=document.createElement('pre');preview.id='jogPreview';preview.textContent='尚未规划。方向按钮只生成预览，不直接运动。';jogCard.append(preview);jogCard.append(executionCard);el('manual').prepend(jogCard);const viewLink=document.createElement('a');viewLink.textContent='② 查看三维场景 / 轨迹';viewLink.href='/';viewLink.target='_blank';viewLink.rel='noopener';jogCard.insertBefore(viewLink,preview);el('baseCommand').parentElement.append(el('executeBase'));
+const executionSummary=document.createElement('p');executionSummary.id='executionSummary';executionSummary.style.whiteSpace='pre-wrap';executionSummary.setAttribute('role','alert');executionCard.insertBefore(executionSummary,el('onsite').parentElement);
+const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='执行技术详情';details.append(summary,el('executionStatus'));executionCard.append(details);
+el('executePlan').textContent='③ 执行本次右臂步进 / 目标';el('onsite').onchange=refreshExecutionButton;
+function refreshExecutionButton(){if(el('executePlan'))el('executePlan').disabled=busy||!lastPlan||!lastPlan.execution_package_ready||el('arm').value!=='right'||!el('onsite').checked;document.querySelectorAll('#bodyJog button,#rotationJog button,#jointMinus,#jointPlus').forEach(b=>b.disabled=busy)}
+for(const container of ['bodyJog','rotationJog'])[...el(container).children].forEach((b,i)=>{const axis=Math.floor(i/2),positive=i%2===1;b.textContent='① 预览 '+(container==='bodyJog'?(positive?['前 X+','左 Y+','上 Z+'][axis]:['后 X−','右 Y−','下 Z−'][axis]):['Roll','Pitch','Yaw'][axis]+(positive?'＋':'−'))});
+el('jointMinus').textContent='① 预览 −';el('jointPlus').textContent='① 预览 ＋';el('stop').textContent='停止 / 软件中止';
+const oldArmChange=el('arm').onchange;el('arm').onchange=()=>{lastPlan=null;el('onsite').checked=false;refreshExecutionButton();el('jogPreview').textContent=el('arm').value==='left'?'左臂当前只支持规划预览；本页执行入口仅为右臂。':'已切换右臂，请重新规划。';if(oldArmChange)oldArmChange()};
+refreshExecutionButton();pollExecution();
+const arbitraryPreview=el('arbitraryPlan').onclick;el('arbitraryPlan').onclick=()=>{if(busy)return;lastPlan=null;el('onsite').checked=false;refreshExecutionButton();arbitraryPreview()};
+el('planningMode').onchange=()=>{lastPlan=null;el('onsite').checked=false;refreshExecutionButton();el('jogPreview').textContent='规划模式已改变，请重新规划。'};
+const actionWithTiming=action;action=async fn=>{await actionWithTiming(fn);if(lastPlan&&lastPlan.planner_timing_s){const t=lastPlan.planner_timing_s;el('jogPreview').textContent+='\n'+lastPlan.planning_mode+' · cuRobo solve '+(t.planning_samples||[]).reduce((a,b)=>a+b,0).toFixed(3)+' s · 已验证规划总时间 '+Number(t.request_to_result_wall||0).toFixed(3)+' s（拍照/重建另计）'}};
+const frameBar=document.createElement('div');frameBar.innerHTML='<div class="row"><strong id="offsetFrameLabel">当前只显示：检测坐标系 D</strong><button id="toggleOffsetFrame">一键切换为 BODY</button></div><p id="offsetReferenceInfo" class="muted"></p><details><summary>正面朝向时的轴向约定</summary><pre>检测 X+ → BODY Y−\n检测 Y+ → BODY Z−\n检测 Z+ → BODY X+\nBODY偏置 = [检测Z, −检测X, −检测Y]\nR_BODY_DETECTION = [[0,0,1],[-1,0,0],[0,-1,0]]</pre></details>';el('slotGrid').parentElement.insertBefore(frameBar,el('slotGrid'));
+el('slotGrid').parentElement.querySelector('p.muted').textContent='取放共用六槽偏置，按检测坐标系 D 存储。切换坐标只改变显示。占用状态单独保存，不随版本回退。';
+const referenceLabel=document.createElement('label');referenceLabel.textContent='人工测量参考点名称';const referenceInput=document.createElement('input');referenceInput.id='referencePointLabel';referenceInput.className='full';referenceLabel.append(referenceInput);el('anchorProfile').parentElement.insertBefore(referenceLabel,el('saveDryer'));
+el('saveDryer').onclick=()=>action(()=>update('dryer_config',{anchor_profile:el('anchorProfile').value,reference_point_label:el('referencePointLabel').value,selection_order:el('slotOrder').value.split(',').map(x=>x.trim())}));
+el('toggleOffsetFrame').onclick=async()=>{if(busy||offsetSwitchBusy||!state)return;offsetSwitchBusy=true;el('toggleOffsetFrame').disabled=true;const disabled=[...el('slotGrid').querySelectorAll('input,select,button')].map(node=>[node,node.disabled]);try{const cards=[...el('slotGrid').children];const offsets=Object.fromEntries(cards.map(c=>[c.dataset.slot,readOffset(c)]));disabled.forEach(([node])=>node.disabled=true);const result=await request('/api/operations/offset-convert',{from_frame:offsetFrame,to_frame:offsetFrame==='BODY'?'DETECTION':'BODY',offset_context_revision:state.offset_frame_context.revision,offsets});offsetFrame=result.frame;state.offset_frame_context=result.offset_frame_context;cards.forEach(c=>putOffset(c,result.offsets[c.dataset.slot]));offsetContextLabel();el('notice').textContent='已切换表达；未保存输入已保留，未写入配置、未运动。'}catch(e){el('notice').textContent=e.message+'；原输入未改变。'}finally{disabled.forEach(([node,value])=>node.disabled=value);offsetSwitchBusy=false;el('toggleOffsetFrame').disabled=false}};
+// A selected file is only a preview. The robot reads the published registry.
+const d2Editors = (() => {
+ const pages=el('offsetNav'),tab=document.querySelector('[data-page=berths]');
+ const show=(d,link)=>{
+   el('dOffsets').hidden=!d;el('bOffsets').hidden=d;
+   for(const button of pages.querySelectorAll('button'))
+     button.setAttribute('aria-pressed',String((button.dataset.offsetTab==='d')===d));
+   if(link)history.replaceState(null,'',d?'#offsets-d2':'#berths');
+ };
+ pages.onclick=e=>{const target=e.target.closest('button');if(target)show(target.dataset.offsetTab==='d',true)};
+ function openFromHash(){
+   tab.textContent='偏置设置';
+   if(['#berths','#offsets','#offsets-d2'].includes(location.hash)){
+     tab.click();show(location.hash==='#offsets-d2',false);
+   }
+ }
+ window.addEventListener('DOMContentLoaded',openFromHash);
+ window.addEventListener('hashchange',openFromHash);
+ const fields=['X','Y','Z','Roll','Pitch','Yaw'];
+ function editor(operation,title,id){
+   const card=el('dTemplate').content.firstElementChild.cloneNode(true);
+   card.dataset.operation=operation;
+   el('dEditors').append(card);
+   const get=s=>card.querySelector(s);
+   const save=get('.dSave'),use=get('.dUse'),picker=get('.dChoose'),reset=get('.dReset'),name=get('.dName');
+   get('h3').textContent=title;
+   get('.dRef').textContent='D1 基准 · ID'+id;
+   const note=(s,err=false)=>{get('.dNote').textContent=s;get('.dNote').dataset.error=String(err)};
+   const inputs=fields.map((field,i)=>{
+     const label=document.createElement('label'),input=document.createElement('input');
+     label.textContent=field+(i<3?' (mm)':' (°)');
+     input.type='number';input.step='any';input.placeholder='未设置';input.required=true;
+     input.setAttribute('aria-label',title+' '+field);
+     input.oninput=()=>{dirty=true;refresh();note('正在编辑，尚未保存。')};
+     label.append(input);get('.dFields').append(label);return input;
+   });
+   let model=null,dirty=false,preview=null,writing=false,shown=[];
+   function row(key){return model.versions.find(v=>v.id===key)}
+   const format=(x,i)=>Number((x*(i<3?1000:180/Math.PI)).toPrecision(14));
+   function values(){
+     return inputs.map((input,i)=>preview&&input.value===shown[i]?row(preview).offsets[i]:
+       input.valueAsNumber/(i<3?1000:180/Math.PI));
+   }
+   function refresh(){
+     const ok=!!model&&!model.blocker&&!writing;
+     picker.disabled=!ok;name.disabled=!ok;
+     for(const input of inputs)input.disabled=!ok;
+     save.disabled=!ok||!dirty;reset.disabled=!ok||!dirty;
+     use.disabled=!ok||dirty||!preview||preview===model.selected;
+     const current=ok&&row(model.selected),v=ok&&values();
+     const deltas=current&&v.every(Number.isFinite)?v.map((x,i)=>format(x-current.offsets[i],i)):null;
+     get('.dChange').textContent=deltas&&deltas.some(x=>Math.abs(x)>1e-9)?
+       '相对当前配置的差值 · '+deltas.map((x,i)=>fields[i]+' '+x.toFixed(3)+(i<3?' mm':'°')).join(' / '):'';
+   }
+   function display(key){
+     preview=key||null;picker.value=key||'';dirty=false;
+     const v=row(preview);
+     inputs.forEach((f,i)=>{f.value=v?format(v.offsets[i],i):''});
+     shown=inputs.map(f=>f.value);name.value='';
+     refresh();
+     note(!v?'请填完整六个数值，未测量的字段保留为空。':preview===model.selected?'正在查看选用版本。':'预览中，尚未选为当前配置。');
+   }
+   function render(next,key){
+     if(!next||next.blocker||next.reference?.epic_id!==id||next.reference?.operation!==operation||next.execution_bound!==false){
+       model=null;refresh();note(next?.blocker||'配置不可用，请核对后端版本。',true);return;
+     }
+     model=next;
+     const selected=row(next.selected);
+     get('.dSelected').textContent=(selected?'当前配置 · '+selected.name+' · '+selected.id.slice(0,10):'当前配置 · 未选用')+
+       (next.invalid.length?' · 已隔离 '+next.invalid.length+' 份无效文件':'');
+     picker.replaceChildren(new Option('新建空白版本',''));
+     for(const v of next.versions){
+       const option=new Option((v.id===next.selected?'已选用 · ':'')+v.name+' · '+v.id.slice(0,10),v.id);
+       option.disabled=!v.compatible;picker.add(option);
+     }
+     display(key||next.selected);
+   }
+   picker.onchange=()=>{
+     if(dirty&&!confirm('放弃'+title+'尚未保存的偏置？')){picker.value=preview||'';return}
+     display(picker.value);
+   };
+   reset.onclick=()=>display(preview);
+   async function submit(action,extra){
+     if(writing||!model)return;
+     writing=true;refresh();note('正在保存…');
+     try{
+       const body={operation,reference:model.reference,expected_revision:model.revision,...extra};
+       const {result}=await request('/api/operations/update',{action,body});
+       render(result.catalog,result.version);
+       if(model)note(action==='d2_select'?'已选为当前配置，功能块未接入。':
+         result.version===model.selected?'与当前配置相同，已复用。':'已保存偏置版本。确认数值后可选为当前配置。');
+     }catch(e){note('保存失败 · '+e.message,true)}
+     finally{writing=false;refresh()}
+   }
+   save.onclick=()=>{
+     for(const input of inputs)if(!input.reportValidity())return;
+     submit('d2_save',{name:name.value.trim()||title+' · '+new Date().toLocaleString('zh-CN',{hour12:false}),
+       offset_frame:'DETECTION',offset_m_rad:values()});
+   };
+   use.onclick=()=>{
+     if(!preview||dirty||!confirm('将「'+row(preview).name+'」设为'+title+'的当前配置？本次不接入执行。'))return;
+     submit('d2_select',{version:preview,confirmation:'SELECT '+preview});
+   };
+   refresh();
+   return {sync(data){
+     if(dirty||writing)return;
+     const next=data?.[operation];
+     if(model&&next?.revision===model.revision&&next?.versions?.length===model.versions.length&&!next.blocker)return;
+     render(next);
+   },dirty:()=>dirty};
+ }
+ const editors=[editor('fetch','取筛网',11),editor('place','放筛网',2)];
+ window.addEventListener('beforeunload',event=>{
+   if(editors.some(x=>x.dirty())){event.preventDefault();event.returnValue=''}
+ });
+ return {sync:data=>editors.forEach(item=>item.sync(data))};
+})();
+
+const berths = (() => {
+ const grid=el('slotGrid'), picker=el('bvPicker'), save=el('bvSave'), apply=el('bvApply');
+ const label=el('bvMessage'), name=el('bvName'), diff=el('bvDiff');
+ const dialog=el('bvDialog'),draftName=el('bvDraftName');
+ const names=['上左','上中','上右','下左','下中','下右'];
+ let selected='', dirty=false, loading=false, catalog, original, shown, baseRevision, stale=false;
+ const cards=()=>[...grid.children];
+ const values=()=>Object.fromEntries(cards().map(c=>[c.dataset.slot,readOffset(c)]));
+ const short=id=>id?.slice(0,10)||'未配置';
+ const lookup=id=>catalog.versions.find(v=>v.id===id);
+ const unit=(v,i)=>v*(i<3?1000:180/Math.PI);
+ function refresh(){
+   if(!catalog)return;
+   const preview=selected!==catalog.active;
+   const locked=stale||!!catalog.blocker||loading||baseRevision!==state.revision;
+   save.disabled=locked||!dirty;
+   grid.querySelectorAll('.bvSaveOffset').forEach(b=>b.disabled=locked||!dirty);
+   apply.disabled=locked||dirty||!preview||!lookup(selected)?.compatible||
+     Object.values(state.dryer.slots).some(s=>s.reservation);
+   picker.disabled=loading;
+   grid.querySelectorAll('.bvTarget').forEach(b=>b.disabled=stale||loading||preview||dirty);
+   grid.querySelectorAll('.bvOccupancy').forEach(b=>b.disabled=stale||loading||dirty||preview||b.dataset.reserved==='true');
+   el('bvMode').textContent=dirty?'编辑中 · 未保存':preview?'预览中 · 尚未生效':'正在查看生效值';
+   el('bvMode').dataset.preview=String(dirty||preview);
+   if(locked) label.textContent=catalog.blocker||'数据已变化，请刷新后重新核对';
+ }
+ function compare(){
+   diff.replaceChildren();
+   const table=document.createElement('table');
+   let count=0;
+   const add=(cells,tag)=>{const r=table.insertRow();for(const t of cells){const c=document.createElement(tag);c.textContent=t;r.append(c)}};
+   add(['改动泊位','ΔX','ΔY','ΔZ','ΔRoll','ΔPitch','ΔYaw'],'th');
+   cards().forEach((c,i)=>{
+     const k=c.dataset.slot, live=state.dryer.slots[k].offset_m_rad, v=original[k];
+     const changed=!!v&&(!live||v.some((x,j)=>Math.abs(x-live[j])>1e-12));
+     c.classList.toggle('bvChanged',changed);
+     if(!changed)return;
+     count++;add([(i+1)+' · '+names[i],...v.map((x,j)=>live?unit(x-live[j],j).toFixed(4):'新增')],'td');
+   });
+   if(count){
+     diff.append('以下 '+count+' 个泊位与生效值不同 · 检测系 D 分量差值（mm / °）',table);
+   }
+   return count;
+ }
+ function init(){
+   catalog=state.berth_versions;
+   if(!catalog){label.textContent='后端尚未提供版本管理，请刷新后重试';save.disabled=apply.disabled=true;return}
+   selected=catalog.active;dirty=false;stale=false;baseRevision=state.revision;
+   original=Object.fromEntries(Object.entries(state.dryer.slots).map(([k,s])=>[k,s.offset_m_rad]));
+   shown=values();
+   const current=lookup(selected);
+   el('bvCurrent').textContent=(current?.name||'当前现场值')+' · '+short(selected);
+   el('bvRevision').textContent='注册表 R'+baseRevision+'   /   '+(catalog.reference.command=== '320,2,3,1,1,0'?'执行检测 ID3 · 空间 2 · 相机 1':'请核对执行端检测配置');
+   picker.replaceChildren(new Option('当前生效 · '+(current?.name||short(selected)),selected||''));
+   for(const v of catalog.versions){
+     if(v.id===selected)continue;
+     const o=new Option(v.name+' · '+short(v.id)+' · '+new Date(v.created_at_unix*1000).toLocaleString('zh-CN'),v.id);
+     o.disabled=!v.compatible;picker.add(o);
+   }
+   cards().forEach((c,i)=>{
+     const t=c.querySelector('h3');
+     t.textContent=(i+1)+'  '+names[i]+'  ·  '+c.dataset.slot;
+     const badge=document.createElement('small');badge.textContent=state.dryer.slots[c.dataset.slot].calibration_state;
+     badge.className='bvBadge';t.append(badge);
+     const button=document.createElement('button');
+     button.className='bvSaveOffset';button.type='button';button.textContent='保存偏置';
+     button.onclick=openSave;
+     c.querySelector('.offsets').after(button);
+     c.classList.remove('bvChanged');
+   });
+   diff.replaceChildren();
+   label.textContent=catalog.invalid.length?'有 '+catalog.invalid.length+' 份版本校验失败，已隔离':'选择历史版本可预览和回退。保存与生效均不会触发运动。';
+   refresh();
+ }
+ async function asFrame(v,from,to){
+   if(from===to)return v;
+   const r=await request('/api/operations/offset-convert',{from_frame:from,to_frame:to,offsets:v,offset_context_revision:state.offset_frame_context.revision});
+   return r.offsets;
+ }
+ async function preview(id){
+   const next=lookup(id)?.offsets||Object.fromEntries(Object.entries(state.dryer.slots).map(([k,s])=>[k,s.offset_m_rad]));
+   const vals=await asFrame(next,'DETECTION',offsetFrame);
+   selected=id;original=next;picker.value=id||'';
+   cards().forEach(c=>putOffset(c,vals[c.dataset.slot]));
+   shown=values();dirty=false;
+   const n=compare();
+   label.textContent=n?'已预览，实际任务仍使用上方生效版本。':'正在查看当前生效值。';
+ }
+ async function exclusive(fn){
+   if(loading||busy||offsetSwitchBusy)return;
+   loading=true;busy=true;grid.inert=true;picker.disabled=apply.disabled=save.disabled=true;
+   try{await fn()}catch(e){label.textContent=e.message;picker.value=selected||''}
+   finally{loading=false;busy=false;grid.inert=false;refresh()}
+ }
+ picker.onchange=()=>{
+   const next=picker.value||null;
+   if(busy||offsetSwitchBusy||dirty&&!confirm('放弃尚未保存的编辑？')){picker.value=selected||'';return}
+   exclusive(()=>preview(next));
+ };
+ grid.addEventListener('input',e=>{
+   if(!e.target.matches('[data-offset-index]'))return;
+   dirty=true;e.target.closest('.slot').classList.add('bvChanged');
+   diff.replaceChildren();label.textContent='偏置尚未保存。点击任一泊位的「保存偏置」可保存全部修改。';refresh();
+ });
+ function openSave(){
+   if(save.disabled||busy||offsetSwitchBusy||!dirty)return;
+   const changed=[];
+   for(const [i,c] of cards().entries()){
+     let v;
+     try{v=readOffset(c)}catch{}
+     if(!v){
+       const field=offsetInputs(c).find(x=>!x.value)||offsetInputs(c)[0];
+       field.setCustomValidity('请填全该泊位的 XYZ 和姿态增量');field.reportValidity();field.setCustomValidity('');
+       return;
+     }
+     if(!shown[c.dataset.slot]||v.some((x,j)=>x!==shown[c.dataset.slot][j]))changed.push((i+1)+'号'+names[i]);
+   }
+   el('bvSummary').textContent=changed.length?'本次编辑了 '+changed.join('、'):'当前输入与所选版本一致，将复用已有版本。';
+   draftName.value=name.value.trim()||'B · '+(changed.join('、')||'六槽偏置')+' · '+new Date().toLocaleString('zh-CN',{hour12:false});
+   dialog.showModal();draftName.select();
+ }
+ save.onclick=openSave;
+ el('bvCancel').onclick=()=>dialog.close();
+ el('bvForm').onsubmit=async e=>{
+   e.preventDefault();
+   if(!draftName.value.trim()){draftName.focus();return}
+   name.value=draftName.value.trim();
+   dialog.close();
+   if(!save.disabled)await saveDraft();
+   el('bvBox').scrollIntoView({block:'start'});
+ };
+ async function saveDraft(){return exclusive(async()=>{
+   const edits=values();
+   for(const [k,v] of Object.entries(edits))if(!v)throw Error('请填全六槽，缺少 '+k);
+   const canonical=await asFrame(edits,offsetFrame,'DETECTION');
+   // Keep unedited rows bit-for-bit intact through unit conversion and BODY display.
+   for(const [k,v] of Object.entries(edits)){
+     if(!shown[k]||!original[k])continue;
+     if(v.every((x,j)=>x===shown[k][j]))canonical[k]=original[k];
+     else if(offsetFrame==='DETECTION')canonical[k]=v.map((x,j)=>x===shown[k][j]?original[k][j]:x);
+   }
+   const result=await update('berth_save',{name:name.value.trim(),offsets:canonical,
+     offset_frame:'DETECTION',expected_active:catalog.active,source_frame:offsetFrame,
+     offset_context_revision:state.offset_frame_context.revision});
+   name.value='';dirty=false;await load();
+   await preview(result.result.version.id);
+   label.textContent=selected===catalog.active?'数值与生效版本一致，已复用。':'已保存 · '+lookup(selected).name+'。请核对差异后手动生效。';
+ })}
+ apply.onclick=()=>exclusive(async()=>{
+   const row=lookup(selected);
+   if(!row||dirty||selected===catalog.active)return;
+   if(!confirm('将六槽切换到「'+row.name+'」？\n'+compare()+' 个泊位变化。后续 B 工位取放将读取新值。\n占用状态不变，本次不运动。'))return;
+   await update('berth_activate',{version:selected,expected_active:catalog.active,confirmation:'APPLY '+selected});
+   await load();label.textContent='已生效 · '+row.name+'。旧版本保留，可选择后重新生效。';
+ });
+ const oldToggle=el('toggleOffsetFrame').onclick;
+ el('toggleOffsetFrame').onclick=async()=>{
+   if(dirty){label.textContent='请先保存编辑，再切换坐标系。';return}
+   await oldToggle();shown=values();
+ };
+ window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
+ window.addEventListener('DOMContentLoaded',()=>{if(location.hash==='#berths')document.querySelector('[data-page=berths]').click()});
+ function checkRevision(revision){
+   if(!catalog||loading||busy||!Number.isInteger(revision)||revision<=baseRevision)return;
+   stale=true;refresh();el('bvMode').textContent='注册表已更新 · 请刷新';
+ }
+ return {init,checkRevision,dirty:()=>dirty,discard:()=>{dirty=false}};
+})();
+
+const actionBeforeOffsetGuard=action;action=async fn=>{if(offsetSwitchBusy)return;return actionBeforeOffsetGuard(fn)};
+load().then(()=>el('notice').textContent='已连接 canonical backend · 方向按钮只预览，确认后才执行').catch(e=>el('notice').textContent=e.message);
+</script><script src="/static/mirror-panel.js"></script><script src="/static/manual-pose-panel.js?v=20261214-tcp15"></script><script src="/static/saved-pose-panel.js?v=20261214-1"></script><script src="/static/gripper-panel.js?v=20261214-tcp15"></script><script src="/static/control-workspace.js?v=20261214-tcp15"></script><script src="/static/base-motion-panel.js"></script></body></html>

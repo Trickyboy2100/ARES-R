@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>工位可达性分析 · ARES-R</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/reachability/style.css" />
+    <script src="/reachability/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <div class="brand">
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+          >
+            <circle cx="16" cy="16" r="11" />
+            <path d="M16 0v9m0 14v9M0 16h9m14 0h9M11 21l5-11 5 11" /></svg
+          >ARES-R
+        </div>
+        <h1>工位可达性分析</h1>
+        <span class="offline">离线模拟</span>
+        <div class="space"></div>
+        <button id="help">判据说明</button
+        ><button id="save" disabled>导出分析 ↓</button>
+      </div>
+    </header>
+    <main>
+      <div class="bar">
+        <label
+          >工位<select id="station">
+            <option value="B">B · 烘干机</option>
+          </select></label
+        >
+        <label id="layoutRow"
+          >几何模型<select id="layout">
+            <option value="R48">R48 · 现有偏置</option>
+            <option value="aligned">以 5 号为基准 · 两排对齐</option>
+          </select></label
+        >
+        <label id="sampleRow">停靠基准<select id="sample"></select></label>
+        <button id="import">＋ 导入工位</button
+        ><input id="file" type="file" accept=".json,application/json" hidden />
+        <button id="example">下载模板</button>
+      </div>
+      <div role="alert" id="error" hidden></div>
+      <div class="statusline">
+        <span id="source"></span
+        ><span id="progress" role="status">正在加载模型…</span>
+      </div>
+      <div class="board">
+        <section class="parameters">
+          <div class="head">
+            <h2>模拟调整</h2>
+            <button class="link" id="reset">归零 ↺</button>
+          </div>
+          <div class="controls" id="controls"></div>
+          <div class="reference">
+            <div id="anchorTitle">参考点 · BODY</div>
+            <div class="xyz" id="xyz"></div>
+            <p id="refNote"></p>
+          </div>
+        </section>
+        <section class="mapPanel">
+          <div class="head">
+            <h2>底盘位置热力图</h2>
+            <b class="code" id="mapBlock"></b><span id="mapStatus"></span
+            ><button class="link" id="groupMode">共用点位</button>
+          </div>
+          <div class="hint" id="groupInfo" hidden></div>
+          <div class="map" id="holder">
+            <canvas
+              id="grid"
+              tabindex="0"
+              aria-label="底盘偏移网格，方向键每次移动 10 毫米"
+            ></canvas>
+            <div id="tooltip" hidden></div>
+          </div>
+          <div class="legend">
+            <span>几何初筛</span><i class="c2"></i>可达<i class="c1"></i>临界<i
+              class="c0"
+            ></i
+            >受限<span class="space"></span><b>⊕</b> 当前点
+          </div>
+          <p class="hint">
+            点击或拖动网格调整底盘位置。网格仅做几何粗筛，选中点按完整路径复算。
+          </p>
+        </section>
+        <section class="blocks">
+          <div class="head">
+            <h2>功能块</h2>
+            <b id="score"></b><span class="space"></span
+            ><button class="link" id="pin">固定对照</button>
+          </div>
+          <div id="compareNote" hidden></div>
+          <div id="blockList"></div>
+          <p class="hint">
+            选择功能块查看路径。共用点位模式下，勾选要在同一处执行的功能。数值为最小关节余量。
+          </p>
+        </section>
+      </div>
+      <div class="detail">
+        <section>
+          <div class="head">
+            <h2>路径诊断</h2>
+            <b id="selected" class="code"></b><span class="space"></span
+            ><span id="state"></span>
+          </div>
+          <div id="reason"></div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>运动阶段</th>
+                  <th>BODY 目标 XYZ · mm</th>
+                  <th>关节余量</th>
+                  <th>中线余量</th>
+                  <th>腕心余量</th>
+                </tr>
+              </thead>
+              <tbody id="stages"></tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <div class="head">
+            <h2>单变量对照</h2>
+            <span class="space"></span><span id="sweepStatus"></span>
+          </div>
+          <div id="sweeps"></div>
+          <p class="hint">
+            固定其余参数，逐档复算所选功能。点色块应用该档。工装高度只影响联动阶段。
+          </p>
+        </section>
+      </div>
+      <footer>
+        右臂 TCP15 · lower_center 起止 ·
+        四种关节构型　｜　仅供离线筛查。未验证相机视野、机架与载物碰撞、真实左臂位置及控制器执行。
+      </footer>
+    </main>
+    <dialog id="guide">
+      <button id="close" class="link">关闭 ×</button>
+      <h2>如何读这张图</h2>
+      <p>
+        所有计算只读取模型和文件。页面不连接设备，也不会修改工位、控制器或导航参数。
+      </p>
+      <h3>底盘和工装</h3>
+      <p>
+        相对选定观测，底盘先沿原 BODY 的 X、Y 平移，再绕新的底盘原点转动。X
+        正向前，Y 正向左，正角从上看逆时针。工装高度正向上，B
+        站只改变上排。底盘移动后，相机看到的同一固定参考点会反向变化。
+      </p>
+      <h3>热力图与逐段筛查</h3>
+      <p>
+        网格以 10 mm 为间隔，用较稀疏的轨迹点计算关节、腕心和中线。详细结果按
+        MoveL 5 mm / 1°、连续段 2 mm / 0.016 rad
+        采样，检查返回构型、标准段步长与 2
+        号中转。两者不一致时以详细结果为准。四个历史起始构型取最小余量。
+      </p>
+      <p>
+        小于 5° 的关节余量、腕心越界、中线余量不超过 2.31
+        mm、回位构型异常、标准段单步超过 1.5° 或 2 号中转后撤投影不足 55 mm
+        均标为受限。临界表示几何筛查通过，但关节余量小于 10°、腕心余量小于 10 mm
+        或中线余量小于 12 mm。临界线是本工具的提示阈值。
+      </p>
+      <p>
+        中线余量按连杆及夹爪包围盒距 BODY 中央 ±70 mm
+        区域计算。腕心超出解域后其余值不作为证据。特殊段采用自适应细分的运行器仍需独立验证。这里没有运行原生控制器或碰撞规划器。
+      </p>
+      <h3>参考模型和其他工位</h3>
+      <p>
+        R48 使用六套冻结的局部偏置。对齐模型假设水平节距 160 mm、层距 176.33
+        mm，统一取 5 号朝向。M、L、U
+        是试算参考点。历史样本只重用当次参考位姿，轨迹按所选模型重新生成。
+      </p>
+      <p>
+        导入工位 JSON 后在当前页面使用。模板的 pose 为 XYZ mm、RPY °。anchor
+        步骤相对参考系，body 步骤固定在机器人本体。height
+        指定是否联动工装高度。使用相同右臂工具和起始构型的其他工位可复用。多臂协作需要单独评估。
+      </p>
+    </dialog>
+  </body>
+</html>

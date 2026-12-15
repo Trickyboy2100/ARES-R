@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools · 示教工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#182f3a;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--sea:#006b62;--edge:#dce4e7}
+header,.row,.between{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between,header{justify-content:space-between}
+header{background:#122d39;color:white;padding:13px max(4vw,16px)}header b{letter-spacing:.08em}header span{color:#afcbd3}
+main{width:min(1150px,94%);margin:26px auto 60px}h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:21px}h3{font-size:16px}
+small,.hint{color:#536b76;font-size:13px}code,.mono{font:13px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+button,select,input,textarea{font:inherit;color:inherit;background:white;border-radius:8px;border:1px solid #c6d3d8;min-height:40px;padding:8px 12px;max-width:100%}
+button,summary{cursor:pointer}button{font-weight:550;transition:background .12s}button:hover{background:#ecf4f4;border-color:#509d96}button:disabled{opacity:.5;cursor:default}.tile small{font-weight:400}
+.primary{background:var(--sea);border-color:var(--sea);color:white}.primary:hover{background:#06524e}
+.soft,.pill{background:#dff3ee;color:#006054;border-color:transparent}.pill{border-radius:24px;padding:4px 11px;font-size:13px}
+.warn{background:#fff3dd;color:#85480f;border-radius:8px;padding:10px 12px;font-size:14px}
+label{display:block;color:#475f6b;font-size:14px}label input,label select,textarea{margin-top:5px;width:100%;color:#142d37;font-size:15px}
+textarea{resize:vertical;min-height:78px;font-family:ui-monospace,Menlo,monospace}input[type=checkbox]{width:19px;height:19px;margin:0;min-height:0;accent-color:#006b62}
+.box{padding:21px;border:1px solid var(--edge);background:white;border-radius:14px;min-width:0}
+.stack{display:grid;gap:16px;align-content:start;min-width:0}.layout{display:grid;grid-template-columns:264px minmax(0,1fr);align-items:start;gap:20px;margin-top:18px}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.six input{font-variant-numeric:tabular-nums;padding:7px;min-width:0}
+#list{max-width:1000px;margin:auto}.flow{border:none;background:none;width:100%;display:flex;align-items:center;gap:9px;text-align:left;font-size:14px;font-weight:450;padding:8px}
+.flow.on{color:#006054;background:#e1f3ef;font-weight:650}.flow b{width:24px;text-align:center;font-size:13px;flex-shrink:0}.done b{color:var(--sea)}
+progress{width:100%;height:8px;display:block;accent-color:var(--sea);margin:10px 0}
+#notice{position:sticky;top:8px;z-index:5;box-shadow:0 6px 25px #162b4022}#notice:empty{display:none}
+#notice:not(:empty){border-radius:10px;background:#163747;color:white;padding:10px 15px;margin-bottom:12px}
+#notice.error{background:#953927}#notice button{min-height:24px;color:inherit;background:transparent;border:0;padding:0 4px;float:right}
+nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:17px}
+.actions{border-top:1px solid var(--edge);padding-top:15px}details{border-top:1px solid var(--edge);padding-top:12px}summary{color:#305468;font-size:14px;font-weight:550}details[open] summary{margin-bottom:12px}
+.data{background:#f2f6f7;padding:12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.record{border-top:1px solid var(--edge);padding-top:12px}#app[aria-busy=true]{opacity:.64;pointer-events:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.six{grid-template-columns:repeat(3,minmax(0,1fr))}.box{padding:15px}.steps{display:flex;gap:5px;flex-wrap:wrap}.flow{width:auto}.flow:not(.on) span{display:none}main{margin-top:18px}.stack{gap:12px}header{font-size:13px}h1{font-size:21px}button{min-height:44px}}
+body{background:#f4f6f8;color:#182b3c;--sea:#006b62;--edge:#dce4e8;font-size:15px}
+header{background:#102837;padding:14px max(calc((100vw - 1200px)/2),3%);gap:10px}
+header a{color:#eaf9f8;text-decoration:none;font-size:14px}header b{color:#6be0c4}
+header .row{gap:20px}#mode{font-size:13px;color:#cae2e8}
+main{width:min(1200px,94%);margin:24px auto 80px}h1{font-size:26px;letter-spacing:-.03em}h2{font-size:22px}
+small,.hint{font-size:13px;color:#536879}
+button{border-color:#d1dce3;padding:8px 15px;min-height:42px}
+button,input,select{font-size:14px;font-family:inherit}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #61cab5;outline-offset:2px}
+main a{color:var(--sea);font-weight:600;text-decoration:none}main a:hover{text-decoration:underline}.primary{font-weight:620}.box{box-shadow:0 2px 6px #173a4905;padding:20px}
+#list{max-width:none;gap:22px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{display:grid;position:relative;text-align:left;background:white;border-radius:14px;padding:17px 19px;gap:8px;align-content:start}
+.tile strong{font-size:18px}.tile[aria-pressed=true]{border-color:#008676;box-shadow:0 0 0 1px #008676;background:#f8fffd}
+.tick{border:1px solid #becfd6;border-radius:50%;width:21px;height:21px;text-align:center;line-height:20px;color:transparent}
+.tile[aria-pressed=true] .tick{color:white;border-color:#087769;background:#087769}
+.tile svg{width:100%;height:104px;background:var(--tile);border-radius:8px}
+.tile .mono,.kicker{color:#246760;font-size:12px;letter-spacing:.06em;font-weight:650}
+#list .options{display:grid;align-items:end;grid-template-columns:1fr 1fr 1.4fr auto;gap:14px}
+#list .options>*{min-width:0}#list .primary{min-height:44px}
+#list select,#list input{height:44px}.box h3{font-size:16px}
+.layout{grid-template-columns:248px minmax(0,1fr);gap:18px}
+aside{position:sticky;top:14px;max-height:calc(100vh - 28px);display:flex;flex-direction:column}
+.steps{overflow-y:auto;scrollbar-width:thin}aside progress{flex:none;height:5px;margin:12px 0 14px}
+.flow{border-radius:7px;gap:8px;line-height:1.45;min-height:40px;padding:6px 5px}
+.flow:disabled{opacity:1;color:#778999}.flow b{font-variant-numeric:tabular-nums}
+.guide{background:#eef6f6;border-radius:10px;padding:14px 16px;color:#214c51;line-height:1.75}
+.guide b{color:#006457}.guide small{display:block;color:#466566}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats>div{background:#f2f6f8;border-radius:8px;padding:9px 13px}
+.stats strong{display:block;font-variant-numeric:tabular-nums;font-size:19px}
+.coords{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.coords div{min-width:0;background:#f3f6f8;border-radius:6px;padding:7px 8px;color:#24475c}
+.coords b{display:block;font:550 14px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.coords small{font-size:11px;color:#5a7383}
+#app .stack{grid-template-columns:minmax(0,1fr)}
+.group{padding:14px;border:1px solid var(--edge);border-radius:10px}
+.actions{position:sticky;bottom:0;background:white;z-index:2;padding:12px 0 5px;flex-wrap:wrap}
+#app[aria-busy=true]{opacity:.85}
+.subtle{border:none;background:none;color:#37606e;min-height:32px;padding:4px 8px}
+.record,.record *{overflow-wrap:anywhere}.subline{color:#607787;font-size:13px}
+section>details{margin-top:0}.flow.on{background:#dff4ef}
+.row input[type=checkbox]{width:19px}
+strong,h1,code{overflow-wrap:anywhere}
+.trace{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.trace svg{width:165px;height:55px;stroke:#0c8976;stroke-width:2;fill:none;background:#eef8f7}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{padding:4px 10px;background:#edf2f6;border-radius:6px;font-size:13px}
+#notice:not(:empty){position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(560px,94vw);max-height:40vh;overflow:auto;overflow-wrap:anywhere}
+@media(max-width:940px){#list .options{grid-template-columns:1fr 1fr}.tile{padding:12px}.tiles{gap:10px}.coords{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:12px}aside{position:static;max-height:none}.steps{flex-wrap:nowrap;overflow-x:auto}.flow{flex:none;width:auto}aside.box{padding:12px 14px}.steps .flow.on{max-width:180px}.flow:not(.on){min-width:32px}.box{padding:15px}.actions{gap:6px}.actions button{padding:8px 10px}}
+@media(max-width:650px){header .row{gap:12px}#mode{font-size:12px}main{margin-top:15px}h1{font-size:22px}h2{font-size:19px}.tiles{grid-template-columns:1fr}.tile{grid-template-columns:95px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center}.tile svg{grid-row:1/4;height:78px}.tile strong{font-size:16px}.tile small{font-size:12px}#list .options{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}#list .options>*:nth-child(n+3){grid-column:span 2}#list .stack{gap:12px}.stats>div{padding:6px}.stats strong{font-size:15px}.stats small{font-size:11px}.row{gap:7px}.guide{padding:11px 13px}.group{padding:10px}.coords div{padding:5px 7px}.stack{gap:12px}.six input{font-size:14px;width:100%}}
+
+.route{padding:10px 16px;margin-top:16px;border:1px solid var(--edge);background:white;border-radius:12px;display:grid;gap:8px}
+.routeNav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#677988}
+.routeNav .here{color:#006457;border-bottom:2px solid #009c80}
+.route .chips{align-items:center}
+.caution{background:#fff7e6;color:#89460b;border-color:#edd2a4}
+.caution:hover{background:#ffefd0;border-color:#e3ba84}
+#trouble{background:#fffbf5;border-color:#edd2a4}
+[hidden]{display:none!important}
+#list .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+#list .tile{padding:13px 15px}
+#list .tile .mono{font-size:12px}
+#list .tile small{font-size:13px}
+#list .tile strong{font-size:17px}
+#list .options{grid-template-columns:repeat(4,minmax(0,1fr))}
+#list .options .primary{grid-column:span 2}@media(min-width:981px){#list .options:not(.noU) label:nth-child(5){grid-column:span 2}}
+#list .options.noU .primary{grid-column:span 1}
+#list .options.noU{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:980px){#list .tiles{grid-template-columns:1fr 1fr}#list .options,#list .options.noU{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){#list .tiles{grid-template-columns:1fr}#list .tile{padding:9px 10px}#list .tile svg{height:68px}#list .options>*:nth-child(-n+4){grid-column:span 1}#list .options.noU .primary{grid-column:span 2}.routeNav{gap:7px}.route{padding:10px}.routeNav span{font-size:11px}}
+
+@media(max-width:650px){.actions{position:static}.routeNav .here{font-weight:750}.flow:not(.on) b{font-size:12px}.route{margin-top:8px}.box{padding:12px}.steps{scrollbar-width:thin}}
+</style></head>
+<body><header><div class="row"><b>ARES-R</b><a href="/operations#berths">偏置设置</a> <strong>Tools · 示教</strong></div><span id="mode">会话连接中…</span></header>
+<main><div id="notice" role="status"></div><div id="app"></div></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),app=$('app'),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const num=x=>Number(x.toFixed(3)),fmt=p=>p.map(num).join('   '),btn=(id,t,c='')=>`<button class="${c}" data-action="${id}">${t}</button>`
+const stateName={ACTIVE:'记录中',PAUSED:'已暂停',COMPLETE:'步骤已记录'}
+let catalog,s,view,busy=false,recording=false,timeoutId,noticeTimer
+const notice=(text,error=false)=>{clearTimeout(noticeTimer);if(text&&!error)noticeTimer=setTimeout(()=>notice(''),4000);$('notice').className=error?'error':'';$('notice').innerHTML=text?`<button aria-label="关闭" onclick="notice('')">×</button>${esc(text)}`:''}
+const uid=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,'0')).join('')
+async function api(data){
+ const r=await fetch('/api/tools',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const res=await r.json();if(!r.ok||res.error)throw Error(res.error||'请求失败');return res
+}
+async function run(fn){
+ if(busy)return
+ busy=true;app.setAttribute('aria-busy','true');notice('')
+ try{await fn()}catch(e){stopTrace();notice(e.message,true)}
+ finally{busy=false;app.removeAttribute('aria-busy')}
+}
+function six(id,p=[]){
+ p=p||[]
+ return `<div class="six">${['X mm','Y mm','Z mm','Rx °','Ry °','Rz °'].map((name,i)=>`<label>${name}<input id="${id}${i}" type=number step=any value="${p[i]==null?'':num(p[i])}" data-exact="${p[i]??''}" placeholder="—"></label>`).join('')}</div>`
+}
+function pose(id){return Array.from({length:6},(_,i)=>{const el=$(id+i),v=el.valueAsNumber;if(!Number.isFinite(v))throw Error('请填全六个数值');return el.dataset.exact!=='' && num(+el.dataset.exact)===v ? +el.dataset.exact : v})}
+const meta={
+ RU0F0:['上料台取整块','单块斜取或同帧定量取','#e6f4f7','#16647b'],
+ RV0P0:['整块放置与推入','后上方预放置 · 转腕 · 全开推入','#e4f5ef','#097660'],
+ RV0F0:['双臂取半块','左右夹持点 · 间距 · 持物收臂','#e8f0fc','#3366af'],
+ RW0P0:['两块放置与取刷','两次取刷与推入 · 双臂交接','#fcf1df','#a15e23']
+}
+function sketch(code){
+ const [, ,bg,ink]=meta[code]
+ const block=(x,y,w)=>`<path fill="white" d="M${x} ${y}h${w}v17h-${w}z"/><path fill="${ink}" fill-opacity=".12" d="M${x} ${y}l9 -7h${w}l-9 7z"/><path fill="${ink}" fill-opacity=".3" d="M${x+w} ${y}l9 -7v17l-9 7z"/>`
+ const claw=x=>`<path fill="white" d="M${x-10} 7h20v18h-20zM${x-22} 25h44v8h-44zM${x-19} 33h6v17h-6zM${x+13} 33h6v17h-6z"/>`
+ return `<svg aria-hidden="true" style="--tile:${bg}" viewBox="0 0 210 100" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+ <path opacity=".3" d="M17 85h168l12 -9M30 90h99M29 79h159"/>
+ ${code==='RU0F0'?claw(102)+block(34,57,38)+block(85,57,38)+block(136,57,38):code==='RV0P0'?block(42,49,82)+'<path d="M30 37V22h27m-6 -5 6 5-6 5M138 54h29m-8 -8 8 8-8 8M172 15h15v60h-15Z"/><path stroke-dasharray="3 4" d="M78 20l39 13"/>':
+ code==='RV0F0'?claw(64)+claw(149)+block(33,59,57)+block(116,59,57)+'<path d="M104 60V16m-6 6 6-6 6 6" stroke-dasharray="3 4"/>':
+ block(96,60,63)+'<g transform="rotate(-25 62 47)"><path fill="white" d="M14 39h73v11H14zM73 33h27v24H73z"/><path d="M101 33h13m-13 6h13m-13 6h13m-13 6h13m-13 6h13"/></g><path d="M123 30h43m-7-7 7 7-7 7M180 18v56"/>'}
+ </svg>`
+}
+const order=['RU0F0','RV0P0','RV0F0','RW0P0']
+const stationNames=['U · 取整块','V · 放整块','V · 取半块','W · 放两块']
+const isU=()=>s?.code.startsWith('RU')
+const stageNo=k=>k==='RU0F0-02'?0:order.indexOf(k)
+function routeBar(active){
+ const n=stageNo(s.code),l=s.line
+ return `<section class="route"><div class="between"><div class="routeNav">${stationNames.map((x,i)=>`<span class="${n===i?'here':''}">${x}</span>`).join('')}</div>
+ <small>批次 ${esc(s.batch||s.id.slice(0,8))} ${s.parent?btn('open:'+s.parent,'上站记录 ↗','subtle'):''}</small></div>
+ <div class="between"><div class="chips"><small>${s.incident?'中断时登记':'按已确认步骤推算'}</small>
+ ${['left','right'].map(side=>`<span>${side==='left'?'左':'右'}手 · ${esc((s.incident?.observed||l.expected)[side])}</span>`).join('')}
+ ${s.anchor?`<span>ID${catalog.flows[s.code].epic} · r${s.anchor_revision}</span>`:''}</div>
+ <div class="row">${btn('line_review','本批复盘','soft')}${active?btn('trouble','现场有异常？','caution'):''}</div></div>
+ <div id="reviewPanel" hidden></div></section>`
+}
+async function batchReview(){
+ const el=$('reviewPanel')
+ if(!el.hidden){el.hidden=true;return}
+ const data=await api({id:s.id,action:'line_review'})
+ el.innerHTML=`<div class="stack group"><div class="between"><b>已登记 ${data.review.reduce((n,r)=>n+r.cursor,0)} 步 · ${data.review.length} 段</b>
+ ${btn('line_archive','导出本批 JSON')}${btn('line_review','收起')}</div>
+ <small>中断按历史保留，提示和补采按当前记录汇总。步骤完整不代表实机通过。</small>
+ ${data.review.map(r=>`<div class="stack record">
+ <div class="between"><b>${esc(r.name)}　${r.cursor}/${r.total}</b><small>${r.mode==='site'?'现场':'离线'} · ${stateName[r.state]}</small></div>
+ ${r.pending?`<div class="warn">${esc(r.pending)}</div>`:''}
+ ${r.incidents.map(z=>`<small>历史中断 · ${esc(z.key)}　左手 ${esc(z.observed.left)}，右手 ${esc(z.observed.right)}　${esc(z.note)}</small>`).join('')}
+ ${r.items.filter(x=>x.alerts.length).map(x=>`<div class="warn">${btn('inspect:'+r.id+':'+x.index,(x.index+1)+' · '+esc(x.label))} ${esc(x.alerts.join(' · '))}</div>`).join('')}
+ ${r.items.some(x=>x.sampling.length)?`<details><summary>建议补采或核对样本 · ${r.items.filter(x=>x.sampling.length).length} 步</summary>${r.items.filter(x=>x.sampling.length).map(x=>`<div class="between">${btn('inspect:'+r.id+':'+x.index,(x.index+1)+' · '+esc(x.label))}<small>${esc(x.sampling.join(' · '))}</small></div>`).join('')}</details>`:''}
+ </div>`).join('')}</div>`
+ el.hidden=false
+}
+function trouble(){
+ const hands=['不确定','空手','整块','第一半块','第二半块','刷子']
+ return `<div class="group stack" id="trouble" hidden><div class="between"><b>记录中断 · 不控制设备</b>${btn('trouble','收起','subtle')}</div>
+ <p>${esc(s.line.recovery)}</p>
+ <div class="row"><label>发生时间<select id="when"><option value="unknown">途中 / 结果不清楚</option><option value="before">这一步还没开始</option><option value="after">动作已发生，后续未完成</option></select></label>
+ ${['left','right'].map(side=>`<label>${side==='left'?'左':'右'}手实际持物<select id="${side}">${hands.map(x=>`<option>${x}</option>`).join('')}</select></label>`).join('')}</div>
+ <label>现场情况<input id="why" maxlength="500" placeholder="如右手夹持稳定，左手未夹住"></label>
+ ${btn('incident','保留现场记录并暂停','caution')}<small>仅暂停示教，未结束轨迹将归档。不会停机、松爪或自动回退。</small></div>`
+}
+function continuation(){
+ const next=s.line.next
+ return `<div class="group stack">
+ <b>${next?'转入下一段 · '+stationNames[stageNo(next)]:'本批次结束前核对'}</b>
+ <p>${esc(s.line.handoff)}</p>
+ ${s.line.remaining_hint!=null?`<small>按本次取一块估算，U 剩余 ${s.line.remaining_hint} 块。下次以现场复点为准。</small>`:''}
+ ${s.child?btn('open:'+s.child,'打开下一段 →','primary'):next?`<label class="row"><input type="checkbox" id="handoffOK">以上条件已核实，保留这段记录并新建下一段</label>
+ ${btn('handoff','进入 '+next+' · ID'+catalog.flows[next].epic,'primary')}<small>批次随行，重新检测基准。此操作不移动底盘、机械臂或夹爪。上一段将留作只读交接记录。</small>`:''}
+ ${btn('line_archive','导出本批全部工位 JSON','soft')}
+ </div>`
+}
+function fieldChecks(t){
+ const l=s.line
+ const a=l.approach
+ const info=a?`<div class="data">ID12 · 下倾 ${num(a.down)}°　水平方位 ${num(a.azimuth)}°　${a.compatible?'方向在范围内，仍需检查可达性':'超出当前方向范围'}<br><small>现场 V1.1 · 下倾 25° 至 65°，水平方位 ±45°。按工具 +Z 在 BODY 中计算。</small></div>`:''
+ const expected=l.reference?`<details open><summary>${t.key==='u_pre'?'抓取局部 −Z 55 mm':t.key==='u_grasp'?'检测目标':'按已记录抓取点沿 BODY +Z 抬升'} · BODY 参考</summary>
+ ${coords(l.reference)}
+ <div class="between">${l.deviation?`<small>本步差值 ${delta(l.deviation)}</small>`:'<small>计算值与实测样本单独标注</small>'}
+ ${!s.trial&&(!a||a.compatible)?btn('suggest','使用计算参考','soft'):''}</div></details>`:''
+ const lift=l.lift?`<small>抓取至抬升 · BODY 位移 ${fmt(l.lift.delta)} mm · 姿态变化 ${num(l.lift.angle)}°</small>`:''
+ const risky=['right_grasp','left_grasp','right_carry','left_carry','receive','separate','give','home','ready'].includes(t.key)
+ const pair=risky&&s.mode==='site'?`<div class="row">${btn('pair','依次读取双爪开度')}${s.pair?`<span>${['left','right'].map(x=>(x==='left'?'左':'右')+'手 '+(s.pair[x]?.pct!=null?s.pair[x].pct+'%':'未知')).join('　')}</span>`:''}<small>两侧分时读取，开度不能证明夹稳。</small></div>`:''
+ const rescan=t.key==='ready'?`<details ${s.first_scan?'open':''}><summary>第二块位置变化？重新绑定 ID17</summary><p>设备回到原位且目标没变，可直接核对。重检会单独记录第二块基准，保留第一块数据。</p>${scan(catalog.flows[s.code])}</details>`:''
+ const tw=l.twist?'<small>最近一次示教 · 绕抓取 '+l.twist.axis+' 轴 · '+l.twist.frames+' 帧 · 最大滚转 '+(l.twist.max_deg==null?'未知':num(l.twist.max_deg)+'°')+'。只反映已采帧。</small>':''
+ return info+expected+lift+tw+pair+rescan+l.reminders.map(x=>`<small>${esc(x)}</small>`).join('')+l.alerts.map(x=>`<div class="warn">${esc(x)}</div>`).join('')
+}
+function inventory(){
+ if(s.code!=='RU0F0-02')return ''
+ return `<div class="row"><label>站位 / 槽位<input id="slot" value="${esc(s.slot||'')}" placeholder="如 U1 · 上层" maxlength="64"></label>
+ <label>本次取料前剩余<select id="count">${[3,2,1].map(n=>`<option value="${n}" ${n===s.expected_count?'selected':''}>${n} 块</option>`).join('')}</select></label></div>
+ <small>逐块核对，姿态序号不能代替物理槽位。数量变化请重新检测。ID14 的现场多块映射仍待验收。</small>`
+}
+
+
+function home(){
+ s=null;$('mode').textContent=catalog.onsite?'现场采集可用 · 只读设备':'离线工作区 · 无设备连接'
+ app.innerHTML=`<div class="stack" id="list">
+ <div class="between"><div><h1>分步示教</h1><p class="hint">从 U 取料开始，按同一批次走完抗折与抗压。也可以单独记录任意一段。</p></div><a href="/operations#manualSixDof">手动操作 ↗</a></div>
+ <div class="tiles">${order.map((k,i)=>`<button class="tile" data-action="flow:${k}" aria-pressed="${!i}">${sketch(k)}
+ <div class="between"><span class="mono">${stationNames[i].split(' · ')[0]}　ID${i===0?'12 / 14':catalog.flows[k].epic} · ${catalog.flows[k].steps.length} 步</span><span class="tick">✓</span></div>
+ <strong>${meta[k][0]}</strong><small>${meta[k][1]}</small></button>`).join('')}</div>
+ <select id="code" hidden aria-label="工具编号"><option>RU0F0</option><option>RV0P0</option><option>RV0F0</option><option>RW0P0</option></select>
+ <section class="box stack"><div class="options">
+ <label id="uSelect">U 取料方式<select id="variant"><option value="RU0F0">ID12 · 单块斜取</option><option value="RU0F0-02">ID14 · 定量选一块</option></select></label>
+ <label>采集方式<select id="origin">${catalog.onsite?'<option value="site">现场采集</option>':''}<option value="offline">离线演练</option></select></label>
+ <label>试块长轴沿工具<select id="axis"><option value="unknown">暂未确认</option><option>X</option><option>Y</option><option>Z</option></select></label>
+ <label>样品批次（选填）<input id="batch" maxlength="48" placeholder="编号或自动分配"></label><label>记录名称（选填）<input id="name" maxlength="64" placeholder="如 1 号机 · 首轮"></label>
+ ${btn('create','开始示教 →','primary')}</div>
+ <small>现场读取由你逐次发起。切换步骤不会移动机械臂、控制夹爪或改写生产参数。</small></section>
+ <section class="box stack"><div class="between"><h3>继续记录　${catalog.sessions.length}</h3>${btn('refresh','刷新','subtle')}</div>
+ ${catalog.sessions.map(row=>`<div class="between record"><div><b>${esc(row.name)}</b> <span class="pill">${stateName[row.state]}</span><br><small>${esc(row.batch||row.id.slice(0,8))} · ${row.code} · ${row.mode==='site'?'现场':'离线'} · ${row.cursor} / ${catalog.flows[row.code].steps.length} 步 · ${new Date(row.updated*1000).toLocaleString()}</small></div>${btn('open:'+row.id,row.state==='COMPLETE'?'查看结果':'继续 →')}</div>`).join('')||'<small>首次使用可先选离线演练。暂停的记录会保存在这里。</small>'}</section></div>`
+}
+function coords(p){
+ return p?'<div class="coords">'+p.map((x,i)=>`<div><small>${['X mm','Y mm','Z mm','Rx °','Ry °','Rz °'][i]}</small><b>${num(x)}</b></div>`).join('')+'</div>':''
+}
+function scan(f){
+ const shot=s.shot
+ return `<div class="stack">
+ ${inventory()}${s.mode==='site'?btn('scan',(shot?'重新检测':'检测')+' ID'+f.epic,'primary'):s.code==='RU0F0-02'?`<textarea id="raw" placeholder="同一帧 ID14 的 320 报文"></textarea><div class="row">${btn('sample14','生成同帧示例')}${btn('raw','解析并选点','soft')}</div>`:`<div class="between"><b>检测基准 · BODY</b>${btn('example','填入演示数据')}</div>${six('p',s.anchor||[])}
+ <div class="row">${btn('bind','绑定位姿','soft')}</div>
+ <details><summary>导入 Epic 320 回包 · 右臂基座</summary><div class="stack"><textarea id="raw" placeholder="320,0,…"></textarea>${btn('raw','解析并选点')}</div></details>`}
+ ${shot?.options.length>1?`<div class="group stack"><b>这一帧有 ${shot.options.length} 个目标，按位置选择</b>${shot.options.map((o,i)=>`<div class="row">${btn('choose:'+i,(s.detection?.index===i?'✓ ':'')+'目标 '+(i+1),s.detection?.index===i?'soft':'')}<code>BODY　${fmt(o.body)}</code></div>`).join('')}</div>`:''}
+ ${s.anchor?`<div class="stack"><div class="between"><b>已绑定 · ID${f.epic} / BODY</b><small>批次 r${s.anchor_revision}　${new Date((shot?.metadata.time||s.updated)*1000).toLocaleTimeString()}</small></div>
+ ${coords(s.anchor)}${shot?.change?'<span>与上次基准相差 '+delta(shot.change)+'</span>':''}
+ ${shot?.options[s.detection?.index]?.right_base?'<details><summary>查看 Epic 原始右基座位姿</summary>'+coords(shot.options[s.detection.index].right_base)+'</details>':''}</div>`:''}
+ </div>`
+}
+
+function guide(t){
+ const k=t.key
+ if(s.code==='RV0P0'&&['pre','align','seat'].includes(k)){
+   const g=s.guide||{}
+   return `<details ${s.points[k]?'':'open'}><summary>由落座点推算 · 后退与对高</summary><div class="stack">
+   <small>以下是落座 TCP 相对 ID16 的偏置。后退沿落座局部 −Z，抬高沿 BODY +Z。请填入实际偏置。</small>
+   ${six('seat',g.seat)}
+   <div class="row"><label>后退 mm<input type=number min=0 step=any id="lead" value="${g.lead_mm??''}"></label>
+   <label>抬高 mm · 10 至 20<input type=number min=10 max=20 step=any id="rise" value="${g.rise_mm??''}"></label></div>
+   ${btn('suggest','生成本步候选','soft')}</div></details>`
+ }
+ if(s.code==='RV0P0'&&k==='turn')return `<div class="row">退出点局部 Z 轴 ${btn('suggest:90','转 +90°')}${btn('suggest:-90','转 −90°')}</div>`
+ if(s.code!=='RW0P0')return ''
+ const copy=k.endsWith('2')&&s.points[k.slice(0,-1)+'1']?btn('suggest','复用第一轮同名偏置','soft'):''
+ if(!k.startsWith('push_'))return copy
+ return copy+`<details><summary>刷端标定与接触点反算</summary><div class="stack">
+ <small>刷端相对右 TCP · 两轮共用，修改后重算刷端显示，已有 TCP 记录不动。</small>
+ ${six('tool',s.brush_tcp)}${btn('brush','记录刷端变换')}
+ ${s.brush_tcp?`<small>期望刷端 · BODY</small>${six('tip',s.diagnostics.tips[k])}${btn('tip','由刷端反算本步 TCP','soft')}`:''}
+ </div></details>`
+}
+const delta=v=>[v.mm!=null?num(v.mm)+' mm':'',v.deg!=null?num(v.deg)+'°':''].filter(Boolean).join(' / ')
+function compare(t){
+ const k=t.key,m=s.measured[k],plan=s.plans[k]
+ return `<div class="stack">
+ <div class="data mono">本次目标 BODY · mm / °<br>${fmt(s.targets[k])}</div>
+ ${s.mode==='site'?`<div class="row">${btn('plan','预规划此点')}${btn('measure','读取静止 TCP 对照','soft')}</div>`:
+ `<div class="between"><b>对照读数 · BODY</b>${btn('match','填入理论值')}</div>${six('m',m?.actual)}
+ <div class="row">${btn('measure','记录偏差','soft')}<small>离线录入 · 不代表实机到位</small></div>`}
+ ${plan?`<small>预规划记录 · ${esc(plan.kind)} · 未下发</small>`:''}
+ ${m?`<div class="data">偏差 ${delta(m)}<br>XYZ 差值（读数 − 目标）　${fmt(m.delta_body_mm)} mm</div>`:''}
+ </div>`
+}
+function metrics(d){
+ const lines=Object.entries(d.metrics).map(([k,v])=>`<div class="between"><span>${esc(k)}</span><code>${delta(v)}</code></div>`)
+ for(const [k,p] of Object.entries(d.tips))lines.push(`<div>刷端 BODY · ${esc(k)}<br><code>${fmt(p)}</code></div>`)
+ return lines.length?`<details><summary>工位几何对照 · ${lines.length} 项</summary>${lines.join('')}</details>`:''
+}
+function simulation(){
+ if(!s.trial||!s.anchor)return ''
+ const sim=s.simulation
+ const word=x=>({WHOLE:'整块',HALF_1:'第一块',HALF_2:'第二块',EMPTY:'空',BRUSH:'刷子'})[x]||'未知'
+ const arms=x=>x?'左 · '+word(x.left)+'　右 · '+word(x.right):'状态待复核'
+ const choices=catalog.flows[s.code].steps.slice(1).filter(t=>s.code!=='RV0F0'||t.arm==='right')
+ return `<details ${sim&&sim.outcome==='INTERRUPTED'?'open':''}><summary>离线流程演练 · 查看持物和中断处理</summary>
+ <div class="stack"><div class="row"><label>中断位置<select id="simKey"><option value="">完整运行</option>${choices.map(t=>`<option value="${t.key}">${s.code==='RV0F0'?t.label.replace('右臂','双臂'):t.label}</option>`).join('')}</select></label>
+ <label>中断类型<select id="failure"><option value="before">下发前停止</option><option value="uncertain">执行后回执丢失</option></select></label></div>
+ ${btn('simulate','模拟版本全流程','soft')}<small>仅演练动作顺序与持物变化，不改变复验进度，不验证可达性或实际到位。</small>
+ ${sim?`<div>${sim.notes.map(x=>`<p class="hint">${esc(x)}</p>`).join('')}
+ ${sim.segments.map(x=>`<div class="between record"><b>${esc(x.label)}</b><span>${x.state==='SIMULATED'?arms(x.after):x.state==='NOT_SENT'?'未下发 · '+arms(x.before):'结果未知'}</span></div>`).join('')}
+ ${sim.recovery?`<div class="warn">${esc(sim.recovery)}</div>`:'<p class="hint">离线顺序演练结束</p>'}</div>`:''}</div></details>`
+}
+function footer(){
+ if(s.trial)return `<section class="box stack"><div class="between"><b>复验进度</b>${btn('open:'+s.trial.parent,'查看原会话')}</div>
+ <small>来源版本 ${s.trial.version.slice(0,12)} · 最后一次读数的最大偏差 · 不自动判定合格</small>
+ ${s.report.map(r=>`<div class="between record"><code>${r.stage}</code><span>${r.recorded} / ${r.steps}　${r.measurements?delta({mm:r.max_mm,deg:r.max_deg}):'—'}</span></div>`).join('')}</section>`
+ return ''
+}
+function instruction(t){
+ const k=t.key, arm=t.arm==='left'?'左臂':'右臂'
+ const tips={
+ open:'记录右爪预开度，U 单块流程参考为 90%。此处只读，不会开爪。',
+ u_pre:s.code==='RU0F0'?'对比局部 −Z 后退 55 mm 的预抓点。核对是否可达、腕部姿态和相邻物料净空。':'核对所选槽位。记录从上方接近试块的预抓点。',
+ u_grasp:'记录夹持中点。核对长轴、接触面和抓取深度，先对点再记夹持。',
+ u_close:'核对两指接触、夹持开度与邻块。闭爪为零或读数缺失时，先确认是否空抓。',
+ u_lift:'记录离台后的实际 TCP。对比抓取点的 BODY 高差和横向漂移。计算参考不能代替实际读数。',
+ u_clear:'记录退出桌面和阶梯的净空位置，观察是否碰到相邻试块。',
+ u_carry:'记录持物站姿，核对夹持有无滚转、肘部净空和相机视野。静止终点不能证明整段姿态。',
+ u_hold:'复核收臂后的夹持和实际余量。中断后按现场余量重新计数。',
+ scan:'让目标进入视野，核对工位和目标姿态。保持底盘不动。多目标可在同一帧中选取，重检后请重新核对。',
+ pre:'横持整块。把夹持中心移到落座点后上方，或用下方偏置推算。留意试块长轴是否水平。',
+ align:'记录送入前的对高点。对比落座高度，确认前伸方向和净空。',
+ seat:'试块是否水平落座？核对承托后再记录，松爪在下一步确认。',
+ release:'核对夹具已承托试块，再记录实际松爪结果。',
+ clear:'记录完全脱离试块的位置。下一步将用它作为转腕基准。',
+ turn:'确认退出净空后记录转腕姿态与开度。推入前应全开，可与 ±90° 候选比较。',
+ retreat:'记录离开设备后的净空点，再核对两臂回位。',
+ give:'左臂保持夹持，记录交接时的 TCP。此点固定在 BODY。',
+ receive:'记录右臂接收位。核对两爪间距和共同夹持，再单独确认左臂松爪。',
+ separate:'核对右臂已持稳，记录左臂松爪、分离后的位置。',
+ ready:'确认设备可放第二块、底盘未移动。工位基准改变时，请在本步重新绑定 ID17。',
+ home:'核对两臂净空，记录右臂回位点。左臂使用前面独立记录的回位点。'
+ }
+ const rules=[
+ ['push_start',s.code==='RW0P0'?'记录刷端刚接触的位置。已知刷端变换时，可用接触点反算右臂 TCP。':'确认夹爪全开，记录刚接触试块的位置。下一步从这里开始记录推入段。'],
+ ['push_end','可在起点开始记录轨迹。推入结束后松开 Free，记录静止终点。重复时先确认净空和物料状态，再手动回到起点。'],
+ ['brush_pre','记录刷架前方的预抓点与预期开度，偏置相对本轮 ID17。'],
+ ['brush_pick','记录取刷点。核对刷柄位置、合爪后的实际开度和夹持，避免把空抓当作成功。'],
+ ['brush_lift','确认刷子夹稳，记录脱离刷架的位置。'],
+ ['brush_clear','记录刷端退出设备后的净空位置。'],['brush_park','记录刷子归位点与松爪结果。'],
+ ['_home','记录回位姿态，按实测距离比较 center 和 lower_center。'],
+ ['_carry','记录持物收臂点。核对相机视野和转场净空。'],
+ ['_pre','以同一 ID18 为基准，记录本侧预抓点。'],['_grasp','记录本侧夹持位置和开度，对照两臂 TCP 间距与试块断面。'],
+ ['seat','核对落座、承托及松爪，再记录试块送入前的位置。'],
+ ['pre','记录半块放置前的接近点，保持试块朝向，核对送入方向。']]
+ const note=s.trial&&['D','BODY'].includes(t.frame)?'核对目标与实际 TCP，记录偏差。读数保留在本轮复验中，不改写示教点。':tips[k]||rules.find(([name])=>k.includes(name))?.[1]||t.label
+ return `<div class="guide"><b>${t.arm?arm+' · ':''}${t.frame==='SCAN'?'先确认基准':t.frame==='CHECK'?'人工确认':t.frame==='BODY'?'固定回位 / 交接':'相对视觉基准'}</b>　${note}</div>`
+}
+function spark(line){
+ const pts=line.profile
+ if(!pts?.length)return ''
+ const lo=Math.min(...pts),gap=Math.max(1,Math.max(...pts)-lo)
+ return `<div class="trace"><svg viewBox="0 0 165 55" role="img" aria-label="沿主轴的行程随采样序号变化"><polyline points="${pts.map((v,i)=>[5+i*155/(pts.length-1),50-45*(v-lo)/gap].join(',')).join(' ')}"/></svg><small>主轴行程 · 按采样顺序<br>${line.frames} 帧　${line.duration_s?num(line.duration_s)+' s · 最大间隔 '+num(line.largest_gap_s)+' s':''}</small></div>`
+}
+function samplesView(t){
+ const key=t.key, rows=s.samples[key]||[], fit=s.points[key]?.fit
+ if(!fit)return ''
+ const q=s.quality[view],line=[...rows].reverse().find(x=>x.line&&!x.omit)?.line
+ return `<div class="stack">
+ <div class="stats"><div><small>${rows.length} 次采样 · 参与拟合</small><strong>${q.retained} / ${rows.length}</strong></div>
+ <div><small>保留样本最大偏差</small><strong>${num(fit.spread_mm??fit.max_mm)} mm</strong></div>
+ <div><small>最大角差</small><strong>${num(fit.spread_deg??fit.max_deg)}°</strong></div></div>
+ ${q.review.length?'<div class="warn">'+q.review.join(' · ')+'。可先继续，不强制补采。</div>':''}
+ ${line?`<div>${spark(line)}行程 ${num(line.stroke_mm)} mm　最大侧偏 ${num(line.max_lateral_mm)} mm　反向 ${num(line.reverse_mm)} mm
+ ${line.from_previous_mm!=null?'<br>起点距上个同系点 '+num(line.from_previous_mm)+' mm':''}${line.start_spread_mm!=null?' · 距首段起点 '+num(line.start_spread_mm)+' mm':''}</div>`:''}
+ ${rows[rows.length-1].near?'<div class="chips">'+Object.entries(rows[rows.length-1].near).sort((a,b)=>a[1].mm-b[1].mm).map(([k,d],i)=>'<span>'+(i?'':'位置最近 · ')+esc(k)+' '+delta(d)+'</span>').join('')+'</div>':''}
+ <details ${fit.excluded.length?'open':''}><summary>逐次比较与选样 · ${rows.length} 次</summary>
+ <div class="stack">${btn('fit','采用拟合值','soft')}
+ ${rows.map((v,i)=>`<div class="record"><div class="between"><b>#${i+1}　${v.omit?'手动排除':fit.excluded.includes(i)?'离群 · 未参与拟合':'可用'}　${fit.errors?.[i]?delta(fit.errors[i]):''}</b>
+ <div class="row">${v.omit?'':btn('pick:'+i,'采用本次')}${btn('omit:'+i,v.omit?'恢复':'排除','subtle')}</div></div>
+ <code>${t.frame}　${fmt(v.pose)}</code>${v.stability?'<br><small>静止复核 '+num(v.stability.span_s)+' s · 漂移 '+num(v.stability.drift_mm)+' mm</small>':''}</div>`).join('')}</div></details>
+ </div>`
+}
+function capture(t){
+ const k=t.key, chosen=s.points[k],plan=s.plans[k],site=s.mode==='site',buffer=s.path_buffer||[],moving=buffer.length
+ const sources={U_GEOMETRY:'U 几何参考',FIT:'样本拟合',MANUAL_OFFSET:'手动偏置',LOCAL_Z:'沿前伸轴规范化',BRUSH_TIP:'刷端反算',SEAT_OFFSET:'落座偏置',ALIGN:'对高候选',RAISED_APPROACH:'预放置候选'}
+ const tag=chosen?(sources[chosen.source]|| (chosen.source.startsWith('SAMPLE_')?'样本 '+chosen.source.slice(7):'推算候选')):''
+ return `<div class="stack">
+ ${site?'':`<div class="between"><b>示教 TCP · BODY</b>${btn('example','填入演示数据')}</div>${six('p',s.targets[k])}`}
+ <div class="row">
+ ${btn(site?'capture':'sample',moving?'记录静止终点并收段':site?(chosen?'再采一次':'记录当前 TCP'):chosen?'追加样本':'记录示教点','primary')}
+ ${btn('waypoint','记途经点')}
+ ${site?btn('trace',recording?'停止连续采集':'开始记录轨迹','soft'):''}
+ ${moving?btn('abandon','归档本段，重新开始','subtle'):''}
+ </div>
+ <small>${site?'静止采点请先松开 Free。轨迹逐帧只读，停采后再记终点。':'途经点按顺序累计，最终点才计入一次拟合。'}${s.quality[view].recommended===3?' 建议独立示教 3 次。':''}</small>
+ ${moving?`<div class="data"><b>${recording?'正在记录':'本段待收尾'} · ${moving} 个途经点</b>　${t.frame}　<code>${fmt(buffer[buffer.length-1].pose)}</code></div>`:''}
+ ${site?'':`<details><summary>导入整段轨迹</summary><div class="stack"><label>每行六个 BODY 数值，逗号或空格分隔<textarea id="path" placeholder="X Y Z Rx Ry Rz"></textarea></label>${btn('path','记录轨迹')}</div></details>`}
+ ${samplesView(t)}
+ ${chosen?`<div class="between"><b>本步目标 · ${t.frame==='D'?'检测系 D 偏置':'固定 BODY'}</b><span class="pill">${tag}</span></div>${coords(chosen.pose)}`:''}
+ ${chosen&&k.startsWith('push_end')?btn('straighten','沿起点 +Z 规范化终点'):''}
+ ${chosen&&site?btn('plan','校验本点逆解 · 不运动'):''}
+ ${plan?`<small>已获得本点关节解 · ${new Date(plan.at*1000).toLocaleTimeString()} · 未验证整段避碰</small>`:''}
+ <details><summary>${t.frame==='D'?'手动编辑偏置 · 查看 BODY 目标':'手动编辑固定点'}</summary>
+ <div class="stack">${six('o',chosen?.pose)}<div class="row">${btn('offset','保存手动值')}</div>${chosen&&t.frame==='D'?'<b>目标 BODY</b>'+coords(s.targets[k]):''}</div></details>
+ ${guide(t)}
+ </div>`
+}
+function opening(t){
+ if(!t.arm)return ''
+ const show=t.gripper||t.key.startsWith('brush_pre')||t.key.startsWith('push_')
+ const rd=s.readback
+ const form=`<div class="stack"><div class="row"><label>预期开度 %<input id="requested" type="number" step="any" min="0" max="100" placeholder="仅记录"></label><label>人工观察 %<input id="opening" type="number" step="any" min="0" max="100" placeholder="${s.trial?.openings[t.key]!=null?'上次 '+s.trial.openings[t.key]+'%':'选填'}"></label>${s.mode==='site'?btn('opening','只读夹爪开度','soft'):''}</div>
+ ${rd?`<div class="data">实际回读 <b>${rd.pct}%</b> · 原始值 ${rd.raw} · ${new Date(rd.at*1000).toLocaleTimeString()}${rd.raw===0?'　全闭读数不能证明已夹住':''}</div>`:''}</div>`
+ return `<details ${show||rd?'open':''}><summary>夹爪开度 · 仅记录</summary>${form}</details>`
+}
+function overview(){
+ return `<div class="stack">${s.quality.map((q,i)=>`<div class="between record"><div>${i+1} · ${q.label}　<small>${q.frame} · ${q.count} 样本 / ${q.paths} 段</small><br><small>${q.review.join(' · ')}</small></div>${i<=s.cursor?btn('view:'+i,'查看','subtle'):''}</div>`).join('')}</div>`
+}
+
+function summary(r){
+ const names={length_tilt_deg:'试块长轴倾角 °',forward_tilt_deg:'前伸轴倾角 °',twist_deg:'转腕角 °',axis_change_deg:'前伸方向变化 °',right_to_left:'右 TCP → 左 TCP',push_local:'推入相对起点',push_local1:'第一次推入',push_local2:'第二次推入'}
+ return Object.entries(r).map(([k,v])=>`<div>${names[k]}　<span class="mono">${Array.isArray(v)?fmt(v):num(v)}</span></div>`).join('')
+}
+function show(){
+ const f=catalog.flows[s.code],steps=f.steps,t=steps[view],done=s.state==='COMPLETE',past=view<s.cursor,paused=s.state==='PAUSED'
+ $('mode').textContent=(s.mode==='site'?'现场采集':'离线回放')+' · 不下发运动'
+ const old=s.confirmed[view]
+ const active=!past&&!paused&&!!t
+ app.innerHTML=`<nav>${btn('home','‹ 会话')}<small>${s.code} / ID${f.epic} · ${esc(s.id.slice(0,8))} · r${s.revision}</small></nav>
+ <div class="between"><div><h1>${esc(s.name)}</h1><small>${stateName[s.state]} · ${new Date(s.updated*1000).toLocaleString('zh-CN',{hour12:false})} 已保存 · 未提交的输入留在本页</small></div>
+ <div class="row">${btn('refresh','刷新')}${done?'':btn(paused?'resume':'pause',paused?'继续记录':'暂停并保存')}${btn('export','导出记录')+btn('csv','点位表 CSV')}</div></div>
+ ${routeBar(active)}
+ <div class="layout"><aside class="box"><div class="between"><b>步骤</b><span>${s.cursor} / ${steps.length}</span></div><progress max="${steps.length}" value="${s.cursor}"></progress>
+ <div class="steps">${steps.map((x,i)=>`<button aria-label="${i+1} ${x.label}" class="flow ${i===view?'on':''} ${i<s.cursor?'done':''}" data-action="view:${i}" ${i>s.cursor?'disabled':''}><b>${i<s.cursor?'✓':String(i+1).padStart(2,'0')}</b><span>${x.label}</span></button>`).join('')}</div></aside>
+ <div class="stack"><section class="box stack">
+ ${t?`<div><div class="between"><h2>${view+1}　${t.label}</h2><span class="pill">${past?'查看历史':t.arm?((t.arm==='right'?'右臂':'左臂')+' · '+t.frame):'人工核对'}</span></div><small class="mono">${t.stage}</small></div>`:'<h2>步骤已记录 · 待实机验收</h2>'}
+ ${paused?'<div class="warn">已暂停记录，现场设备不受影响。'+esc(s.recovery_hint)+'<br>'+esc(s.interruption?.note)+'</div>':''}
+ ${active&&s.interruption?'<details><summary>上次中断与恢复提示</summary>'+esc(s.interruption.note)+' '+esc(s.interruption.hint)+'</details>':''}
+ ${s.trial?`<small>复验 · 冻结示教点，使用本次基准。${s.mode==='offline'?'离线对照':'本次只读'}。</small>`:''}
+ ${s.issue?`<div class="warn">${esc(s.issue)}</div>`:''}
+ ${active?trouble()+instruction(t)+fieldChecks(t):''}
+ ${s.incident?`<div class="warn">${esc(s.incident.hint)}<br>${esc(s.incident.note)}<br>复核后再继续。若基准变动，请回到检测步骤重新绑定。</div>`:''}
+ ${done&&!past&&!s.trial?continuation():''}
+ ${active?(t.frame==='SCAN'?scan(f):t.frame==='CHECK'?'':s.trial?compare(t):capture(t)):''}
+ 
+ <div id="simBlock">${simulation()}</div>
+ ${past?`<div class="data">${esc(old.check||'已记录')}<br>${esc(old.note)} ${old.opening_pct==null?'':'· 开度 '+old.opening_pct+'%'}<br>${s.targets[t.key]?'BODY　'+fmt(s.targets[t.key]):view===0?fmt(s.first_scan?.anchor||s.anchor):''}</div><small>浏览记录不改变物理位置。重教会把这一步及后续数据保留在归档中，当前流程从这里重新记录。</small>${s.child?'已转入下一段，原始记录保留。':btn('revise',s.trial?'从此步重新复验':'从此步重教')}`:''}
+ ${active?opening(t)+`<label>备注<input id="note" placeholder="可记录承托、净空或物料情况" maxlength="500"></label>`+(t.check?`<label class="row"><input type="checkbox" id="proof">${t.check}</label>`:''):''}
+ ${done?overview():'<details><summary>采集清单 · '+s.cursor+' / '+steps.length+'</summary>'+overview()+'</details>'}
+ ${metrics(s.diagnostics)}
+  ${summary(s.review)?`<div class="data">${summary(s.review)}${s.axis==='unknown'&&s.review.forward_tilt_deg!=null?'<br>未定义试块长轴，无法判断试块是否水平。':''}</div>`:''}
+ <div class="between actions"><div>${view>0?btn('prev','← 上一步'):''}</div>
+ ${active&&view>0&&!s.trial?btn('revise','重教本步','subtle'):''}
+ ${past?btn('current','返回当前进度','soft'):active?btn('next',view===steps.length-1?'完成记录':'确认记录，下一步 →','primary'):done?(s.trial?btn('export','导出复验结果','primary'):btn('save','保存完整候选','primary')):''}</div>
+ </section>
+ ${s.trial?footer():`<section class="box stack"><div class="between"><h3>配置版本</h3>${btn('save','另存版本')}</div>
+ <small>原始记录和计算值独立保存。配置不会覆盖现有功能块。</small>
+ ${s.versions.map((v,i)=>`<div class="between record"><div>${esc(v.name)}　<small>r${v.source_revision} / ${v.reference.complete?'完整':'草稿'} · ${v.id.slice(0,8)}</small></div><div class="row">${btn('download:'+i,'下载 JSON')}${v.reference.complete?btn('trial:'+i,'用新基准复验','soft'):''}</div></div>`).join('')}
+ ${Object.keys(s.points).length?`<details><summary>替换视觉基准，预览全部目标</summary><div class="stack"><select id="revision" aria-label="对照版本"><option value="">当前记录</option>${s.versions.map(v=>'<option value="'+v.id+'">'+esc(v.name)+' · r'+v.source_revision+'</option>').join('')}</select>${six('d',s.anchor)}${btn('preview','重新计算 · 不修改会话')}<div id="result"></div></div></details>`:''}
+ </section>`}</div></div>`
+ const flow=app.querySelector('.flow.on'), rail=app.querySelector('.steps')
+ if(flow&&rail){
+   rail.scrollTop+=flow.getBoundingClientRect().top-rail.getBoundingClientRect().top-80
+   rail.scrollLeft+=flow.getBoundingClientRect().left-rail.getBoundingClientRect().left-50
+ }
+ if(active)restoreDraft()
+ const next=app.querySelector('[data-action=next]')
+ if(next)next.disabled=!!s.capture_failed||!!s.path_buffer?.length||!s.anchor||(['BODY','D'].includes(t.frame)&&(!s.points[t.key]||s.trial&&!s.measured[t.key]))
+}
+
+function download(v,name){
+ const link=document.createElement('a'); link.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}))
+ link.download=name+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+async function load(id){
+ stopTrace()
+ catalog=await api({action:'list'})
+ if(!id){home();return}
+ s=await api({action:'get',id});view=s.cursor;show()
+}
+function hash(id){history.replaceState(null,'',location.pathname+(id?'#'+id:''))}
+async function action(key){
+ const [op,n]=key.split(':'),step=s&&catalog.flows[s.code].steps[view]
+ if(op==='flow'){
+   $('code').value=n
+   $('uSelect').hidden=n!=='RU0F0'
+   $('uSelect').parentElement.classList.toggle('noU',n!=='RU0F0')
+   app.querySelectorAll('.tile').forEach(el=>el.setAttribute('aria-pressed',el.dataset.action==='flow:'+n))
+   return
+ }
+ if(op==='trouble'){
+   $('trouble').hidden=!$('trouble').hidden
+   if(!$('trouble').hidden)$('trouble').scrollIntoView({block:'center'})
+   return
+ }
+ if(op==='sample14'){
+   const count=+$('count').value
+   if(!$('slot').value)$('slot').value='离线示例 · U1'
+   $('raw').value=[320,0,count,count,1,2,14,0,0,0,0,0,...Array.from({length:count},(_,i)=>[425,-410+80*i,-380,180,0,45]).flat()].join(',')
+   return
+ }
+ if(op==='line_review')return batchReview()
+ if(op==='inspect'){hash(n);await load(n);view=Math.min(+key.split(':')[2],s.cursor);show();window.scrollTo(0,0);return}
+ if(op==='line_archive')return download(await api({action:'line_archive',id:s.id}),'UVW-'+s.id)
+ if(op==='csv')return csv()
+ if(op==='trace')return startTrace()
+ if(op==='home'||op==='open'){hash(n||'');return load(n)}
+ if(op==='refresh')return load(location.hash.slice(1))
+ if(op==='create'){
+   s=await api({action:'create',code:$('code').value==='RU0F0'?$('variant').value:$('code').value,batch:$('batch').value.trim(),mode:$('origin').value,axis:$('axis').value,name:$('name').value,request_id:uid()})
+   hash(s.id);view=0;show();return
+ }
+ if(op==='view'||op==='prev'||op==='current'){view=op==='prev'?view-1:op==='view'?+n:s.cursor;show();return}
+ if(op==='match'){
+   s.targets[step.key].forEach((v,i)=>{$('m'+i).value=v})
+   return notice('仅作零偏差演示，尚未保存。')
+ }
+ if(op==='example'){
+   const p=[700,-200,1000,-90,0,-90]
+   if(isU()){
+     const q=s.line.reference||s.anchor||[700,-200,1000,0,135,0]
+     p.splice(0,6,...q)
+     if(step.key==='u_carry')p[0]-=180
+   }else if(view>0){if(s.code==='RV0P0'){p[0]+=[0,-50,-50,0,0,-80,-80,-50,-10,-80,-300,-300][view];if(view===1)p[2]+=15;if(view>=6&&view<=9){p[3]=0;p[4]=90;p[5]=0}}else p[0]+=10*view;p[1]=step.arm==='left'?200:-200}
+   p.forEach((v,i)=>$('p'+i).value=v)
+   return notice('合成示例，仅供流程演练。')
+ }
+ if(op==='export')return download(await api({action:'archive',id:s.id}),s.code+'-'+s.id)
+ if(op==='download')return download(s.versions[n],s.code+'-'+s.versions[n].id.slice(0,12))
+ if(op==='preview'){
+   const v=await api({id:s.id,action:'preview',pose:pose('d'),version:$('revision').value})
+   $('result').innerHTML=`<div class="data mono">仅坐标计算 · 未做 IK 或碰撞检查${Object.entries(v.targets).map(([k,p])=>'<br>'+esc(k)+'　'+fmt(p)).join('')}${summary(v.review)}</div>${metrics(v.diagnostics)}`
+   return
+ }
+ const oldDraft=keyDraft()
+ const body={action:op,id:s.id,revision:s.revision,request_id:uid(),note:$('note')?.value||''}
+ if(op==='incident'){
+   body.when=$('when').value;body.left=$('left').value;body.right=$('right').value
+   body.note=[$('note')?.value,$('why').value].filter(Boolean).join(' · ')
+ }
+ if(op==='resume'&&s.incident){
+   if(!confirm('已重新核对左右手、实际位置、基准、剩余工件与设备状态？继续只恢复记录。'))return
+   body.checked=true
+ }
+ if(op==='handoff'){
+   if(!$('handoffOK').checked)throw Error('请先核对交接状态')
+   body.confirmed=true
+ }
+ if(op==='raw'||op==='scan'){
+   if(s.code==='RU0F0-02'){
+     body.slot=$('slot').value.trim();body.expected_count=+$('count').value
+     if(!body.slot)throw Error('请填写实际站位与槽位')
+   }
+   if(op==='raw'){body.action='bind';body.raw=$('raw').value.trim();if(!body.raw)throw Error('请填入 320 回包')}
+
+ }
+ if(op==='choose'){body.shot_rev=s.shot.rev;body.index=+n}
+ if(op==='omit')body.index=+n
+ if(op==='abandon'&&!confirm('保留本段原始读数，但不用于拟合？'))return
+ if(op==='trial'){body.version=s.versions[n].id}
+ if(op==='simulate'){
+   body.stop=$('simKey').value||null;body.failure=$('failure').value
+   s=await api(body);$('simBlock').innerHTML=simulation()
+   $('simBlock').querySelector('details').open=true
+   $('simKey').value=body.stop||'';$('failure').value=body.failure
+   return
+ }
+ if(op==='brush')body.pose=pose('tool')
+ if(op==='tip')body.pose=pose('tip')
+ if(op==='suggest'){
+   if(n)body.angle=+n
+   if($('lead')){body.seat=pose('seat');body.lead_mm=$('lead').valueAsNumber;body.rise_mm=$('rise').valueAsNumber}
+ }
+ if(op==='measure'&&s.mode==='offline')body.pose=pose('m')
+ if(op==='waypoint'&&s.mode==='offline')body.pose=pose('p')
+ if(['plan','capture','scan','opening','pair'].includes(op)||(op==='waypoint'&&s.mode==='site')||(op==='measure'&&s.mode==='site')){
+   if(!confirm(({pair:'分别读取双爪开度，不能作为同步夹持证明。',opening:'只读当前夹爪开度。',waypoint:'记录一个途经点。',plan:'预规划会读取设备并可能刷新场景，不发送运动。',capture:'松开 Free 后读取当前机械臂姿态。',measure:'请核对现场设备、基准和当前持物。将读取静止 TCP，不发送运动。',scan:'本次会触发一次 Epic 检测。'})[op]+'确认现场条件允许？'))return
+   body.onsite=true;body.anchor_revision=s.anchor_revision
+ }
+ if(op==='bind'||op==='sample'||op==='offset')body.pose=pose(op==='offset'?'o':'p')
+ if(op==='fit'||op==='pick'){body.action='select';if(op==='pick')body.index=+n}
+ if(op==='path'){
+   body.action='sample';body.path=$('path').value.trim().split(/\r?\n/).map(x=>x.trim().split(/\s*[,，]\s*|\s+/).map(v=>v===''?NaN:Number(v)))
+   if(body.path.some(p=>p.length!==6||!p.every(Number.isFinite)))throw Error('轨迹的每行应有六个有限数值')
+ }
+ if(op==='straighten'&&!confirm('保留局部前伸量，消除侧向和姿态差。原始样本仍可重新选择。'))return
+ if(op==='revise'){if(!confirm('将本步及后续记录归档，回到此步重新采集。不会退回机械臂。'))return;body.index=view}
+ if(op==='save'){body.name=prompt('候选名称',s.name.slice(0,52)+' · r'+s.revision);if(!body.name)return}
+ if(op==='next'){
+   if(step.key==='ready'&&!s.first_scan&&s.mode==='site'&&!confirm('仍沿用第一块的 ID17 基准。已核对底盘未动、工装复位且目标没变？位置变化请先重检。'))return
+   if(s.code==='RU0F0-02'&&step.key==='scan'&&($('slot').value.trim()!==s.slot||+$('count').value!==s.expected_count))throw Error('槽位或数量已变，请重新检测')
+   if(s.line.alerts.length&&s.mode==='site'&&(s.line.approach?.compatible===false||s.plan_failure||s.readback?.raw===0)&&!confirm('本步有未解决的提示。只记录观察，不作为实机通过，继续吗？'))return
+   if($('requested')?.value!==''&&$('requested')&&s.readback&&Math.abs($('requested').valueAsNumber-s.readback.pct)>2&&!confirm('预期和实际开度相差超过 2 个百分点。已核实现场状态，仍要保留两项读数并继续？'))return
+   if($('proof')&&!$('proof').checked)throw Error('请核对本步的实际情况')
+   for(const [id,field] of [['opening','opening_pct'],['requested','requested_opening_pct']]){
+     const el=$(id);if(!el)continue
+     if(!el.checkValidity())throw Error('开度请填写 0 到 100 之间的数值')
+     if(el.value!=='')body[field]=el.valueAsNumber
+   }
+   body.action='confirm';body.confirmed=true
+ }
+ s=await api(body);view=s.cursor;if(op==='trial'||op==='handoff')hash(s.id)
+ if(['next','revise'].includes(op))sessionStorage.removeItem(oldDraft)
+ show()
+ if(['next','revise','trial','handoff','incident'].includes(op))window.scrollTo(0,0)
+
+ if(s.issue)notice(s.issue,true)
+ else if(op==='save')notice('已保存独立版本，可在配置版本中下载。')
+}
+function csv(){
+ const header=['步骤','阶段','状态','机械臂','坐标系','来源','绑定批次','采样数','保留数','轨迹段数','最大偏差 mm','最大角差 °','预期开度 %','人工开度 %','回读 %','回读时间','确认时间','备注']
+ for(const name of ['选用','BODY'])for(const axis of ['X mm','Y mm','Z mm','Rx °','Ry °','Rz °'])header.push(name+' '+axis)
+ for(const axis of ['实测 X mm','实测 Y mm','实测 Z mm','实测 Rx °','实测 Ry °','实测 Rz °','位置偏差 mm','角度偏差 °','会话','工位','数据来源','备注提示'])header.push(axis)
+ const rows=s.quality.map(q=>{
+  const m=s.measured?.[q.key],c=s.confirmed.find(x=>x.key===q.key),p=s.points[q.key],f=p?.fit
+  return [q.label,q.stage,c?.state||'PENDING',q.arm,q.frame,p?.source,c?.anchor_revision??s.anchor_revision,q.count,q.retained,q.paths,f?.spread_mm,f?.spread_deg,c?.requested_opening_pct,c?.opening_pct,c?.reading?.pct,c?.reading?.at,c?.at,c?.note,...(p?.pose||Array(6)),...(q.key==='scan'?s.first_scan?.anchor||s.anchor||Array(6):s.targets[q.key]||Array(6)),...(m?.actual||Array(6)),m?.mm,m?.deg,s.id,s.code,s.mode,q.review.join(' / ')]
+ })
+ const cell=x=>'"'+(typeof x==='string'&&/^\s*[=+@-]/.test(x)?"'":'')+String(x??'').replaceAll('"','""')+'"'
+ const data=[header,...rows].map(row=>row.map(cell).join(',')).join('\r\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}))
+ a.download=s.code+'-r'+s.revision+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+const keyDraft=()=>s?'tools03:'+s.id+':'+view+':'+(s.confirmed[view-1]?.at||'start'):''
+function restoreDraft(){
+ const saved=JSON.parse(sessionStorage.getItem(keyDraft())||'{}')
+ for(const id of ['note','requested','opening'])if($(id)&&saved[id]!=null)$(id).value=saved[id]
+}
+app.addEventListener('input',e=>{
+ if(!['note','requested','opening'].includes(e.target.id))return
+ sessionStorage.setItem(keyDraft(),JSON.stringify({note:$('note')?.value,opening:$('opening')?.value,requested:$('requested')?.value}))
+})
+function stopTrace(){
+ recording=false;clearTimeout(timeoutId)
+ const el=app.querySelector('[data-action=trace]');if(el)el.textContent='开始记录轨迹'
+}
+function startTrace(){
+ if(s.mode!=='site'||!confirm('只读采集当前臂的 TCP 和关节。按停止、切出页面或达到 120 帧时停采。停稳后需单独记录终点。'))return
+ recording=true
+ const session=s.id,step=s.cursor
+ const tick=async()=>{
+   if(!recording||s.id!==session||step!==s.cursor||document.hidden)return stopTrace()
+   if(busy){timeoutId=setTimeout(tick,150);return}
+   busy=true
+   try{
+     const result=await api({id:s.id,revision:s.revision,request_id:uid(),action:'waypoint',onsite:true})
+   s=result
+     const full=s.path_buffer?.length>=120
+     if(s.issue||full||document.hidden)stopTrace()
+     show()
+     if(s.issue||full)notice(s.issue||'已采满 120 帧，停稳后请记录终点。',!!s.issue)
+     if(recording)timeoutId=setTimeout(tick,350)
+   }catch(e){stopTrace();notice('停采，请刷新核对最后一帧。'+e.message,true)}
+   finally{busy=false}
+ }
+ const el=app.querySelector('[data-action=trace]');if(el)el.textContent='停止连续采集'
+ timeoutId=setTimeout(tick,0)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTrace()})
+window.addEventListener('pagehide',stopTrace)
+
+
+app.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return
+ if(recording){
+   stopTrace()
+   if(b.dataset.action==='trace'||busy){notice('已停采，已读帧保留。松开 Free 后请记录静止终点。');return}
+ }
+ run(()=>action(b.dataset.action))})
+window.addEventListener('hashchange',()=>run(()=>load(location.hash.slice(1))))
+run(()=>load(location.hash.slice(1)))
+</script></body></html>
