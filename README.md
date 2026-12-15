@@ -1,5 +1,12 @@
 # ARES-R
 
+## 2026-12-15 · 料盘天平 ROS1 交付
+
+[交付范围与验收摘要](docs/releases/2026-12-15/README.md) · [取放操作与反馈判定](docs/releases/2026-12-15/A0.md)
+
+本次更新记录 RA0F0 和 RA0P0 的交付状态。设备配置、部署说明与逐次证据由现场维护。以下项目介绍沿用主线。
+
+
 ![ARES-R 统一坐标系定义](docs/assets/ares_r_coordinate_frames.svg)
 
 ARES-R 是 BJUT-BBMG 团队用于双臂移动机器人视觉抓放任务的独立工作区。
